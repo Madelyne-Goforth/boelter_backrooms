@@ -20,6 +20,18 @@ export class FloorBuilder {
         this.buildSurfaces();
         this.buildWalls();
         this.buildBaseboards();
+
+        // DEBUG: Visualize collision boundaries
+for (const collider of this.colliders) {
+    const helper = new THREE.Box3Helper(
+        collider.box,
+        0xff0000
+    );
+
+    this.group.add(helper);
+}
+
+console.log("Generated colliders:", this.colliders);
     }
 
     buildSurfaces() {
@@ -37,6 +49,8 @@ export class FloorBuilder {
 
     buildWalls() {
         for (const wall of this.layout.walls ?? []) {
+            const firstCollider = this.colliders.length;
+
             const options = {
                 material: materials[wall.material],
                 height: wall.height ?? this.defaults.wallHeight ?? 3,
@@ -44,29 +58,42 @@ export class FloorBuilder {
                 elevation: wall.elevation ?? 0
             };
 
-            // Check whether the wall has openings
-            // Call the appropriate geometry function
+            // Generate wall geometry and colliders
             if (wall.openings?.length) {
-                // call addWallWthOpenings
-                
+                addWallWithOpenings(
+                    this.group,
+                    this.colliders,
+                    wall.start,
+                    wall.end,
+                    wall.openings,
+                    options
+                );
             } else {
-                // Call addWall
-                addWall(this.group, this.colliders, wall.start, wall.end, wall.options);
+                addWall(
+                    this.group,
+                    this.colliders,
+                    wall.start,
+                    wall.end,
+                    options
+                );
+            }
+
+            // Label newly generated colliders for debugging
+            for (let i = firstCollider; i < this.colliders.length; i++) {
+                this.colliders[i].wallId = wall.id ?? wall.name;
             }
         }
     }
 
     buildBaseboards() {
-        const options = {
-            material: materials[board.material] ?? materials.baseboard,
-            height: board.height ?? 0.15,
-            thickness: board.thickness ?? 0.04,
-            elevation: board.elevation ?? 0
-        };
-
-
         for (const board of this.layout.baseboards ?? []) {
             // Call addBaseboard
+            const options = {
+                material: materials[board.material] ?? materials.baseboard,
+                height: board.height ?? 0.15,
+                thickness: board.thickness ?? 0.04,
+                elevation: board.elevation ?? 0
+            };
             addBaseboard(this.group, board.start, board.end, options);
         }
     }

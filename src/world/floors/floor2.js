@@ -3,7 +3,6 @@ import * as THREE from 'three';
 
 import { BoelterFloor } from '../architecture/boelter_floor.js';
 import { HallCeiling } from '../architecture/hall_ceiling.js';
-import { CourtyardHall } from '../architecture/courtyard_hall.js';
 import { ScienceLab } from '../rooms/science_lab.js';
 
 import { FloorBuilder } from '../architecture/floor_builder.js';
@@ -29,39 +28,38 @@ export class Floor2 {
     this.floorY = 0;                 
     this.elevator = elevator;
 
-    this.hallFloor = new BoelterFloor({
-      elevator,
-      dialogue,
-      doorways: [{ x: LAB_DOOR_X, width: 1.0 },
-                 { x: 5.5, width: 3.4}
-      ]
-    });
-    this.group.add(this.hallFloor.group);
-    this.courtyardHall = new CourtyardHall({
-      hall: this.hallFloor.hall
-    });
+    // Primary architecture from JSON
+this.builder = new FloorBuilder(floor2Layout);
+this.group.add(this.builder.group);
+this.colliders = this.builder.colliders;
 
-    this.group.add(this.courtyardHall.group);
+// Legacy hallway retained for positioning references
+this.hallFloor = new BoelterFloor({
+    elevator,
+    dialogue,
+    doorways: [
+        { x: LAB_DOOR_X, width: 1.0 },
+        { x: 5.5, width: 3.4 }
+    ]
+});
 
-    this.colliders = this.hallFloor.colliders;
+// Legacy ceiling retained for lighting stuff just for rn (temporary keep)
+this.ceiling = new HallCeiling({
+    hall: this.hallFloor.hall,
+    height: elevator.height
+});
 
-    this.ceiling = new HallCeiling({
-      hall: this.hallFloor.hall,
-      height: elevator.height
-    });
-    this.group.add(this.ceiling.group);
-
-    this.lab = new ScienceLab({
-      hall: this.hallFloor.hall,
-      doorX: LAB_DOOR_X,
-      height: elevator.height,
-      dialogue,
-      player,
-      colliders: this.colliders,
-      inventory,
-      onEscape: onLabEscape
-    });
-    this.group.add(this.lab.group);
+// Legacy lab retained for puzzle duh
+this.lab = new ScienceLab({
+    hall: this.hallFloor.hall,
+    doorX: LAB_DOOR_X,
+    height: elevator.height,
+    dialogue,
+    player,
+    colliders: [],
+    inventory,
+    onEscape: onLabEscape
+});
 
     const gap = elevator.doorWidth / 2;
     this.gate = {
@@ -135,10 +133,19 @@ export class Floor2 {
       return;
     }
     this.updateCrawlExit(delta);
+    this.gate.solid = false;
     this.ceiling.update(delta);  
     this.lab.update(delta);     
-    this.updateMood(delta);     
+    this.updateMood(delta);   
     const target = this.lab.sealed ? 0 : 1;
     this.ceiling.master += (target - this.ceiling.master) * Math.min(1, delta * 5);
+
+    for (const collider of this.colliders) {
+    const helper = new THREE.Box3Helper(
+        collider.box,
+        0xff0000
+    );
+    this.group.add(helper);
+}
   }
 }
