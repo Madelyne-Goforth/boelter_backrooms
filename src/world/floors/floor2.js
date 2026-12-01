@@ -32,6 +32,9 @@ export class Floor2 {
 this.builder = new FloorBuilder(floor2Layout);
 this.group.add(this.builder.group);
 this.colliders = this.builder.colliders;
+for (const collider of this.colliders) {
+    collider.owner = this.group;
+}
 
 // Legacy hallway retained for positioning references
 this.hallFloor = new BoelterFloor({
@@ -61,6 +64,15 @@ this.lab = new ScienceLab({
     onEscape: onLabEscape
 });
 
+  // Attach science lab to the new architecture
+  this.group.add(this.lab.group);
+
+  // Register lab colliders
+  for (const collider of this.lab.colliders) {
+      collider.owner = this.group;
+      this.colliders.push(collider);
+  }
+
     const gap = elevator.doorWidth / 2;
     this.gate = {
       box: new THREE.Box3(
@@ -73,6 +85,7 @@ this.lab = new ScienceLab({
 
     this.player = player;
     this.mood = { ready: false, active: false, t: 0, scene: null, ambient: null, baseAmbient: 0, baseEnv: 1 };
+    this.exitedElevator = false;
   }
   updateMood(delta) {
     const m = this.mood;
@@ -87,7 +100,7 @@ this.lab = new ScienceLab({
       m.ready = true;
     }
 
-    const outside = this.player.position.z > HALL_START_Z ? 1 : 0;
+    const outside = this.exitedElevator ? 1 : 0;
     m.t += (outside - m.t) * Math.min(1, delta * 3);
 
     if (m.t < 0.001 && !m.active) return;
@@ -108,6 +121,19 @@ this.lab = new ScienceLab({
   }
   updateCrawlExit(delta) {
     const p = this.player;
+    // Once outside, stop applying elevator movement logic
+    if (this.exitedElevator) {
+        p.groundY = this.floorY;
+        this.gate.solid = false;
+        return;
+    }
+
+    if (p.position.z > GATE_Z_MAX + p.radius) {
+        this.exitedElevator = true;
+        p.groundY = this.floorY;
+        this.gate.solid = false;
+        return;
+    }
     const insideGate = p.position.z > GATE_Z_MIN && p.position.z < GATE_Z_MAX &&
                        Math.abs(p.position.x) < this.elevator.doorWidth / 2;
 
@@ -139,13 +165,5 @@ this.lab = new ScienceLab({
     this.updateMood(delta);   
     const target = this.lab.sealed ? 0 : 1;
     this.ceiling.master += (target - this.ceiling.master) * Math.min(1, delta * 5);
-
-    for (const collider of this.colliders) {
-    const helper = new THREE.Box3Helper(
-        collider.box,
-        0xff0000
-    );
-    this.group.add(helper);
-}
   }
 }

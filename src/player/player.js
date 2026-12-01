@@ -354,6 +354,22 @@ export class Player {
         if (!c.solid) continue;
         const b = c.box;
 
+        // Convert collider height to world coordinates
+        if (c.owner) {
+            const offsetY = c.owner.position.y;
+
+            const bottom = b.min.y + offsetY;
+            const top = b.max.y + offsetY;
+
+            const playerBottom = this.groundY;
+            const playerTop = this.groundY + this.eyeHeight + 0.15;
+
+            // Ignore objects above or below the player
+            if (playerTop <= bottom || playerBottom >= top) {
+                continue;
+            }
+        }
+
         const cx = THREE.MathUtils.clamp(p.x, b.min.x, b.max.x);
         const cz = THREE.MathUtils.clamp(p.z, b.min.z, b.max.z);
         const dx = p.x - cx;

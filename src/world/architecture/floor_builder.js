@@ -21,16 +21,6 @@ export class FloorBuilder {
         this.buildWalls();
         this.buildBaseboards();
 
-        // DEBUG: Visualize collision boundaries
-for (const collider of this.colliders) {
-    const helper = new THREE.Box3Helper(
-        collider.box,
-        0xff0000
-    );
-
-    this.group.add(helper);
-}
-
 console.log("Generated colliders:", this.colliders);
     }
 
@@ -81,6 +71,9 @@ console.log("Generated colliders:", this.colliders);
             // Label newly generated colliders for debugging
             for (let i = firstCollider; i < this.colliders.length; i++) {
                 this.colliders[i].wallId = wall.id ?? wall.name;
+            }
+            if (wall.id === "atrium_upper_a") {
+                this.colliders.splice(firstCollider);
             }
         }
     }
