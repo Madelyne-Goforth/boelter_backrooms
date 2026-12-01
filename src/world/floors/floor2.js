@@ -6,6 +6,9 @@ import { HallCeiling } from '../architecture/hall_ceiling.js';
 import { CourtyardHall } from '../architecture/courtyard_hall.js';
 import { ScienceLab } from '../rooms/science_lab.js';
 
+import { FloorBuilder } from '../architecture/floor_builder.js';
+import floor2Layout from '../maps/layouts/floor2.json';
+
 const LAB_DOOR_X = -17;   
 const HALL_AMBIENT = 0.10;        
 const HALL_ENVIRONMENT = 0.25;    
