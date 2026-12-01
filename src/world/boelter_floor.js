@@ -87,7 +87,16 @@ export class BoelterFloor {
     ceil.position.set(cx, H + 0.05, cz);
     this.group.add(ceil);
 
-    this.addRect(xRight, -hw, z0 - T, z0);
+    const junctionX = -31;
+    const junctionW = 3.4;
+    const junctionStart = junctionX - junctionW / 2;
+    const junctionEnd = junctionX + junctionW / 2;
+
+    // Elevator-side wall, negative-X section
+    this.addRect(xRight, junctionStart, z0 - T, z0);
+    this.addRect(junctionEnd, -hw, z0 - T, z0);
+
+    // Elevator-side wall, positive-X section (unchanged)
     this.addRect(hw, xLeft, z0 - T, z0);
 
 
@@ -119,11 +128,15 @@ export class BoelterFloor {
       this.group.add(m);
     };
     addBase(span, 0.04, cx, zFar - 0.02);                                   
-    addBase(-hw - xRight, 0.04, (xRight - hw) / 2, z0 + 0.02);               
+    addBase(junctionStart - xRight, 0.04,
+      (xRight + junctionStart) / 2, z0 + 0.02);
+
+    addBase(-hw - junctionEnd, 0.04,
+      (junctionEnd - hw) / 2, z0 + 0.02);            
     addBase(xLeft - hw, 0.04, (xLeft + hw) / 2, z0 + 0.02);                 
 
     // doors
-    const farDoorsX  = [-5, -11, -17, -23, -29, 5];
+    const farDoorsX  = [-5, -11, -17, -23, -29];
     const nearDoorsX = [-8, -14, -20, -26, -32];
     let n = 0;
     for (const x of farDoorsX) {
@@ -133,7 +146,7 @@ export class BoelterFloor {
     }
     for (const x of nearDoorsX) this.addDoorSlab('near', x, z0 + 0.03,   `Room ${3410 + 10 * n++}`);
 
-    this.hall = { z0, zFar, xRight, xLeft, wallT: T };
+    this.hall = { z0, zFar, xRight, xLeft, wallT: T, height: H };
   }
 
   addDoorSlab(kind, x, z, name) {

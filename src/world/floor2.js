@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { BoelterFloor } from './boelter_floor.js';
 import { HallCeiling } from './hall_ceiling.js';
 import { ScienceLab } from './science_lab.js';
+import { CourtyardHall } from './courtyard_hall.js';
 
 const LAB_DOOR_X = -17;   
 const HALL_AMBIENT = 0.10;        
@@ -27,9 +28,16 @@ export class Floor2 {
     this.hallFloor = new BoelterFloor({
       elevator,
       dialogue,
-      doorways: [{ x: LAB_DOOR_X, width: 1.0 }]
+      doorways: [{ x: LAB_DOOR_X, width: 1.0 },
+                 { x: 5.5, width: 3.4}
+      ]
     });
     this.group.add(this.hallFloor.group);
+    this.courtyardHall = new CourtyardHall({
+      hall: this.hallFloor.hall
+    });
+
+    this.group.add(this.courtyardHall.group);
 
     this.colliders = this.hallFloor.colliders;
 
