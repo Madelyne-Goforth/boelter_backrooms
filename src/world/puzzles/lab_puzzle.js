@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeInteractable } from './interactable.js';
+import { makeInteractable } from '../interactable.js';
 
 export const DYE_HEX = { red: 0xd32f2f, yellow: 0xfdd835, blue: 0x1e66d0 };
 export const MIX_HEX = { ...DYE_HEX, orange: 0xff8f00, green: 0x2e9d3f, purple: 0x7b3fb5 };

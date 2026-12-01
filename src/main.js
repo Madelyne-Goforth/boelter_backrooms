@@ -1,23 +1,25 @@
 import * as THREE from 'three';
 import './style.css';
 
-import { Elevator } from './world/elevator.js';
-import { createElevatorReflectionEnvironment } from './world/elevator_interior.js';
-import { ElevatorLevel } from './world/elevator_level.js';
-import { ElevatorWorkings } from './world/elevator_workings.js';
-import { createElevatorGraffiti } from './world/elevator_graffiti.js';
-import { ElevatorWiring } from './world/elevator_wiring.js';
+import { Elevator } from './world/elevator/elevator.js';
+import { createElevatorReflectionEnvironment } from './world/elevator/elevator_interior.js';
+import { ElevatorLevel } from './world/elevator/elevator_level.js';
+import { ElevatorWorkings } from './world/elevator/elevator_workings.js';
+import { createElevatorGraffiti } from './world/elevator/elevator_graffiti.js';
+import { ElevatorWiring } from './world/elevator/elevator_wiring.js';
 
 import { Player } from './player/player.js';
+
 import { Inventory } from './systems/inventory.js';
-import { Hotbar } from './ui/hotbar.js';
 import { Interaction } from './systems/interactions.js';
+
+import { Hotbar } from './ui/hotbar.js';
 import { Dialogue } from './ui/dialogue.js';
 import { Phone } from './ui/phone.js';
-
 import './ui/phone.css';
-import { Floor2 } from './world/floor2.js';
-import { LockerLevel } from './world/locker_level.js';
+
+import { Floor2 } from './world/floors/floor2.js';
+import { LockerLevel } from './world/puzzles/locker_level.js';
 
 
 // Scene
