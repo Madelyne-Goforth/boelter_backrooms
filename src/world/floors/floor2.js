@@ -1,9 +1,9 @@
 // second floor - want flickering lights, lab, etc
 import * as THREE from 'three';
-import { BoelterFloor } from './boelter_floor.js';
-import { HallCeiling } from './hall_ceiling.js';
-import { ScienceLab } from './science_lab.js';
-import { CourtyardHall } from './courtyard_hall.js';
+import { BoelterFloor } from '../boelter_floor.js';
+import { HallCeiling } from '../hall_ceiling.js';
+import { ScienceLab } from '../rooms/science_lab.js';
+import { CourtyardHall } from '../courtyard_hall.js';
 
 const LAB_DOOR_X = -17;   
 const HALL_AMBIENT = 0.10;        

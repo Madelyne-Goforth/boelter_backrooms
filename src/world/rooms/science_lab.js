@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeInteractable } from './interactable.js';
+import { makeInteractable } from '../interactable.js';
 import { LabPuzzle, MIX_HEX, SOLUTION, KEY_ID } from './lab_puzzle.js';
 
 const LAB_W = 8;          
