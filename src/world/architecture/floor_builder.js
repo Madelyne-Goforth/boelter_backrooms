@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { materials } from '../styles/materials.js';
+import { addStairs, getStairElevation } from './stairs.js';
+import { addRailing } from './railings.js';
+import { addDoor } from './doors.js';
 
 import {
     addWall,
@@ -16,12 +19,16 @@ export class FloorBuilder {
         this.group = new THREE.Group();
         this.group.name = layout.name;
         this.colliders = [];
+        this.doors = [];
 
         this.buildSurfaces();
         this.buildWalls();
         this.buildBaseboards();
+        this.buildStairs();
+        this.buildRailings();
+        this.buildDoors();
 
-console.log("Generated colliders:", this.colliders);
+        console.log("Generated colliders:", this.colliders);
     }
 
     buildSurfaces() {
@@ -72,6 +79,7 @@ console.log("Generated colliders:", this.colliders);
             for (let i = firstCollider; i < this.colliders.length; i++) {
                 this.colliders[i].wallId = wall.id ?? wall.name;
             }
+            // DO NOT TOUCH
             if (wall.id === "atrium_upper_a") {
                 this.colliders.splice(firstCollider);
             }
@@ -88,6 +96,75 @@ console.log("Generated colliders:", this.colliders);
                 elevation: board.elevation ?? 0
             };
             addBaseboard(this.group, board.start, board.end, options);
+        }
+    }
+
+    buildStairs() {
+        for (const stair of this.layout.stairs ?? []) {
+            addStairs(
+                this.group,
+                stair,
+                materials[stair.material] ?? materials.floor
+            );
+        }
+    }
+
+    getGroundElevation(x, z) {
+        for (const stair of this.layout.stairs ?? []) {
+            const y = getStairElevation(stair, x, z);
+            if (y !== null) return y;
+        }
+
+        let elevation = -Infinity;
+
+        for (const s of this.layout.surfaces ?? []) {
+            if (
+                s.type === "ceiling" ||
+                s.id?.includes("ceiling") ||
+                s.id?.includes("roof") ||
+                s.points
+            ) continue;
+
+            if (
+                x >= s.minX && x <= s.maxX &&
+                z >= s.minZ && z <= s.maxZ
+            ) {
+                elevation = Math.max(
+                    elevation,
+                    s.elevation ?? 0
+                );
+            }
+        }
+
+        return Number.isFinite(elevation) ? elevation : 0;
+    }
+
+    buildRailings() {
+        for (const railing of this.layout.railings ?? []) {
+            addRailing(
+                this.group,
+                this.colliders,
+                railing,
+                materials[railing.material] ?? materials.wall
+            );
+        }
+    }
+
+    buildDoors() {
+        for (const door of this.layout.doors ?? []) {
+            const object = addDoor(
+                this.group,
+                this.colliders,
+                door
+            );
+
+            if (object) this.doors.push(object);
+        }
+    }
+
+    update(delta) {
+        for (const door of this.doors) {
+            door.update(delta);
         }
     }
 }

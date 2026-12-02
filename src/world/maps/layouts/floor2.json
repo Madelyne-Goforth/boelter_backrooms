@@ -1,10 +1,4 @@
 {
-    "name": "Floor 2",
-    "defaults": {
-        "wallHeight": 3.9,
-        "wallThickness": 0.2,
-        "surfaceThickness": 0.1
-    },
   "walls": [
     {
       "id": "main_outer",
@@ -19,9 +13,19 @@
       "material": "wall",
       "openings": [
         {
+          "offset": 5,
+          "width": 1.2,
+          "height": 2.2
+        },
+        {
           "offset": 16.44,
           "width": 1.12,
           "height": 2.16
+        },
+        {
+          "offset": 26,
+          "width": 1.2,
+          "height": 2.2
         }
       ]
     },
@@ -43,9 +47,9 @@
           "height": 3.8
         },
         {
-          "offset": 30,
+          "offset": 32.8,
           "width": 2.4,
-          "height": 2.5
+          "height": 3.8
         }
       ]
     },
@@ -365,7 +369,13 @@
         -11
       ],
       "material": "wall",
-      "openings": []
+      "openings": [
+        {
+          "offset": 5,
+          "width": 2,
+          "height": 2.4
+        }
+      ]
     },
     {
       "id": "pavilion_5",
@@ -553,7 +563,7 @@
       "maxX": 5,
       "minZ": -19,
       "maxZ": -5,
-      "material": "concrete",
+      "material": "floor",
       "elevation": -4
     },
     {
@@ -788,6 +798,55 @@
       "material": "concrete"
     }
   ],
-  "doors": [],
-  "rooms": []
+  "doors": [
+    {
+      "id": "main_outer_door_0",
+      "wallId": "main_outer",
+      "openingIndex": 0,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "main_outer_door_2",
+      "wallId": "main_outer",
+      "openingIndex": 2,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "side_outer_door_0",
+      "wallId": "side_outer",
+      "openingIndex": 0,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "side_outer_door_1",
+      "wallId": "side_outer",
+      "openingIndex": 1,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "side_outer_door_2",
+      "wallId": "side_outer",
+      "openingIndex": 2,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "pavilion_4_door_0",
+      "wallId": "pavilion_4",
+      "openingIndex": 0,
+      "type": "glassSwing",
+      "material": "glass"
+    }
+  ],
+  "rooms": [],
+  "name": "Fictional Floor 2",
+  "defaults": {
+    "wallHeight": 3.9,
+    "wallThickness": 0.2,
+    "surfaceThickness": 0.1
+  }
 }

@@ -345,6 +345,74 @@ export class Player {
   this.colliders = list;
 }
 
+resolveWallCollision(c) {
+    const p = this.position;
+    const r = this.radius;
+
+    const [x1, z1] = c.start;
+    const [x2, z2] = c.end;
+
+    const dx = x2 - x1;
+    const dz = z2 - z1;
+    const length = Math.hypot(dx, dz);
+
+    if (length < 1e-8) return;
+
+    // Wall tangent and normal vectors
+    const ux = dx / length;
+    const uz = dz / length;
+
+    const nx = -uz;
+    const nz = ux;
+
+    // Convert player position into wall-local coordinates
+    const px = p.x - x1;
+    const pz = p.z - z1;
+
+    const u = px * ux + pz * uz;
+    const v = px * nx + pz * nz;
+
+    const halfT = c.thickness / 2;
+
+    // Find closest point on wall rectangle
+    const cu = THREE.MathUtils.clamp(u, 0, length);
+    const cv = THREE.MathUtils.clamp(v, -halfT, halfT);
+
+    const du = u - cu;
+    const dv = v - cv;
+    const d2 = du * du + dv * dv;
+
+    if (d2 >= r * r) return;
+
+    let pushU = 0;
+    let pushV = 0;
+
+    if (d2 > 1e-8) {
+        const d = Math.sqrt(d2);
+        const push = (r - d) / d;
+
+        pushU = du * push;
+        pushV = dv * push;
+    } else {
+        // Player center is inside wall
+        const options = [
+            [u, -u - r, 0],
+            [length - u, length - u + r, 0],
+            [v + halfT, 0, -halfT - v - r],
+            [halfT - v, 0, halfT - v + r]
+        ];
+
+        options.sort((a, b) => a[0] - b[0]);
+
+        pushU = options[0][1];
+        pushV = options[0][2];
+    }
+
+    // Transform collision correction back to world space
+    p.x += pushU * ux + pushV * nx;
+    p.z += pushU * uz + pushV * nz;
+}
+
   resolveCollisions() {
     const p = this.position;
     const r = this.radius;
@@ -368,6 +436,12 @@ export class Player {
             if (playerTop <= bottom || playerBottom >= top) {
                 continue;
             }
+        }
+        
+        // Handle rotated walls separately
+        if (c.type === "wall") {
+            this.resolveWallCollision(c);
+            continue;
         }
 
         const cx = THREE.MathUtils.clamp(p.x, b.min.x, b.max.x);

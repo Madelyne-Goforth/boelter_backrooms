@@ -123,7 +123,12 @@ this.lab = new ScienceLab({
     const p = this.player;
     // Once outside, stop applying elevator movement logic
     if (this.exitedElevator) {
-        p.groundY = this.floorY;
+        p.groundY = this.floorY +
+            this.builder.getGroundElevation(
+                p.position.x,
+                p.position.z
+            );
+
         this.gate.solid = false;
         return;
     }
@@ -159,6 +164,7 @@ this.lab = new ScienceLab({
       return;
     }
     this.updateCrawlExit(delta);
+    this.builder.update(delta);
     this.gate.solid = false;
     this.ceiling.update(delta);  
     this.lab.update(delta);     
