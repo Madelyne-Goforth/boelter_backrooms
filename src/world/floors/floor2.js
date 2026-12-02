@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { BoelterFloor } from '../architecture/boelter_floor.js';
 import { HallCeiling } from '../architecture/hall_ceiling.js';
 import { ScienceLab } from '../rooms/science_lab.js';
-
+import { Squirrel } from '../entities/squirrel.js';
 import { FloorBuilder } from '../architecture/floor_builder.js';
 import floor2Layout from '../maps/layouts/floor2.json';
 
@@ -31,6 +31,26 @@ export class Floor2 {
     // Primary architecture from JSON
 this.builder = new FloorBuilder(floor2Layout);
 this.group.add(this.builder.group);
+this.squirrel = new Squirrel({
+    position: [-5, 0, 4],
+
+    waypoints: [
+        [-9, 0, 4],
+        [-5, 0, 4],
+        [0, 0, 4],
+        [5, 0, 4]
+    ],
+
+    walkSpeed: 0.9,
+    runSpeed: 3.2
+});
+
+this.group.add(this.squirrel.group);
+
+this.squirrel.group.position.set(-5, 0, 4);
+this.squirrel.group.rotation.y = Math.PI / 2;
+
+this.group.add(this.squirrel.group);
 this.colliders = this.builder.colliders;
 for (const collider of this.colliders) {
     collider.owner = this.group;
@@ -165,6 +185,7 @@ this.lab = new ScienceLab({
     }
     this.updateCrawlExit(delta);
     this.builder.update(delta);
+    this.squirrel.update(delta, this.player.position);
     this.gate.solid = false;
     this.ceiling.update(delta);  
     this.lab.update(delta);     
