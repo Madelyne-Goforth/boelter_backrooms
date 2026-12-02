@@ -43,56 +43,67 @@ export function addBox(group, colliders, min, max, options = {}) {
 
 export function addWall(group, colliders, start, end, options = {}) {
     const {
+        material,
         height = 3,
         thickness = 0.2,
-        elevation = 0
+        elevation = 0,
+        visible = true,
+        solid = true
     } = options;
 
-    // Extract endpoint coordinates
     const [x1, z1] = start;
     const [x2, z2] = end;
 
-    // Declare min and max coordinate arrays
-    let min;
-    let max;
+    const dx = x2 - x1;
+    const dz = z2 - z1;
 
-    // Wall runs along X axis
-    if (x1 !== x2 && z1 === z2) {
-        min = [
-            Math.min(x1, x2),
-            elevation,
-            z1 - thickness / 2
-        ];
+    const length = Math.hypot(dx, dz);
 
-        max = [
-            Math.max(x1, x2),
-            elevation + height,
-            z1 + thickness / 2
-        ];
+    if (length < 0.000001) {
+        throw new Error("Wall must have nonzero length");
     }
 
-    // Wall runs along Z axis
-    else if (z1 !== z2 && x1 === x2) {
-        min = [
-            x1 - thickness / 2,
-            elevation,
-            Math.min(z1, z2)
-        ];
+    const angle = Math.atan2(dz, dx);
 
-        max = [
-            x1 + thickness / 2,
-            elevation + height,
-            Math.max(z1, z2)
-        ];
-    }
+    const geometry = new THREE.BoxGeometry(
+        length,
+        height,
+        thickness
+    );
 
-    // Reject diagonal and zero-length walls
-    else {
-        throw new Error("Wall must be axis-aligned and nonzero");
-    }
+    const mesh = new THREE.Mesh(geometry, material);
 
-    // Construct geometry and return collider
-    return addBox(group, colliders, min, max, options);
+    mesh.position.set(
+        (x1 + x2) / 2,
+        elevation + height / 2,
+        (z1 + z2) / 2
+    );
+
+    mesh.rotation.y = -angle;
+    mesh.visible = visible;
+
+    group.add(mesh);
+    mesh.updateMatrix();
+
+    geometry.computeBoundingBox();
+
+    const box = geometry.boundingBox.clone()
+        .applyMatrix4(mesh.matrix);
+
+    const collider = {
+        box,
+        solid,
+        type: "wall",
+        start: [...start],
+        end: [...end],
+        thickness,
+        elevation,
+        height
+    };
+
+    colliders.push(collider);
+
+    return collider;
 }
 
 export function addSurface(group, bounds, options = {}) {
@@ -129,6 +140,42 @@ export function addSurface(group, bounds, options = {}) {
     return floorMesh;
 }
 
+export function addPolygonSurface(group, points, options = {}) {
+    const {
+        material,
+        elevation = 0,
+        thickness = 0.1
+    } = options;
+
+    if (points.length < 3) {
+        throw new Error("Polygon requires at least 3 points");
+    }
+
+    const shape = new THREE.Shape();
+
+    shape.moveTo(points[0][0], -points[0][1]);
+
+    for (let i = 1; i < points.length; i++) {
+        shape.lineTo(points[i][0], -points[i][1]);
+    }
+
+    shape.closePath();
+
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: thickness,
+        bevelEnabled: false
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = elevation - thickness;
+
+    group.add(mesh);
+
+    return mesh;
+}
+
 /*
 COMPLEX GEOMETRY
 */
@@ -145,9 +192,8 @@ export function addWallWithOpenings(
     const [x2, z2] = end;
 
     // Reject diagonal and zero-length walls
-    if ((x1 !== x2 && z1 !== z2) ||
-        (x1 === x2 && z1 === z2)) {
-        throw new Error("Wall must be axis-aligned and nonzero");
+    if (Math.hypot(x2 - x1, z2 - z1) < 0.000001) {
+        throw new Error("Wall must have nonzero length");
     }
 
     // Calculate wall length and direction
