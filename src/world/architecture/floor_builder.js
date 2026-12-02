@@ -3,10 +3,11 @@ import { materials } from '../styles/materials.js';
 import { addStairs, getStairElevation } from './stairs.js';
 import { addRailing } from './railings.js';
 import { addDoor } from './doors.js';
-
+import { addPlanter } from './planters.js';
 import {
     addWall,
     addSurface,
+    addPolygonSurface,
     addWallWithOpenings,
     addBaseboard
 } from './geometry.js';
@@ -27,20 +28,43 @@ export class FloorBuilder {
         this.buildStairs();
         this.buildRailings();
         this.buildDoors();
+        this.buildPlanters();
 
         console.log("Generated colliders:", this.colliders);
+        this.group.traverse((obj) => {
+        if (!obj.isMesh) return;
+
+        const positions = obj.geometry.attributes.position;
+
+        if (positions?.array.some(v => !Number.isFinite(v))) {
+            console.error("Invalid mesh:", {
+                name: obj.name,
+                parent: obj.parent?.name,
+                geometry: obj.geometry.parameters,
+                position: obj.position
+            });
+        }
+    });
     }
 
     buildSurfaces() {
         for (const surface of this.layout.surfaces ?? []) {
-            const material = materials[surface.material];
-
-            // Call addSurface here
-            addSurface(this.group, surface, {
-                material: material,
+            const options = {
+                material: materials[surface.material],
                 elevation: surface.elevation ?? 0,
-                thickness: surface.thickness ?? this.defaults.surfaceThickness ?? 0.1
-            });
+                thickness: surface.thickness ??
+                    this.defaults.surfaceThickness ?? 0.1
+            };
+
+            if (surface.points?.length >= 3) {
+                addPolygonSurface(
+                    this.group,
+                    surface.points,
+                    options
+                );
+            } else {
+                addSurface(this.group, surface, options);
+            }
         }
     }
 
@@ -104,7 +128,7 @@ export class FloorBuilder {
             addStairs(
                 this.group,
                 stair,
-                materials[stair.material] ?? materials.floor
+                materials[stair.material] ?? materials.concrete
             );
         }
     }
@@ -145,20 +169,64 @@ export class FloorBuilder {
                 this.group,
                 this.colliders,
                 railing,
-                materials[railing.material] ?? materials.wall
+                materials[railing.material] ?? materials.metal
             );
         }
     }
 
     buildDoors() {
         for (const door of this.layout.doors ?? []) {
+            let config = { ...door };
+
+            if (door.wallId != null) {
+                const wall = this.layout.walls.find(
+                    w => w.id === door.wallId
+                );
+
+                const opening = wall?.openings?.[door.openingIndex];
+
+                if (!wall || !opening) {
+                    console.warn("Missing door opening:", door);
+                    continue;
+                }
+
+                const dx = wall.end[0] - wall.start[0];
+                const dz = wall.end[1] - wall.start[1];
+                const length = Math.hypot(dx, dz);
+
+                if (length < 1e-8) continue;
+
+                const pointAt = d => [
+                    wall.start[0] + dx * d / length,
+                    wall.start[1] + dz * d / length
+                ];
+
+                config.start = pointAt(opening.offset);
+                config.end = pointAt(
+                    opening.offset + opening.width
+                );
+
+                config.height = opening.height;
+                config.elevation = wall.elevation ?? 0;
+            }
+
             const object = addDoor(
                 this.group,
                 this.colliders,
-                door
+                config
             );
 
             if (object) this.doors.push(object);
+        }
+    }
+
+    buildPlanters() {
+        for (const planter of this.layout.planters ?? []) {
+            addPlanter(
+                this.group,
+                this.colliders,
+                planter
+            );
         }
     }
 

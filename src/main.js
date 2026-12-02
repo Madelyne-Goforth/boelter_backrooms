@@ -123,7 +123,9 @@ const lockerLevel = new LockerLevel({
   dialogue,
   onInputChange: () => {
     player.keys = {};
-  }
+  },
+  position: [7.55, 0, 3.86],
+  rotation: -Math.PI / 2
 });
 
 player.setColliders([

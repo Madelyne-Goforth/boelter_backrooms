@@ -2,29 +2,31 @@ import * as THREE from 'three';
 
 export class LockerLevel {
   constructor({
-    scene,
-    dialogue,
-    onInputChange = () => {},
-    onComplete = () => {}
+      scene,
+      dialogue,
+      position = [7.55, 0, 3.86],
+      rotation = -Math.PI / 2,
+      onInputChange = () => {},
+      onComplete = () => {}
   }) {
-    this.dialogue = dialogue;
-    this.onInputChange = onInputChange;
-    this.onComplete = onComplete;
+      this.dialogue = dialogue;
+      this.onInputChange = onInputChange;
+      this.onComplete = onComplete;
 
-    this.phase = 'inactive';
-    this.doors = [];
-    this.colliders = [];
+      this.phase = 'inactive';
+      this.doors = [];
+      this.colliders = [];
 
-    this.objects = new THREE.Group();
-    this.objects.position.set(7.55, 0, 3.86);
-    this.objects.rotation.y = -Math.PI / 2;
-    this.objects.visible = false;
+      this.objects = new THREE.Group();
+      this.objects.position.set(...position);
+      this.objects.rotation.y = rotation;
+      this.objects.visible = false;
 
-    scene.add(this.objects);
+      scene.add(this.objects);
 
-    this.makeProps();
-    this.makeInput();
-    this.update(0);
+      this.makeProps();
+      this.makeInput();
+      this.update(0);
   }
 
   get inputOpen() {
