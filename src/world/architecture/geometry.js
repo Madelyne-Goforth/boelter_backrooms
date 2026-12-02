@@ -41,7 +41,14 @@ export function addBox(group, colliders, min, max, options = {}) {
     return collider;
 }
 
-export function addWall(group, colliders, start, end, options = {}) {
+
+export function addWall(
+    group,
+    colliders,
+    start,
+    end,
+    options = {}
+) {
     const {
         material,
         height = 3,
@@ -70,6 +77,74 @@ export function addWall(group, colliders, start, end, options = {}) {
         height,
         thickness
     );
+
+    // Dimension-aware texture coordinates
+    if (
+        material?.userData?.tileWidth &&
+        material?.userData?.tileHeight
+    ) {
+        const uv = geometry.attributes.uv;
+        const normal = geometry.attributes.normal;
+        const position = geometry.attributes.position;
+
+        const tileWidth = material.userData.tileWidth;
+        const tileHeight = material.userData.tileHeight;
+
+        const centerX = (x1 + x2) / 2;
+        const centerZ = (z1 + z2) / 2;
+
+        for (let i = 0; i < uv.count; i++) {
+            const px = position.getX(i);
+            const py = position.getY(i);
+            const pz = position.getZ(i);
+
+            const worldX =
+                centerX +
+                px * Math.cos(angle) -
+                pz * Math.sin(angle);
+
+            const worldZ =
+                centerZ +
+                px * Math.sin(angle) +
+                pz * Math.cos(angle);
+
+            const worldY =
+                elevation + height / 2 + py;
+
+            let u;
+            let v;
+
+            if (Math.abs(normal.getY(i)) > 0.5) {
+                // Horizontal wall caps
+                u = worldX / tileWidth;
+                v = worldZ / tileHeight;
+
+            } else if (
+                Math.abs(normal.getX(i)) > 0.5
+            ) {
+                // Narrow wall ends
+                u = (
+                    -worldX * Math.sin(angle) +
+                    worldZ * Math.cos(angle)
+                ) / tileWidth;
+
+                v = worldY / tileHeight;
+
+            } else {
+                // Main wall faces
+                u = (
+                    worldX * Math.cos(angle) +
+                    worldZ * Math.sin(angle)
+                ) / tileWidth;
+
+                v = worldY / tileHeight;
+            }
+
+            uv.setXY(i, u, v);
+        }
+
+        uv.needsUpdate = true;
+    }
 
     const mesh = new THREE.Mesh(geometry, material);
 
@@ -105,6 +180,7 @@ export function addWall(group, colliders, start, end, options = {}) {
 
     return collider;
 }
+
 
 export function addSurface(group, bounds, options = {}) {
     const {

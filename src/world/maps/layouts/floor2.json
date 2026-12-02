@@ -56,7 +56,10 @@
           "width": 2.4,
           "height": 3.8
         }
-      ]
+      ],
+      "faceMaterials": {
+        "negativeZ": "brick"
+      }
     },
     {
       "id": "side_inner",
@@ -75,7 +78,10 @@
           "width": 2,
           "height": 2.5
         }
-      ]
+      ],
+      "faceMaterials": {
+        "negativeZ": "brick"
+      }
     },
     {
       "id": "side_outer",
@@ -252,20 +258,6 @@
       "material": "brick",
       "openings": [],
       "height": 27.3
-    },
-    {
-      "id": "courtyard_edge",
-      "start": [
-        -34,
-        -24
-      ],
-      "end": [
-        -34,
-        2.4
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 3.9
     },
     {
       "id": "hall_end",
@@ -700,8 +692,8 @@
       ],
       "material": "brick",
       "openings": [],
-      "height": 23.4,
-      "elevation": 3.9
+      "height": 27.3,
+      "elevation": 0
     },
     {
       "id": "courtyard_edge_upper_1",
@@ -715,8 +707,8 @@
       ],
       "material": "brick",
       "openings": [],
-      "height": 23.4,
-      "elevation": 3.9
+      "height": 27.3,
+      "elevation": 0
     },
     {
       "id": "pit_wall_0",
@@ -815,6 +807,45 @@
       "end": [
         31,
         9
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "decor_partition_0",
+      "start": [
+        -27,
+        5.5
+      ],
+      "end": [
+        -27,
+        12
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "decor_partition_1",
+      "start": [
+        -7,
+        5.5
+      ],
+      "end": [
+        -7,
+        12
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "decor_partition_2",
+      "start": [
+        3,
+        5.5
+      ],
+      "end": [
+        3,
+        12
       ],
       "material": "wall",
       "openings": []
@@ -1147,6 +1178,20 @@
       "height": 1.1,
       "elevation": 0,
       "material": "metal"
+    },
+    {
+      "id": "gap_guard",
+      "start": [
+        -34,
+        -15
+      ],
+      "end": [
+        -34,
+        -8
+      ],
+      "height": 1.1,
+      "elevation": 0,
+      "material": "metal"
     }
   ],
   "planters": [
@@ -1307,8 +1352,8 @@
       "id": "pavilion_glass",
       "wallId": "pavilion_7",
       "openingIndex": 0,
-      "type": "glassSwing",
-      "material": "glass"
+      "type": "closed",
+      "material": "door"
     },
     {
       "id": "courtyard_west_glass",
@@ -1363,8 +1408,8 @@
       "id": "pavilion_entry",
       "wallId": "main_inner",
       "openingIndex": 1,
-      "type": "glassSwing",
-      "material": "glass"
+      "type": "closed",
+      "material": "door"
     }
   ],
   "rooms": [],
