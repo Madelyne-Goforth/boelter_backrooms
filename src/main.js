@@ -18,6 +18,7 @@ import { Phone } from './ui/phone.js';
 import './ui/phone.css';
 import { Floor2 } from './world/floor2.js';
 import { LockerLevel } from './world/locker_level.js';
+import { RoofLevel } from './world/roof.js';
 
 
 // Scene
@@ -111,9 +112,25 @@ const dialogue = new Dialogue({
 });
 
 
+let roofUnlocked = false;
+
+
 // Floor Two 
-const floor = new Floor2({ elevator, dialogue, player, inventory });
+const floor = new Floor2({
+  elevator,
+  dialogue,
+  player,
+  inventory,
+  onLabEscape: () => {
+    roofUnlocked = true;
+    elevator.controls.buttons.floor9.userData.setLit(true);
+  }
+});
+
 scene.add(floor.group);
+
+const roof = new RoofLevel({ dialogue, elevator, player, doorModel: floor.lab.pivot });
+scene.add(roof.group);
 
 // Locker puzzle
 const lockerLevel = new LockerLevel({
@@ -241,6 +258,50 @@ const elevatorWorkings = new ElevatorWorkings({
 const DEV_SKIP_TO_FLOOR2 = false;
 if (DEV_SKIP_TO_FLOOR2) {
   elevatorWorkings.skipToEscape();
+}
+
+let activeLevel = {
+  update(delta) {
+    elevator.update(delta);
+    elevatorLevel.update(delta);
+    floor.update(delta);
+    lockerLevel.update(delta);
+    elevatorWorkings.update(delta);
+  }
+};
+
+function enterRoof() {
+  activeLevel = roof;
+
+  floor.group.visible = false;
+  lockerLevel.objects.visible = false;
+  elevatorLevel.objects.visible = false;
+  elevatorWorkings.shaft.visible = false;
+  elevatorWorkings.escapeLanding.visible = false;
+
+  if (elevatorWorkings.hint) {
+    elevatorWorkings.hint.hidden = true;
+  }
+
+  roof.group.visible = true;
+  roof.start();
+  scene.background.set(0x070a13);
+  scene.environment = null;
+  ambientLight.intensity = 0;
+
+  player.keys = {};
+  player.setColliders(roof.colliders);
+  player.position.copy(roof.spawn);
+  player.groundY = roof.spawn.y;
+  player.posture = 'standing';
+  player.shakeTime = 0;
+  player.yaw = 0;
+  player.pitch = 0;
+
+  camera.rotation.set(0, 0, 0);
+  player.updatePosture(1);
+  camera.position.x = player.position.x;
+  camera.position.z = player.position.z;
 }
 
 
@@ -396,6 +457,15 @@ const interaction = new Interaction(
 
         return;
       }
+       
+      if (data.action === 'floor' && data.floor === 9) {
+        if (roofUnlocked) {
+          enterRoof();
+        } else {
+          dialogue.show(['Roof access is locked. Finish the lab puzzle first.']);
+        }
+        return;
+      }
 
       if (elevatorWorkings.handleButton(data)) {
         return;
@@ -481,17 +551,7 @@ function animate() {
     player.keys = {};
   }
 
-  // Elevator animations
-  elevator.update(delta);
-
-  // Existing item puzzle
-  elevatorLevel.update(delta);
-  floor.update(delta);
-  // Update locker level
-  lockerLevel.update(delta);
-
-  // Elevator shaft, travel and malfunction
-  elevatorWorkings.update(delta);
+  activeLevel.update?.(delta);
 
   // Interaction detection
   let target = null;
@@ -536,6 +596,12 @@ function animate() {
   }
 
   renderer.render(scene, camera);
+}
+
+const DEV_SKIP_TO_ROOF = true;
+
+if (DEV_SKIP_TO_ROOF) {
+  enterRoof();
 }
 
 animate();
