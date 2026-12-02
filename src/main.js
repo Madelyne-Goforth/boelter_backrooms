@@ -156,7 +156,7 @@ const lockerLevel = new LockerLevel({
   onInputChange: () => {
     player.keys = {};
   },
-  position: [11.55, 0, 3.86],
+  position: [20.35, 0, 3.86],
   rotation: -Math.PI / 2
 });
 

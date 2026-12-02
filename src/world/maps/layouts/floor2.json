@@ -590,7 +590,10 @@
         -2.6
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "faceMaterials": {
+        "negativeZ": "brick"
+      }
     },
     {
       "id": "up_r1",
@@ -1096,7 +1099,7 @@
         }
       ],
       "faceMaterials": {
-        "positiveZ": "makerFacade"
+        "positiveZ": "brick"
       }
     },
     {
@@ -1118,7 +1121,7 @@
         }
       ],
       "faceMaterials": {
-        "positiveZ": "seasFacade"
+        "positiveZ": "brick"
       }
     },
     {

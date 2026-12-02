@@ -111,12 +111,12 @@ this.lab = new ScienceLab({
     this.exitedElevator = false;
 
     // lil bit of moonlight for courtyard
-  const moonlight = new THREE.PointLight(
-      0xbacaff, 18, 25, 2
-  );
+    const moonlight = new THREE.PointLight(
+        0xbacaff, 65, 45, 2
+    );
 
-  moonlight.position.set(-4, 6, -10);
-  this.group.add(moonlight);
+    moonlight.position.set(-12, 8, -15);
+    this.group.add(moonlight);
   }
 
 

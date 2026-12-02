@@ -73,7 +73,15 @@ export class FloorBuilder {
             const firstCollider = this.colliders.length;
 
             const options = {
-                material: materials[wall.material],
+                material: materials[wall.material] ?? materials.wall,
+                faceMaterials: Object.fromEntries(
+                    Object.entries(wall.faceMaterials ?? {}).map(
+                        ([face, name]) => [
+                            face,
+                            materials[name] ?? materials[wall.material] ?? materials.wall
+                        ]
+                    )
+                ),
                 height: wall.height ?? this.defaults.wallHeight ?? 3,
                 thickness: wall.thickness ?? this.defaults.wallThickness ?? 0.2,
                 elevation: wall.elevation ?? 0

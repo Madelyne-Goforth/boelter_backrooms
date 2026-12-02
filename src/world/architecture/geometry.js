@@ -42,6 +42,7 @@ export function addBox(group, colliders, min, max, options = {}) {
 }
 
 
+
 export function addWall(
     group,
     colliders,
@@ -51,6 +52,7 @@ export function addWall(
 ) {
     const {
         material,
+        faceMaterials = {},
         height = 3,
         thickness = 0.2,
         elevation = 0,
@@ -78,80 +80,161 @@ export function addWall(
         thickness
     );
 
-    // Dimension-aware texture coordinates
-    if (
-        material?.userData?.tileWidth &&
-        material?.userData?.tileHeight
-    ) {
-        const uv = geometry.attributes.uv;
-        const normal = geometry.attributes.normal;
-        const position = geometry.attributes.position;
+    // material for each face of the box
+    const wallMaterials = Array(6).fill(material);
 
-        const tileWidth = material.userData.tileWidth;
-        const tileHeight = material.userData.tileHeight;
+    const faceNormals = [
+        [1, 0, 0],
+        [-1, 0, 0],
+        [0, 1, 0],
+        [0, -1, 0],
+        [0, 0, 1],
+        [0, 0, -1]
+    ];
 
-        const centerX = (x1 + x2) / 2;
-        const centerZ = (z1 + z2) / 2;
+    const rotation = new THREE.Matrix4()
+        .makeRotationY(-angle);
 
-        for (let i = 0; i < uv.count; i++) {
-            const px = position.getX(i);
-            const py = position.getY(i);
-            const pz = position.getZ(i);
+    // figure out which faces point in world directions
+    const directions = {
+        positiveX: [1, 0, 0],
+        negativeX: [-1, 0, 0],
+        positiveZ: [0, 0, 1],
+        negativeZ: [0, 0, -1]
+    };
 
-            const worldX =
-                centerX +
-                px * Math.cos(angle) -
-                pz * Math.sin(angle);
+    for (const [face, mat] of Object.entries(faceMaterials)) {
+        if (!mat) continue;
 
-            const worldZ =
-                centerZ +
-                px * Math.sin(angle) +
-                pz * Math.cos(angle);
-
-            const worldY =
-                elevation + height / 2 + py;
-
-            let u;
-            let v;
-
-            if (Math.abs(normal.getY(i)) > 0.5) {
-                // Horizontal wall caps
-                u = worldX / tileWidth;
-                v = worldZ / tileHeight;
-
-            } else if (
-                Math.abs(normal.getX(i)) > 0.5
-            ) {
-                // Narrow wall ends
-                u = (
-                    -worldX * Math.sin(angle) +
-                    worldZ * Math.cos(angle)
-                ) / tileWidth;
-
-                v = worldY / tileHeight;
-
-            } else {
-                // Main wall faces
-                u = (
-                    worldX * Math.cos(angle) +
-                    worldZ * Math.sin(angle)
-                ) / tileWidth;
-
-                v = worldY / tileHeight;
-            }
-
-            uv.setXY(i, u, v);
+        // relative to start -> end
+        if (face === "left") {
+            wallMaterials[4] = mat;
+            continue;
         }
 
-        uv.needsUpdate = true;
+        if (face === "right") {
+            wallMaterials[5] = mat;
+            continue;
+        }
+
+        if (face === "top") {
+            wallMaterials[2] = mat;
+            continue;
+        }
+
+        if (face === "bottom") {
+            wallMaterials[3] = mat;
+            continue;
+        }
+
+        const direction = directions[face];
+        if (!direction) continue;
+
+        const target = new THREE.Vector3(...direction);
+
+        let bestIndex = 0;
+        let bestDot = -Infinity;
+
+        for (let i = 0; i < faceNormals.length; i++) {
+            const normal = new THREE.Vector3(
+                ...faceNormals[i]
+            ).transformDirection(rotation);
+
+            const dot = normal.dot(target);
+
+            if (dot > bestDot) {
+                bestDot = dot;
+                bestIndex = i;
+            }
+        }
+
+        wallMaterials[bestIndex] = mat;
     }
 
-    const mesh = new THREE.Mesh(geometry, material);
+    // texture scaling per face
+    const uv = geometry.attributes.uv;
+    const normal = geometry.attributes.normal;
+    const position = geometry.attributes.position;
+
+    const centerX = (x1 + x2) / 2;
+    const centerZ = (z1 + z2) / 2;
+
+    for (let i = 0; i < uv.count; i++) {
+        const nx = normal.getX(i);
+        const ny = normal.getY(i);
+        const nz = normal.getZ(i);
+
+        let faceIndex;
+
+        if (nx > 0.5) faceIndex = 0;
+        else if (nx < -0.5) faceIndex = 1;
+        else if (ny > 0.5) faceIndex = 2;
+        else if (ny < -0.5) faceIndex = 3;
+        else if (nz > 0.5) faceIndex = 4;
+        else faceIndex = 5;
+
+        const mat = wallMaterials[faceIndex];
+
+        const tileWidth = mat?.userData?.tileWidth;
+        const tileHeight = mat?.userData?.tileHeight;
+
+        if (!tileWidth || !tileHeight) continue;
+
+        const px = position.getX(i);
+        const py = position.getY(i);
+        const pz = position.getZ(i);
+
+        const worldX =
+            centerX +
+            px * Math.cos(angle) -
+            pz * Math.sin(angle);
+
+        const worldZ =
+            centerZ +
+            px * Math.sin(angle) +
+            pz * Math.cos(angle);
+
+        const worldY =
+            elevation + height / 2 + py;
+
+        let u;
+        let v;
+
+        if (Math.abs(ny) > 0.5) {
+            u = worldX / tileWidth;
+            v = worldZ / tileHeight;
+
+        } else if (Math.abs(nx) > 0.5) {
+            u = (
+                -worldX * Math.sin(angle) +
+                worldZ * Math.cos(angle)
+            ) / tileWidth;
+
+            v = worldY / tileHeight;
+
+        } else {
+            u = (
+                worldX * Math.cos(angle) +
+                worldZ * Math.sin(angle)
+            ) / tileWidth;
+
+            v = worldY / tileHeight;
+        }
+
+        uv.setXY(i, u, v);
+    }
+
+    uv.needsUpdate = true;
+
+    const mesh = new THREE.Mesh(
+        geometry,
+        wallMaterials
+    );
 
     mesh.position.set(
-        (x1 + x2) / 2,
+        centerX,
         elevation + height / 2,
-        (z1 + z2) / 2
+        centerZ
     );
 
     mesh.rotation.y = -angle;
@@ -160,6 +243,7 @@ export function addWall(
     group.add(mesh);
     mesh.updateMatrix();
 
+    // same collision geometry as before
     geometry.computeBoundingBox();
 
     const box = geometry.boundingBox.clone()
@@ -180,6 +264,7 @@ export function addWall(
 
     return collider;
 }
+
 
 
 export function addSurface(group, bounds, options = {}) {
