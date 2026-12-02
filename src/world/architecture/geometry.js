@@ -231,7 +231,18 @@ export function addWallWithOpenings(
             openingHeight <= 0 ||
             openingHeight > height) {
             throw new Error("Invalid wall opening");
+            
         }
+                throw new Error(
+            `Invalid wall opening: ${JSON.stringify({
+                start,
+                end,
+                length,
+                height,
+                opening,
+                cursor
+            })}`
+        );
 
         // Build full-height wall before opening
         if (openingStart > cursor) {

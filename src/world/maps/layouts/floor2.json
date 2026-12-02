@@ -1,4 +1,10 @@
 {
+    "name": "Floor 2",
+    "defaults": {
+        "wallHeight": 3.9,
+        "wallThickness": 0.2,
+        "surfaceThickness": 0.1
+    },
   "walls": [
     {
       "id": "main_outer",
