@@ -25,8 +25,13 @@ export class SquirrelModel {
             roughness: 0.96
         });
 
+        // fur shouldnt glow in the dark lol
         this.hair = new THREE.LineBasicMaterial({
-            vertexColors: true
+            vertexColors: true,
+            color: 0x777777,
+            transparent: true,
+            opacity: 0.65,
+            depthWrite: false
         });
 
         this.eye = new THREE.MeshStandardMaterial({

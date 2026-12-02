@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { BoelterFloor } from '../architecture/boelter_floor.js';
 import { HallCeiling } from '../architecture/hall_ceiling.js';
 import { ScienceLab } from '../rooms/science_lab.js';
-import { Squirrel } from '../entities/squirrel.js';
+import { Squirrel } from '../entities/squirrel/squirrel.js';
 import { FloorBuilder } from '../architecture/floor_builder.js';
 import floor2Layout from '../maps/layouts/floor2.json';
 
@@ -29,21 +29,24 @@ export class Floor2 {
     this.elevator = elevator;
 
     // Primary architecture from JSON
-this.builder = new FloorBuilder(floor2Layout);
-this.group.add(this.builder.group);
-this.squirrel = new Squirrel({
-    position: [-5, 0, 4],
+  this.builder = new FloorBuilder(floor2Layout);
+  this.group.add(this.builder.group);
+  this.squirrel = new Squirrel({
+      position: [-5, 0, -10],
 
-    waypoints: [
-        [-9, 0, 4],
-        [-5, 0, 4],
-        [0, 0, 4],
-        [5, 0, 4]
-    ],
+      waypoints: [
+          [-5, 0, -10],
+          [-5, 0, -15],
+          [-2, 0, -15],
+          [-2, 0, -10],
+          [-3, 0, -6]
+      ],
 
-    walkSpeed: 0.9,
-    runSpeed: 3.2
-});
+      walkSpeed: 0.7,
+      runSpeed: 3.8
+  });
+
+this.group.add(this.squirrel.group);
 
 this.group.add(this.squirrel.group);
 
@@ -106,7 +109,17 @@ this.lab = new ScienceLab({
     this.player = player;
     this.mood = { ready: false, active: false, t: 0, scene: null, ambient: null, baseAmbient: 0, baseEnv: 1 };
     this.exitedElevator = false;
+
+    // lil bit of moonlight for courtyard
+  const moonlight = new THREE.PointLight(
+      0xbacaff, 18, 25, 2
+  );
+
+  moonlight.position.set(-4, 6, -10);
+  this.group.add(moonlight);
   }
+
+
   updateMood(delta) {
     const m = this.mood;
 
