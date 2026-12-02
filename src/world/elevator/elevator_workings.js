@@ -87,11 +87,18 @@ export class ElevatorWorkings {
     this.escapeLanding = landing;
   }
 
-  showEscapeLanding() {
-    if (!this.escapeLanding) return;
-    this.escapeLanding.position.y = this.elevator.group.position.y;
-    this.escapeLanding.visible = true;
-  }
+    showEscapeLanding() {
+        if (!this.escapeLanding) return;
+
+        this.escapeLanding.position.y =
+            this.elevator.group.position.y;
+
+        this.escapeLanding.visible = true;
+
+        if (this.shaft) {
+            this.shaft.visible = false;
+        }
+    }
 
   // Cut power to the ceiling fixtures, including self-lit panels
   setCeilingLights(enabled) {
