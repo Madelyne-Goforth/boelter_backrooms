@@ -8,24 +8,24 @@ import { Squirrel } from '../entities/squirrel/squirrel.js';
 import { FloorBuilder } from '../architecture/floor_builder.js';
 import floor2Layout from '../maps/layouts/floor2.json';
 
-const LAB_DOOR_X = -17;   
-const HALL_AMBIENT = 0.10;        
-const HALL_ENVIRONMENT = 0.25;    
-const HALL_START_Z = 2.3;         
+const LAB_DOOR_X = -17;
 
+const HALL_AMBIENT = 0.10;
+const HALL_ENVIRONMENT = 0.25;
+const HALL_START_Z = 2.3;
 
 export const FLOOR_DROP = 0.65;
+
 const GATE_Z_MIN = 2.08;
 const GATE_Z_MAX = 2.32;
-const CRAWL_EYE_HEIGHT = 0.6;    
+const CRAWL_EYE_HEIGHT = 0.6;
 
 export class Floor2 {
- 
   constructor({ elevator, dialogue, player, inventory = null, onLabEscape = null }) {
     this.group = new THREE.Group();
-    this.group.visible = false;      
+    this.group.visible = false;
     this.revealed = false;
-    this.floorY = 0;                 
+    this.floorY = 0;
     this.elevator = elevator;
 
     // Primary architecture from JSON
@@ -106,6 +106,10 @@ this.lab = new ScienceLab({
     };
     this.colliders.push(this.gate);
 
+    const { xRight, xLeft, z0, zFar } = this.hallFloor.hall;
+    this.squirrel = new Squirrel({ xMin: xRight + 2, xMax: xLeft - 4, z: (z0 + zFar) / 2 - 0.3 });
+    this.group.add(this.squirrel.group);
+
     this.player = player;
     this.mood = { ready: false, active: false, t: 0, scene: null, ambient: null, baseAmbient: 0, baseEnv: 1 };
     this.exitedElevator = false;
@@ -124,7 +128,7 @@ this.lab = new ScienceLab({
     const m = this.mood;
 
     if (!m.ready) {
-      const scene = this.group.parent;          
+      const scene = this.group.parent;
       if (!scene) return;
       m.scene = scene;
       m.ambient = scene.children.find((c) => c.isAmbientLight) ?? null;
@@ -152,6 +156,7 @@ this.lab = new ScienceLab({
     this.group.visible = true;
     return this.floorY;
   }
+
   updateCrawlExit(delta) {
     const p = this.player;
     // Once outside, stop applying elevator movement logic
@@ -190,12 +195,13 @@ this.lab = new ScienceLab({
   }
 
   update(delta = 0.016) {
-    this.hallFloor.update();     
+    this.hallFloor.update();
 
     if (!this.revealed) {
       this.hallFloor.doorBlock.solid = true;
       return;
     }
+
     this.updateCrawlExit(delta);
     this.builder.update(delta);
     this.squirrel.update(delta, this.player.position);
