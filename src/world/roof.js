@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { addRoofChair } from './roof_chair.js';
 
 export class RoofLevel {
-  constructor({ dialogue, elevator, player, doorModel }) {
+  constructor({ dialogue, elevator, player, doorModel, inventory }) {
     this.doorModel = doorModel;
     this.dialogue = dialogue;
     this.arrivalElevator = elevator;
@@ -45,6 +46,18 @@ export class RoofLevel {
 
     this.addArrivalElevator(cabFrontZ);
     this.addEntryway(roofDoorZ, cabFrontZ, concrete);
+
+    addRoofChair({
+      group: this.group,
+      colliders: this.colliders,
+      player: this.player,
+      inventory,
+      dialogue
+    });
+
+    const chairLight = new THREE.PointLight(0xc9d5e9, 12, 5);
+    chairLight.position.set(0.7, 2.0, 1.4);
+    this.group.add(chairLight);
 
     this.group.add(new THREE.HemisphereLight(0x9eafd9, 0x202126, 0.42));
 

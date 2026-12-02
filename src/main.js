@@ -129,7 +129,13 @@ const floor = new Floor2({
 
 scene.add(floor.group);
 
-const roof = new RoofLevel({ dialogue, elevator, player, doorModel: floor.lab.pivot });
+const roof = new RoofLevel({
+  dialogue,
+  elevator,
+  player,
+  doorModel: floor.lab.pivot,
+  inventory
+});
 scene.add(roof.group);
 
 // Locker puzzle
