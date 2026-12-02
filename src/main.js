@@ -238,7 +238,7 @@ const elevatorWorkings = new ElevatorWorkings({
 });
 
 // dev only so can skip
-const DEV_SKIP_TO_FLOOR2 = false;
+const DEV_SKIP_TO_FLOOR2 = true;
 if (DEV_SKIP_TO_FLOOR2) {
   elevatorWorkings.skipToEscape();
 }

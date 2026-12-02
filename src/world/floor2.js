@@ -3,25 +3,26 @@ import * as THREE from 'three';
 import { BoelterFloor } from './boelter_floor.js';
 import { HallCeiling } from './hall_ceiling.js';
 import { ScienceLab } from './science_lab.js';
+import { Squirrel } from './squirrel.js';
 
-const LAB_DOOR_X = -17;   
-const HALL_AMBIENT = 0.10;        
-const HALL_ENVIRONMENT = 0.25;    
-const HALL_START_Z = 2.3;         
+const LAB_DOOR_X = -17;
 
+const HALL_AMBIENT = 0.10;
+const HALL_ENVIRONMENT = 0.25;
+const HALL_START_Z = 2.3;
 
 export const FLOOR_DROP = 0.65;
+
 const GATE_Z_MIN = 2.08;
 const GATE_Z_MAX = 2.32;
-const CRAWL_EYE_HEIGHT = 0.6;    
+const CRAWL_EYE_HEIGHT = 0.6;
 
 export class Floor2 {
- 
   constructor({ elevator, dialogue, player, inventory = null, onLabEscape = null }) {
     this.group = new THREE.Group();
-    this.group.visible = false;      
+    this.group.visible = false;
     this.revealed = false;
-    this.floorY = 0;                 
+    this.floorY = 0;
     this.elevator = elevator;
 
     this.hallFloor = new BoelterFloor({
@@ -61,14 +62,19 @@ export class Floor2 {
     };
     this.colliders.push(this.gate);
 
+    const { xRight, xLeft, z0, zFar } = this.hallFloor.hall;
+    this.squirrel = new Squirrel({ xMin: xRight + 2, xMax: xLeft - 4, z: (z0 + zFar) / 2 - 0.3 });
+    this.group.add(this.squirrel.group);
+
     this.player = player;
     this.mood = { ready: false, active: false, t: 0, scene: null, ambient: null, baseAmbient: 0, baseEnv: 1 };
   }
+
   updateMood(delta) {
     const m = this.mood;
 
     if (!m.ready) {
-      const scene = this.group.parent;          
+      const scene = this.group.parent;
       if (!scene) return;
       m.scene = scene;
       m.ambient = scene.children.find((c) => c.isAmbientLight) ?? null;
@@ -96,6 +102,7 @@ export class Floor2 {
     this.group.visible = true;
     return this.floorY;
   }
+
   updateCrawlExit(delta) {
     const p = this.player;
     const insideGate = p.position.z > GATE_Z_MIN && p.position.z < GATE_Z_MAX &&
@@ -116,16 +123,19 @@ export class Floor2 {
   }
 
   update(delta = 0.016) {
-    this.hallFloor.update();     
+    this.hallFloor.update();
 
     if (!this.revealed) {
       this.hallFloor.doorBlock.solid = true;
       return;
     }
+
     this.updateCrawlExit(delta);
-    this.ceiling.update(delta);  
-    this.lab.update(delta);     
-    this.updateMood(delta);     
+    this.squirrel.update(delta);
+    this.ceiling.update(delta);
+    this.lab.update(delta);
+    this.updateMood(delta);
+
     const target = this.lab.sealed ? 0 : 1;
     this.ceiling.master += (target - this.ceiling.master) * Math.min(1, delta * 5);
   }
