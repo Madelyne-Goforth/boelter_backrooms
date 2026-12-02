@@ -47,6 +47,11 @@
           "height": 3.8
         },
         {
+          "offset": 16,
+          "width": 4,
+          "height": 3.8
+        },
+        {
           "offset": 32.8,
           "width": 2.4,
           "height": 3.8
@@ -112,7 +117,23 @@
         5.5
       ],
       "material": "wall",
-      "openings": []
+      "openings": [
+        {
+          "offset": 4,
+          "width": 1.2,
+          "height": 2.2
+        },
+        {
+          "offset": 13,
+          "width": 1.2,
+          "height": 2.2
+        },
+        {
+          "offset": 25,
+          "width": 3,
+          "height": 3.8
+        }
+      ]
     },
     {
       "id": "side_end",
@@ -139,34 +160,6 @@
       ],
       "material": "wall",
       "openings": []
-    },
-    {
-      "id": "courtyard_back",
-      "start": [
-        -30,
-        -24
-      ],
-      "end": [
-        8,
-        -24
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 12
-    },
-    {
-      "id": "courtyard_edge",
-      "start": [
-        -30,
-        -24
-      ],
-      "end": [
-        -34,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 3.9
     },
     {
       "id": "room_partition_0",
@@ -247,64 +240,45 @@
       "openings": []
     },
     {
-      "id": "pit_wall_0",
+      "id": "courtyard_back",
       "start": [
-        -1,
-        -19
+        -34,
+        -24
       ],
       "end": [
-        5,
-        -19
+        8,
+        -24
       ],
-      "material": "wall",
+      "material": "brick",
       "openings": [],
-      "height": 4,
-      "elevation": -4
+      "height": 27.3
     },
     {
-      "id": "pit_wall_1",
+      "id": "courtyard_edge",
       "start": [
-        5,
-        -19
+        -34,
+        -24
       ],
       "end": [
-        5,
-        -5
+        -34,
+        2.4
       ],
-      "material": "wall",
+      "material": "brick",
       "openings": [],
-      "height": 4,
-      "elevation": -4
+      "height": 3.9
     },
     {
-      "id": "pit_wall_2",
+      "id": "hall_end",
       "start": [
-        5,
-        -5
+        -34,
+        2.4
       ],
       "end": [
-        -1,
-        -5
+        -34,
+        5.5
       ],
       "material": "wall",
-      "openings": [],
-      "height": 4,
-      "elevation": -4
-    },
-    {
-      "id": "pit_wall_3",
-      "start": [
-        -1,
-        -5
-      ],
-      "end": [
-        -1,
-        -19
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 4,
-      "elevation": -4
+      "openings": []
     },
     {
       "id": "pavilion_0",
@@ -317,7 +291,8 @@
         -1
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_1",
@@ -326,98 +301,189 @@
         -1
       ],
       "end": [
-        -21,
-        -3
+        -20,
+        -2
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_2",
       "start": [
-        -21,
-        -3
+        -20,
+        -2
       ],
       "end": [
-        -22,
-        -6
+        -21.5,
+        -3.5
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_3",
       "start": [
-        -22,
-        -6
+        -21.5,
+        -3.5
       ],
       "end": [
         -22,
-        -11
+        -5.5
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_4",
       "start": [
         -22,
-        -11
+        -5.5
       ],
       "end": [
-        -10,
-        -11
+        -22,
+        -10
       ],
       "material": "wall",
-      "openings": [
-        {
-          "offset": 5,
-          "width": 2,
-          "height": 2.4
-        }
-      ]
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_5",
       "start": [
-        -10,
-        -11
+        -22,
+        -10
       ],
       "end": [
-        -10,
-        -6
+        -21,
+        -12
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_6",
       "start": [
-        -10,
-        -6
+        -21,
+        -12
       ],
       "end": [
-        -11,
-        -3
+        -19,
+        -13
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
       "id": "pavilion_7",
       "start": [
+        -19,
+        -13
+      ],
+      "end": [
+        -13,
+        -13
+      ],
+      "material": "wall",
+      "openings": [
+        {
+          "offset": 2,
+          "width": 2,
+          "height": 2.5
+        }
+      ],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_8",
+      "start": [
+        -13,
+        -13
+      ],
+      "end": [
         -11,
-        -3
+        -12
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_9",
+      "start": [
+        -11,
+        -12
+      ],
+      "end": [
+        -10,
+        -10
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_10",
+      "start": [
+        -10,
+        -10
+      ],
+      "end": [
+        -10,
+        -5.5
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_11",
+      "start": [
+        -10,
+        -5.5
+      ],
+      "end": [
+        -10.5,
+        -3.5
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_12",
+      "start": [
+        -10.5,
+        -3.5
+      ],
+      "end": [
+        -12,
+        -2
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "pavilion_13",
+      "start": [
+        -12,
+        -2
       ],
       "end": [
         -14,
         -1
       ],
       "material": "wall",
-      "openings": []
+      "openings": [],
+      "height": 7.8
     },
     {
-      "id": "pavilion_8",
+      "id": "pavilion_14",
       "start": [
         -14,
         -1
@@ -425,6 +491,330 @@
       "end": [
         -14,
         2.4
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 7.8
+    },
+    {
+      "id": "main_inner_upper",
+      "start": [
+        -34,
+        2.4
+      ],
+      "end": [
+        8,
+        2.4
+      ],
+      "material": "brick",
+      "openings": [],
+      "height": 23.4,
+      "elevation": 3.9
+    },
+    {
+      "id": "side_inner_upper",
+      "start": [
+        8,
+        -24
+      ],
+      "end": [
+        8,
+        2.4
+      ],
+      "material": "brick",
+      "openings": [],
+      "height": 23.4,
+      "elevation": 3.9
+    },
+    {
+      "id": "elevator_shell_left",
+      "start": [
+        -2.2,
+        2.4
+      ],
+      "end": [
+        -2.2,
+        -3.5
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 12
+    },
+    {
+      "id": "elevator_shell_back",
+      "start": [
+        -2.2,
+        -3.5
+      ],
+      "end": [
+        2.2,
+        -3.5
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 12
+    },
+    {
+      "id": "elevator_shell_right",
+      "start": [
+        2.2,
+        -3.5
+      ],
+      "end": [
+        2.2,
+        2.4
+      ],
+      "material": "wall",
+      "openings": [],
+      "height": 12
+    },
+    {
+      "id": "annex_outer",
+      "start": [
+        31,
+        -24
+      ],
+      "end": [
+        31,
+        12
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "annex_north",
+      "start": [
+        19,
+        -24
+      ],
+      "end": [
+        31,
+        -24
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "annex_south",
+      "start": [
+        12,
+        12
+      ],
+      "end": [
+        31,
+        12
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "annex_hall_inner",
+      "start": [
+        23,
+        -24
+      ],
+      "end": [
+        23,
+        5.5
+      ],
+      "material": "wall",
+      "openings": [
+        {
+          "offset": 5,
+          "width": 1.2,
+          "height": 2.2
+        },
+        {
+          "offset": 14,
+          "width": 1.2,
+          "height": 2.2
+        },
+        {
+          "offset": 23,
+          "width": 1.2,
+          "height": 2.2
+        }
+      ]
+    },
+    {
+      "id": "annex_partition_a",
+      "start": [
+        23,
+        -14
+      ],
+      "end": [
+        31,
+        -14
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "annex_partition_b",
+      "start": [
+        23,
+        -4
+      ],
+      "end": [
+        31,
+        -4
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "annex_hall_end",
+      "start": [
+        27,
+        5.5
+      ],
+      "end": [
+        31,
+        5.5
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "south_gap_cap",
+      "start": [
+        -21,
+        12
+      ],
+      "end": [
+        -13,
+        12
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "courtyard_edge_upper_0",
+      "start": [
+        -34,
+        -24
+      ],
+      "end": [
+        -34,
+        -15
+      ],
+      "material": "brick",
+      "openings": [],
+      "height": 23.4,
+      "elevation": 3.9
+    },
+    {
+      "id": "courtyard_edge_upper_1",
+      "start": [
+        -34,
+        -8
+      ],
+      "end": [
+        -34,
+        2.4
+      ],
+      "material": "brick",
+      "openings": [],
+      "height": 23.4,
+      "elevation": 3.9
+    },
+    {
+      "id": "pit_wall_0",
+      "start": [
+        3,
+        -9
+      ],
+      "end": [
+        4,
+        -9
+      ],
+      "height": 4,
+      "elevation": -4,
+      "material": "concrete",
+      "openings": []
+    },
+    {
+      "id": "pit_wall_1",
+      "start": [
+        6,
+        -9
+      ],
+      "end": [
+        8,
+        -9
+      ],
+      "height": 4,
+      "elevation": -4,
+      "material": "concrete",
+      "openings": []
+    },
+    {
+      "id": "pit_wall_2",
+      "start": [
+        8,
+        -9
+      ],
+      "end": [
+        8,
+        -1
+      ],
+      "height": 4,
+      "elevation": -4,
+      "material": "concrete",
+      "openings": []
+    },
+    {
+      "id": "pit_wall_3",
+      "start": [
+        8,
+        -1
+      ],
+      "end": [
+        3,
+        -1
+      ],
+      "height": 4,
+      "elevation": -4,
+      "material": "concrete",
+      "openings": []
+    },
+    {
+      "id": "pit_wall_4",
+      "start": [
+        3,
+        -1
+      ],
+      "end": [
+        3,
+        -9
+      ],
+      "height": 4,
+      "elevation": -4,
+      "material": "concrete",
+      "openings": []
+    },
+    {
+      "id": "storage_divider",
+      "start": [
+        27,
+        5.5
+      ],
+      "end": [
+        27,
+        9
+      ],
+      "material": "wall",
+      "openings": []
+    },
+    {
+      "id": "storage_back",
+      "start": [
+        27,
+        9
+      ],
+      "end": [
+        31,
+        9
       ],
       "material": "wall",
       "openings": []
@@ -522,51 +912,6 @@
       "elevation": 3.9
     },
     {
-      "id": "court_left",
-      "minX": -34,
-      "maxX": -1,
-      "minZ": -24,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0
-    },
-    {
-      "id": "court_right",
-      "minX": 5,
-      "maxX": 8,
-      "minZ": -24,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0
-    },
-    {
-      "id": "court_rear",
-      "minX": -1,
-      "maxX": 5,
-      "minZ": -24,
-      "maxZ": -19,
-      "material": "floor",
-      "elevation": 0
-    },
-    {
-      "id": "court_front",
-      "minX": -1,
-      "maxX": 5,
-      "minZ": -5,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0
-    },
-    {
-      "id": "pit",
-      "minX": -1,
-      "maxX": 5,
-      "minZ": -19,
-      "maxZ": -5,
-      "material": "floor",
-      "elevation": -4
-    },
-    {
       "id": "pavilion_roof",
       "points": [
         [
@@ -578,28 +923,52 @@
           -1
         ],
         [
+          -20,
+          -2
+        ],
+        [
+          -21.5,
+          -3.5
+        ],
+        [
+          -22,
+          -5.5
+        ],
+        [
+          -22,
+          -10
+        ],
+        [
           -21,
-          -3
+          -12
         ],
         [
-          -22,
-          -6
+          -19,
+          -13
         ],
         [
-          -22,
-          -11
-        ],
-        [
-          -10,
-          -11
-        ],
-        [
-          -10,
-          -6
+          -13,
+          -13
         ],
         [
           -11,
-          -3
+          -12
+        ],
+        [
+          -10,
+          -10
+        ],
+        [
+          -10,
+          -5.5
+        ],
+        [
+          -10.5,
+          -3.5
+        ],
+        [
+          -12,
+          -2
         ],
         [
           -14,
@@ -611,6 +980,96 @@
         ]
       ],
       "material": "ceiling",
+      "elevation": 7.8
+    },
+    {
+      "id": "pavilion_interior_floor",
+      "minX": -18,
+      "maxX": -14,
+      "minZ": -1,
+      "maxZ": 2.4,
+      "material": "floor",
+      "elevation": 0
+    },
+    {
+      "id": "elevator_roof",
+      "minX": -2.2,
+      "maxX": 2.2,
+      "minZ": -3.5,
+      "maxZ": 2.4,
+      "material": "ceiling",
+      "elevation": 12
+    },
+    {
+      "id": "annex_floor",
+      "minX": 19,
+      "maxX": 31,
+      "minZ": -24,
+      "maxZ": 12,
+      "material": "floor",
+      "elevation": 0
+    },
+    {
+      "id": "annex_ceiling",
+      "minX": 19,
+      "maxX": 31,
+      "minZ": -24,
+      "maxZ": 12,
+      "material": "ceiling",
+      "elevation": 3.9
+    },
+    {
+      "id": "court_west",
+      "minX": -34,
+      "maxX": 3,
+      "minZ": -24,
+      "maxZ": 2.4,
+      "elevation": 0,
+      "material": "outdoorFloor"
+    },
+    {
+      "id": "court_north",
+      "minX": 3,
+      "maxX": 8,
+      "minZ": -24,
+      "maxZ": -9,
+      "elevation": 0,
+      "material": "outdoorFloor"
+    },
+    {
+      "id": "court_south",
+      "minX": 3,
+      "maxX": 8,
+      "minZ": -1,
+      "maxZ": 2.4,
+      "elevation": 0,
+      "material": "outdoorFloor"
+    },
+    {
+      "id": "pit",
+      "minX": 3,
+      "maxX": 8,
+      "minZ": -9,
+      "maxZ": -1,
+      "elevation": -4,
+      "material": "concrete"
+    },
+    {
+      "id": "junction_floor",
+      "minX": 12,
+      "maxX": 19,
+      "minZ": 5.5,
+      "maxZ": 12,
+      "material": "floor",
+      "elevation": 0
+    },
+    {
+      "id": "junction_ceiling",
+      "minX": 12,
+      "maxX": 19,
+      "minZ": 5.5,
+      "maxZ": 12,
+      "material": "ceiling",
       "elevation": 3.9
     }
   ],
@@ -618,12 +1077,12 @@
     {
       "id": "pit_stairs",
       "start": [
-        1,
-        -19
+        5,
+        -9
       ],
       "end": [
-        1,
-        -11
+        5,
+        -1.5
       ],
       "width": 2,
       "startElevation": 0,
@@ -636,12 +1095,12 @@
     {
       "id": "rail_0",
       "start": [
-        -1,
-        -19
+        3,
+        -9
       ],
       "end": [
-        0,
-        -19
+        4,
+        -9
       ],
       "height": 1.1,
       "elevation": 0,
@@ -650,12 +1109,12 @@
     {
       "id": "rail_1",
       "start": [
-        2,
-        -19
+        6,
+        -9
       ],
       "end": [
-        5,
-        -19
+        8,
+        -9
       ],
       "height": 1.1,
       "elevation": 0,
@@ -664,12 +1123,12 @@
     {
       "id": "rail_2",
       "start": [
-        5,
-        -19
+        8,
+        -1
       ],
       "end": [
-        5,
-        -5
+        3,
+        -1
       ],
       "height": 1.1,
       "elevation": 0,
@@ -678,26 +1137,12 @@
     {
       "id": "rail_3",
       "start": [
-        5,
-        -5
+        3,
+        -1
       ],
       "end": [
-        -1,
-        -5
-      ],
-      "height": 1.1,
-      "elevation": 0,
-      "material": "metal"
-    },
-    {
-      "id": "rail_4",
-      "start": [
-        -1,
-        -5
-      ],
-      "end": [
-        -1,
-        -19
+        3,
+        -9
       ],
       "height": 1.1,
       "elevation": 0,
@@ -709,20 +1154,28 @@
       "id": "planter_0",
       "points": [
         [
-          -27,
-          -23
+          -31,
+          -22
         ],
         [
-          -24,
-          -23
+          -25,
+          -22
         ],
         [
           -24,
           -21
         ],
         [
-          -27,
-          -21
+          -24,
+          -19
+        ],
+        [
+          -30,
+          -19
+        ],
+        [
+          -31,
+          -20
         ]
       ],
       "height": 0.5,
@@ -733,19 +1186,27 @@
       "points": [
         [
           -20,
-          -23
+          -22
         ],
         [
-          -17,
-          -23
+          -12,
+          -22
         ],
         [
-          -17,
+          -11,
           -21
+        ],
+        [
+          -12,
+          -19
         ],
         [
           -20,
-          -21
+          -19
+        ],
+        [
+          -21,
+          -20
         ]
       ],
       "height": 0.5,
@@ -755,20 +1216,24 @@
       "id": "planter_2",
       "points": [
         [
-          -13,
-          -23
+          -8,
+          -22
         ],
         [
-          -10,
-          -23
+          -5,
+          -22
         ],
         [
-          -10,
+          -4,
           -21
         ],
         [
-          -13,
-          -21
+          -4,
+          -18
+        ],
+        [
+          -8,
+          -18
         ]
       ],
       "height": 0.5,
@@ -778,20 +1243,24 @@
       "id": "planter_3",
       "points": [
         [
-          -6,
-          -23
+          -31,
+          -12
         ],
         [
-          -3,
-          -23
+          -28,
+          -13
         ],
         [
-          -3,
-          -21
+          -26,
+          -12
         ],
         [
-          -6,
-          -21
+          -26,
+          -8
+        ],
+        [
+          -30,
+          -8
         ]
       ],
       "height": 0.5,
@@ -814,14 +1283,14 @@
       "material": "door"
     },
     {
-      "id": "side_outer_door_0",
+      "id": "makerspace_front",
       "wallId": "side_outer",
       "openingIndex": 0,
       "type": "closed",
       "material": "door"
     },
     {
-      "id": "side_outer_door_1",
+      "id": "seas_front",
       "wallId": "side_outer",
       "openingIndex": 1,
       "type": "closed",
@@ -835,9 +1304,65 @@
       "material": "door"
     },
     {
-      "id": "pavilion_4_door_0",
-      "wallId": "pavilion_4",
+      "id": "pavilion_glass",
+      "wallId": "pavilion_7",
       "openingIndex": 0,
+      "type": "glassSwing",
+      "material": "glass"
+    },
+    {
+      "id": "courtyard_west_glass",
+      "wallId": "main_inner",
+      "openingIndex": 0,
+      "type": "glassSwing",
+      "material": "glass"
+    },
+    {
+      "id": "side_glass_north",
+      "wallId": "side_inner",
+      "openingIndex": 0,
+      "type": "glassSwing",
+      "material": "glass"
+    },
+    {
+      "id": "annex_class_0",
+      "wallId": "annex_hall_inner",
+      "openingIndex": 0,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "annex_class_1",
+      "wallId": "annex_hall_inner",
+      "openingIndex": 1,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "annex_class_2",
+      "wallId": "annex_hall_inner",
+      "openingIndex": 2,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "makerspace_internal",
+      "wallId": "outer_edge",
+      "openingIndex": 0,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "seas_internal",
+      "wallId": "outer_edge",
+      "openingIndex": 1,
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "pavilion_entry",
+      "wallId": "main_inner",
+      "openingIndex": 1,
       "type": "glassSwing",
       "material": "glass"
     }
