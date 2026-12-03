@@ -163,4 +163,6 @@ export function addRoofChair({ group, colliders, player, inventory, dialogue }) 
       window.addEventListener('keydown', putDownChair, true);
     }
   });
+
+  return chair;
 }

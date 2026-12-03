@@ -338,6 +338,11 @@ function isTyping(event) {
 
 // Phone keyboard controls
 function handlePhoneKeys(event) {
+  if (activeLevel === roof && roof.climbingWindow) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
   if (isTyping(event) || event.repeat) {
     return;
   }
@@ -545,6 +550,7 @@ function animate() {
 
   // UI state
   const uiOpen =
+    (activeLevel === roof && roof.climbingWindow) ||
     dialogue.active ||
     phone.isOpen ||
     elevatorWorkings.wiringOpen;
