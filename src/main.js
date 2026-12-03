@@ -8,6 +8,7 @@ import { ElevatorLevel } from './world/elevator/elevator_level.js';
 import { ElevatorWorkings } from './world/elevator/elevator_workings.js';
 import { createElevatorGraffiti } from './world/elevator/elevator_graffiti.js';
 import { ElevatorWiring } from './world/elevator/elevator_wiring.js';
+import { ElevatorTravel } from './world/elevator/elevator_travel.js';
 
 import { Player } from './player/player.js';
 
@@ -29,7 +30,7 @@ import { LockerLevel } from './world/puzzles/locker_level.js';
 
 
 // dev settings
-const DEV_PREVIEW_FLOOR = '5_warped';
+const DEV_PREVIEW_FLOOR = 4;
 
 const DEV_SKIP_TO_FLOOR2 = DEV_PREVIEW_FLOOR === 2;
 const DEV_SKIP_TO_ROOF = false;
@@ -148,6 +149,15 @@ const dialogue = new Dialogue({
 const floorManager = new FloorManager();
 
 let roofUnlocked = false;
+
+
+// traveling elevator syste,
+const elevatorTravel = new ElevatorTravel({
+    elevator,
+    player,
+    floorManager,
+    dialogue
+});
 
 
 // floor 2
@@ -346,55 +356,61 @@ floorManager.register(2, {
 
 
 // Temporary generated floor adapter
+
 function registerGeneratedFloor(id, level) {
-  floorManager.register(id, {
-    group: level.group,
+    floorManager.register(id, {
+        group: level.group,
 
-    activate() {
-      level.group.visible = true;
-      elevator.group.visible = false;
+        activate() {
+            level.group.visible = true;
 
-      scene.background.set(0x10141c);
-      ambientLight.intensity = 1.5;
+            scene.background.set(0x10141c);
+            ambientLight.intensity = 1.5;
 
-      player.keys = {};
-      player.setColliders(level.colliders);
+            player.keys = {};
 
-      // Use custom spawn metadata when available.
-      // Otherwise use the normal generated floor spawn.
-      const spawn = level.spawn ?? [0, 0, 4.5];
+            const spawn = level.spawn ?? [0, 0, 4.5];
 
-      player.position.set(...spawn);
-      player.groundY = spawn[1];
+            player.position.set(...spawn);
+            player.groundY = spawn[1];
 
-      player.posture = 'standing';
-      player.shakeTime = 0;
-      player.yaw = 0;
-      player.pitch = 0;
+            player.posture = 'standing';
+            player.shakeTime = 0;
+            player.yaw = 0;
+            player.pitch = 0;
 
-      camera.rotation.set(0, 0, 0);
+            camera.rotation.set(0, 0, 0);
+            player.updatePosture(1);
 
-      player.updatePosture(1);
+            camera.position.set(
+                player.position.x,
+                player.groundY + player.eyeHeight,
+                player.position.z
+            );
 
-      camera.position.set(
-        player.position.x,
-        player.groundY + player.eyeHeight,
-        player.position.z
-      );
+            // Normal floors share the functional elevator.
+            if (id === 4 || id === 5) {
+                elevatorTravel.enable(id, level);
+            } else {
+                elevatorTravel.disable();
+                elevator.group.visible = false;
+                player.setColliders(level.colliders);
+            }
 
-      console.log('Activated floor:', id);
-      console.log('Player spawn:', spawn);
-    },
+            console.log('Activated floor:', id);
+            console.log('Player spawn:', spawn);
+        },
 
-    update(delta) {
-      level.update(delta);
-    },
+        update(delta) {
+            level.update(delta);
+        },
 
-    deactivate() {
-      level.group.visible = false;
-    }
-  });
+        deactivate() {
+            level.group.visible = false;
+        }
+    });
 }
+
 
 
 // register generated floors
@@ -600,6 +616,10 @@ const interaction = new Interaction(
     // elevator buttons
     if (data.kind === 'elevatorButton') {
 
+      if (elevatorTravel.handleButton(data)) {
+          return;
+      }
+
       // roof access
       // temporary teleport until actual travel is done
       if (data.action === 'floor' && data.floor === 9) {
@@ -700,15 +720,21 @@ function animate() {
     elevatorWorkings.wiringOpen;
 
   // player mvmt
-  if (!uiOpen) {
-    player.updateMovement(delta);
-    player.updatePosture(delta);
-  } else {
-    player.keys = {};
-  }
+if (!uiOpen) {
+        if (!elevatorTravel.busy) {
+            player.updateMovement(delta);
+        } else {
+            player.keys = {};
+        }
+
+        player.updatePosture(delta);
+    } else {
+        player.keys = {};
+    }
 
   // update active floor only
   floorManager.update(delta);
+  elevatorTravel.update(delta);
 
   // interaction detection
   let target = null;

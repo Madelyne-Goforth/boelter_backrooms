@@ -297,5 +297,23 @@ export const materials = {
         color: 0x695044,
         roughness: 0.8,
         metalness: 0.05
+    }),
+
+    elevatorSteel: new THREE.MeshStandardMaterial({
+        color: 0xb2b5b7,
+        metalness: 0.8,
+        roughness: 0.38
+    }),
+
+    elevatorFrame: new THREE.MeshStandardMaterial({
+        color: 0x777c80,
+        metalness: 0.7,
+        roughness: 0.42
+    }),
+
+    elevatorTrack: new THREE.MeshStandardMaterial({
+        color: 0x303438,
+        metalness: 0.5,
+        roughness: 0.65
     })
 };

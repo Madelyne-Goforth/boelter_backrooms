@@ -4,6 +4,7 @@ import { addStairs, getStairElevation } from './stairs.js';
 import { addRailing } from './railings.js';
 import { addDoor } from './doors.js';
 import { addPlanter } from './planters.js';
+import { addElevatorLanding } from './elevator_landing.js';
 import {
     addWall,
     addSurface,
@@ -218,7 +219,11 @@ export class FloorBuilder {
                 config.elevation = wall.elevation ?? 0;
             }
 
-            const object = addDoor(
+            const factory = config.type === 'elevator'
+                ? addElevatorLanding
+                : addDoor;
+
+            const object = factory(
                 this.group,
                 this.colliders,
                 config
