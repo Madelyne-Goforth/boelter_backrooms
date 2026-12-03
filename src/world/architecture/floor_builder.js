@@ -50,7 +50,7 @@ export class FloorBuilder {
     buildSurfaces() {
         for (const surface of this.layout.surfaces ?? []) {
             const options = {
-                material: materials[surface.material],
+                material: materials[surface.material] ?? materials.floor,
                 elevation: surface.elevation ?? 0,
                 thickness: surface.thickness ??
                     this.defaults.surfaceThickness ?? 0.1

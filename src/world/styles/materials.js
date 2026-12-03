@@ -291,5 +291,11 @@ export const materials = {
         color: 0xb5b9bd,
         metalness: 0.8,
         roughness: 0.3
+    }),
+
+    doorPavilion: new THREE.MeshStandardMaterial({
+        color: 0x695044,
+        roughness: 0.8,
+        metalness: 0.05
     })
 };

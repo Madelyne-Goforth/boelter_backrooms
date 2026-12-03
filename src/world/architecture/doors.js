@@ -3,7 +3,6 @@ import { materials } from '../styles/materials.js';
 
 const glassMaterial = materials.glass;
 const frameMaterial = materials.aluminum;
-const panelMaterial = materials.door;
 
 export function addDoor(group, colliders, door) {
     const {
@@ -13,6 +12,8 @@ export function addDoor(group, colliders, door) {
         elevation = 0,
         type = "closed"
     } = door;
+
+    const panelMaterial = materials[door.material] ?? materials.door;
 
     if (
         !Array.isArray(start) ||
