@@ -32,28 +32,23 @@ export class Floor2 {
   this.builder = new FloorBuilder(floor2Layout);
   this.group.add(this.builder.group);
   this.squirrel = new Squirrel({
-      position: [-5, 0, -10],
-
-      waypoints: [
-          [-5, 0, -10],
-          [-5, 0, -15],
-          [-2, 0, -15],
-          [-2, 0, -10],
-          [-3, 0, -6]
-      ],
-
-      walkSpeed: 0.7,
-      runSpeed: 3.8
-  });
-
-this.group.add(this.squirrel.group);
-
-this.group.add(this.squirrel.group);
-
-this.squirrel.group.position.set(-5, 0, 4);
+    position: [4, 0, 3.6],
+    waypoints: [[4, 0, 3.6], [-30, 0, 3.6]],
+  // position: [-5, 0, 4],
+  // waypoints: [
+  //   [-5, 0, -10],
+  //   [-5, 0, -15],
+  //   [-2, 0, -15],
+  //   [-2, 0, -10],
+  //   [-3, 0, -6]
+  // ],
+  walkSpeed: 0.7,
+  runSpeed: 3.8,
+  patrol: true
+});
 this.squirrel.group.rotation.y = Math.PI / 2;
-
 this.group.add(this.squirrel.group);
+
 this.colliders = this.builder.colliders;
 for (const collider of this.colliders) {
     collider.owner = this.group;
@@ -70,10 +65,12 @@ this.hallFloor = new BoelterFloor({
 });
 
 // Legacy ceiling retained for lighting stuff just for rn (temporary keep)
+
 this.ceiling = new HallCeiling({
     hall: this.hallFloor.hall,
     height: elevator.height
 });
+this.group.add(this.ceiling.group);
 
 // Legacy lab retained for puzzle duh
 this.lab = new ScienceLab({
@@ -105,10 +102,6 @@ this.lab = new ScienceLab({
       solid: true
     };
     this.colliders.push(this.gate);
-
-    const { xRight, xLeft, z0, zFar } = this.hallFloor.hall;
-    this.squirrel = new Squirrel({ xMin: xRight + 2, xMax: xLeft - 4, z: (z0 + zFar) / 2 - 0.3 });
-    this.group.add(this.squirrel.group);
 
     this.player = player;
     this.mood = { ready: false, active: false, t: 0, scene: null, ambient: null, baseAmbient: 0, baseEnv: 1 };
@@ -204,6 +197,10 @@ this.lab = new ScienceLab({
 
     this.updateCrawlExit(delta);
     this.builder.update(delta);
+    //test
+    const g = this.squirrel.group.position;
+    g.y = this.builder.getGroundElevation(g.x, g.z);
+
     this.squirrel.update(delta, this.player.position);
     this.gate.solid = false;
     this.ceiling.update(delta);  

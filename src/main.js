@@ -23,6 +23,7 @@ import './ui/phone.css';
 import { Floor2 } from './world/floors/floor2.js';
 import { RoofLevel } from './world/floors/roof.js';
 import { LockerLevel } from './world/puzzles/locker_level.js';
+import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
 
 
 // scene
@@ -165,6 +166,15 @@ player.setColliders([
   ...lockerLevel.colliders
 ]);
 
+//squirrel puzzle
+const squirrelPuzzle = new SquirrelPuzzle({ 
+  floor, 
+  lockerLevel, 
+  player, 
+  inventory, 
+  dialogue, 
+  camera 
+});
 
 // game clock
 class GameClock {
@@ -299,6 +309,7 @@ floorManager.register(2, {
     elevator.update(delta);
     elevatorLevel.update(delta);
     floor.update(delta);
+    squirrelPuzzle.update(delta);
     lockerLevel.update(delta);
     elevatorWorkings.update(delta);
   },
