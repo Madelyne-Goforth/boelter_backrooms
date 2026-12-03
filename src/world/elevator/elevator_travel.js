@@ -1,8 +1,21 @@
 
 import * as THREE from 'three';
 
+const CAB_POSITIONS = {
+    2: { x: 0, y: 0, z: -0.1, yaw: 0 },
+    4: { x: 0, y: 0, z: -0.1, yaw: 0 },
+    5: { x: 0, y: 0, z: -0.1, yaw: 0 },
+    9: { x: 0, y: 0, z: 11.1, yaw: Math.PI }
+};
+
 export class ElevatorTravel {
-    constructor({ elevator, player, floorManager, dialogue }) {
+    constructor({
+        elevator,
+        player,
+        floorManager,
+        dialogue,
+        canAccessFloor = () => true
+    }) {
         Object.assign(this, {
             elevator,
             player,
@@ -16,7 +29,8 @@ export class ElevatorTravel {
         this.elapsed = 0;
         this.duration = 0;
 
-        this.supportedFloors = new Set([4, 5]);
+        this.canAccessFloor = canAccessFloor;
+        this.supportedFloors = new Set([2, 4, 5, 9]);
 
         this.colliders = this.createColliders();
     }
@@ -63,19 +77,39 @@ export class ElevatorTravel {
     enable(floorId, level) {
         this.enabled = true;
 
-        this.landings = level.doors.filter(
+        const config = CAB_POSITIONS[floorId];
+
+        this.landings = (level.doors ?? []).filter(
             door => door.type === 'elevator'
+                && door.operational
         );
 
-        this.elevator.group.position.set(0, 0, 0.4);
-        this.elevator.group.visible = true;
+        this.elevator.group.position.set(
+            config.x,
+            config.y,
+            config.z
+        );
 
+        this.elevator.group.rotation.set(
+            0, config.yaw, 0
+        );
+
+        this.elevator.group.visible = true;
         this.elevator.controls.setFloor(floorId, 'idle');
 
-        this.player.setColliders([
-            ...level.colliders,
-            ...this.colliders
-        ]);
+        this.elevator.controls.group.traverse(object => {
+            if (object.userData.kind === 'elevatorButton') {
+                object.userData.interactable = true;
+            }
+        });
+
+        this.roofDoorway = level.arrivalDoorway ?? null;
+
+        this.player.setColliders(
+            floorId === 9
+                ? level.colliders
+                : [...level.colliders, ...this.colliders]
+        );
 
         if (!this.busy) {
             this.elevator.openDoors();
@@ -91,13 +125,21 @@ export class ElevatorTravel {
     }
 
     isInsideCab() {
-        const p = this.player.position;
+        this.elevator.group.updateWorldMatrix(true, false);
+
+        const local = this.elevator.group.worldToLocal(
+            new THREE.Vector3(
+                this.player.position.x,
+                this.player.groundY,
+                this.player.position.z
+            )
+        );
 
         return (
-            Math.abs(p.x) < 1.85 &&
-            p.z > -1.35 &&
-            p.z < 2.0 &&
-            Math.abs(this.player.groundY) < 0.3
+            Math.abs(local.x) < 1.85 &&
+            local.z > -1.75 &&
+            local.z < 1.75 &&
+            Math.abs(local.y) < 0.3
         );
     }
 
@@ -106,8 +148,16 @@ export class ElevatorTravel {
 
         this.doorCollider.solid = progress < 0.95;
 
+        if (this.roofDoorway) {
+            this.roofDoorway.solid = progress < 0.95;
+        }
+
         for (const landing of this.landings ?? []) {
             landing.setProgress(progress);
+
+            if (this.elevator.doorState === 'open') {
+                landing.setCalled(false);
+            }
         }
     }
 
@@ -118,6 +168,16 @@ export class ElevatorTravel {
         if (!this.supportedFloors.has(floorId)) {
             this.dialogue.show(
                 ['This floor is currently unavailable.'],
+                'ELEVATOR',
+                'SYSTEM'
+            );
+
+            return false;
+        }
+
+        if (!this.canAccessFloor(floorId)) {
+            this.dialogue.show(
+                ['Access to this floor is restricted.'],
                 'ELEVATOR',
                 'SYSTEM'
             );
@@ -210,33 +270,51 @@ export class ElevatorTravel {
 
     arrive() {
         const destination = this.destination;
+        const cab = this.elevator.group;
 
-        // Preserve the player's position and view
-        // inside the elevator during the floor switch.
-        const position = this.player.position.clone();
-        const yaw = this.player.yaw;
+        cab.updateWorldMatrix(true, false);
+
+        const localPosition = cab.worldToLocal(
+            new THREE.Vector3(
+                this.player.position.x,
+                this.player.groundY,
+                this.player.position.z
+            )
+        );
+
+        const relativeYaw =
+            this.player.yaw - cab.rotation.y;
+
         const pitch = this.player.pitch;
 
         this.floorManager.activate(destination);
 
-        this.player.position.copy(position);
-        this.player.position.y = 0;
-        this.player.groundY = 0;
+        cab.updateWorldMatrix(true, false);
 
-        this.player.yaw = yaw;
+        const position = cab.localToWorld(localPosition);
+
+        this.player.position.copy(position);
+        this.player.groundY = position.y;
+
+        this.player.yaw =
+            relativeYaw + cab.rotation.y;
+
         this.player.pitch = pitch;
 
-        this.player.camera.rotation.set(pitch, yaw, 0);
+        this.player.camera.rotation.set(
+            pitch,
+            this.player.yaw,
+            0
+        );
 
         this.player.camera.position.set(
             position.x,
-            this.player.eyeHeight,
+            position.y + this.player.eyeHeight,
             position.z
         );
 
         this.elevator.controls.setFloor(
-            destination,
-            'idle'
+            destination, 'idle'
         );
 
         this.elevator.controls.buttons[

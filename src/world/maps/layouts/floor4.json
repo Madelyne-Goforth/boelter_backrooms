@@ -1,4 +1,3 @@
-
 {
   "walls": [
     {
@@ -4075,13 +4074,16 @@
       "wallId": "r4_wall_27",
       "openingIndex": 0,
       "variant": "elevator",
-      "type": "closed",
-      "material": "metal",
+      "type": "elevator",
+      "material": "elevatorSteel",
       "accessGroup": "core_elevator_sw",
       "lockedMessage": [
         "The call button doesn't light up.",
         "Somewhere above, cables creak."
-      ]
+      ],
+      "floor": 4,
+      "hallSide": 1,
+      "operational": false
     },
     {
       "id": "sw_stair_door",
@@ -4181,26 +4183,32 @@
       "wallId": "r4_wall_42",
       "openingIndex": 0,
       "variant": "elevator",
-      "type": "closed",
-      "material": "metal",
+      "type": "elevator",
+      "material": "elevatorSteel",
       "accessGroup": "core_elevator_nw",
       "lockedMessage": [
         "The call button doesn't light up.",
         "Somewhere above, cables creak."
-      ]
+      ],
+      "floor": 4,
+      "hallSide": 1,
+      "operational": false
     },
     {
       "id": "ne_elevator_door",
       "wallId": "r4_wall_44",
       "openingIndex": 0,
       "variant": "elevator",
-      "type": "closed",
-      "material": "metal",
+      "type": "elevator",
+      "material": "elevatorSteel",
       "accessGroup": "core_elevator_ne",
       "lockedMessage": [
         "The call button doesn't light up.",
         "Somewhere above, cables creak."
-      ]
+      ],
+      "floor": 4,
+      "hallSide": 1,
+      "operational": false
     },
     {
       "id": "r4_door_31",
@@ -4569,6 +4577,18 @@
       "variant": "room",
       "type": "closed",
       "material": "door"
+    },
+    {
+      "id": "se_elevator_door",
+      "wallId": "r4_wall_27",
+      "openingIndex": 10,
+      "variant": "elevator",
+      "type": "elevator",
+      "material": "elevatorSteel",
+      "floor": 4,
+      "hallSide": 1,
+      "operational": true,
+      "accessGroup": "core_elevator_se"
     }
   ],
   "rooms": [],

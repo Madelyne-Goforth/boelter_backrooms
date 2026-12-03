@@ -156,7 +156,8 @@ const elevatorTravel = new ElevatorTravel({
     elevator,
     player,
     floorManager,
-    dialogue
+    dialogue,
+    canAccessFloor: id => id !== 9 || roofUnlocked
 });
 
 
@@ -428,14 +429,16 @@ floorManager.register(9, {
 
   activate() {
     roof.group.visible = true;
-    roof.start();
+    roof.start();s
+
+    scene.add(elevator.group);
+    elevatorTravel.enable(9, roof);
 
     scene.background.set(0x070a13);
     scene.environment = null;
     ambientLight.intensity = 0;
 
     player.keys = {};
-    player.setColliders(roof.colliders);
 
     player.position.copy(roof.spawn);
     player.groundY = roof.spawn.y;
@@ -611,6 +614,38 @@ const interaction = new Interaction(
       lockerLevel.interact(data)
     ) {
       return;
+    }
+
+    // Exterior elevator call buttons
+    if (data.kind === 'elevatorCall') {
+
+        if (!data.operational) {
+            dialogue.show(
+                data.lockedMessage ?? [
+                    'The elevator is out of service.'
+                ],
+                'ELEVATOR',
+                'SYSTEM'
+            );
+
+            return;
+        }
+
+        if (
+            elevatorTravel.enabled &&
+            !elevatorTravel.busy &&
+            data.floor === floorManager.activeId
+        ) {
+            const landing = elevatorTravel.landings.find(
+                item => item.id === data.landingId
+            );
+
+            landing?.setCalled(true);
+
+            elevator.openDoors();
+        }
+
+        return;
     }
 
     // elevator buttons

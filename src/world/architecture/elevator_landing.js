@@ -225,6 +225,8 @@ export function addElevatorLanding(group, colliders, door) {
             floor,
             landingId: id,
             direction,
+            operational: door.operational === true,
+            lockedMessage: door.lockedMessage,
             label: `Call elevator (${direction})`
         };
 
@@ -299,6 +301,7 @@ export function addElevatorLanding(group, colliders, door) {
         id,
         type: 'elevator',
         floor,
+        operational: door.operational === true,
         root,
         collider,
 
