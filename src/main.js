@@ -30,9 +30,10 @@ import { LockerLevel } from './world/puzzles/locker_level.js';
 
 
 // dev settings
+const DEV_MODE = true;
 const DEV_PREVIEW_FLOOR = 4;
 
-const DEV_SKIP_TO_FLOOR2 = DEV_PREVIEW_FLOOR === 2;
+const DEV_SKIP_TO_FLOOR2 = false;
 const DEV_SKIP_TO_ROOF = false;
 
 
@@ -40,7 +41,10 @@ const DEV_SKIP_TO_ROOF = false;
 const scene = new THREE.Scene();
 
 scene.background = new THREE.Color(0x10141c);
-scene.environment = createElevatorReflectionEnvironment();
+const elevatorEnvironment =
+    createElevatorReflectionEnvironment();
+
+scene.environment = elevatorEnvironment;
 
 
 // camera
@@ -148,7 +152,7 @@ const dialogue = new Dialogue({
 // floor management
 const floorManager = new FloorManager();
 
-let roofUnlocked = false;
+let roofUnlocked = DEV_MODE;
 
 
 // traveling elevator syste,
@@ -331,28 +335,79 @@ elevatorWorkings.graffiti = graffiti;
 
 // register floor 2 and the initial elevator sequence
 floorManager.register(2, {
-  group: floor.group,
+    group: floor.group,
 
-  update(delta) {
-    elevator.update(delta);
-    elevatorLevel.update(delta);
-    floor.update(delta);
-    lockerLevel.update(delta);
-    elevatorWorkings.update(delta);
-  },
+    activate() {
+        // Preserve the original game opening.
+        if (!DEV_MODE && !floor.exitedElevator) {
+            return;
+        }
 
-  deactivate() {
-    floor.group.visible = false;
-    lockerLevel.objects.visible = false;
-    elevatorLevel.objects.visible = false;
+        // Normal elevator arrival.
+        floor.revealed = true;
+        floor.exitedElevator = true;
 
-    elevatorWorkings.shaft.visible = false;
-    elevatorWorkings.escapeLanding.visible = false;
+        floor.floorY = 0;
+        floor.group.position.y = 0;
+        floor.group.visible = true;
+        floor.gate.solid = false;
 
-    if (elevatorWorkings.hint) {
-      elevatorWorkings.hint.hidden = true;
+        lockerLevel.objects.position.y = 0;
+        lockerLevel.objects.visible = true;
+        lockerLevel.start();
+
+        elevatorLevel.objects.visible = false;
+        elevatorWorkings.shaft.visible = false;
+        elevatorWorkings.escapeLanding.visible = false;
+
+        if (elevatorWorkings.hint) {
+            elevatorWorkings.hint.hidden = true;
+        }
+
+        scene.background.set(0x10141c);
+        scene.environment = elevatorEnvironment;
+        ambientLight.intensity = 1.5;
+
+        scene.add(elevator.group);
+
+        for (const door of floor.builder.doors) {
+            if (door.type === 'elevator' && door.operational) {
+                door.root.visible = true;
+            }
+        }
+
+        elevatorTravel.enable(2, {
+            doors: floor.builder.doors,
+            colliders: [
+                ...floor.colliders,
+                ...lockerLevel.colliders
+            ]
+        });
+    },
+
+    update(delta) {
+        if (!elevatorTravel.enabled) {
+            elevator.update(delta);
+            elevatorLevel.update(delta);
+            elevatorWorkings.update(delta);
+        }
+
+        floor.update(delta);
+        lockerLevel.update(delta);
+    },
+
+    deactivate() {
+        floor.group.visible = false;
+        lockerLevel.objects.visible = false;
+        elevatorLevel.objects.visible = false;
+
+        elevatorWorkings.shaft.visible = false;
+        elevatorWorkings.escapeLanding.visible = false;
+
+        if (elevatorWorkings.hint) {
+            elevatorWorkings.hint.hidden = true;
+        }
     }
-  }
 });
 
 
@@ -366,6 +421,8 @@ function registerGeneratedFloor(id, level) {
             level.group.visible = true;
 
             scene.background.set(0x10141c);
+            scene.environment = elevatorEnvironment;
+            scene.environmentIntensity = 1;
             ambientLight.intensity = 1.5;
 
             player.keys = {};
@@ -429,7 +486,7 @@ floorManager.register(9, {
 
   activate() {
     roof.group.visible = true;
-    roof.start();s
+    roof.start();
 
     scene.add(elevator.group);
     elevatorTravel.enable(9, roof);
@@ -470,12 +527,10 @@ floorManager.register(9, {
 
 
 // start with og elevator sequence
-floorManager.activate(2);
-
-
-// activate selected preview floor
-if (DEV_PREVIEW_FLOOR !== 2) {
-  floorManager.activate(DEV_PREVIEW_FLOOR);
+if (DEV_MODE) {
+    floorManager.activate(DEV_PREVIEW_FLOOR);
+} else {
+    floorManager.activate(2);
 }
 
 

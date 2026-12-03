@@ -55,22 +55,21 @@ export class ElevatorTravel {
             return collider;
         };
 
-        // Cab side walls
-        box(-2.1, -1.6, -2.0, 2.4);
-        box(2.0, -1.6, 2.1, 2.4);
+            // Side walls
+            box(-2.1, -2.1, -2.0, 1.9);
+            box(2.0, -2.1, 2.1, 1.9);
 
-        // Back wall
-        box(-2.1, -1.6, 2.1, -1.5);
+            // Back wall
+            box(-2.1, -2.1, 2.1, -2.0);
 
-        // Front wall sections
-        box(-2.1, 2.25, -1.05, 2.4);
-        box(1.05, 2.25, 2.1, 2.4);
+            // Front wall sections
+            box(-2.1, 1.75, -1.05, 1.9);
+            box(1.05, 1.75, 2.1, 1.9);
 
-        // Sliding door collision
-        this.doorCollider = box(
-            -1.05, 2.25, 1.05, 2.4
-        );
-
+            // Sliding door
+            this.doorCollider = box(
+                -1.05, 1.75, 1.05, 1.9
+            );
         return result;
     }
 

@@ -31,6 +31,13 @@ export class Floor2 {
     // Primary architecture from JSON
   this.builder = new FloorBuilder(floor2Layout);
   this.group.add(this.builder.group);
+  for (const door of this.builder.doors) {
+      if (door.type === 'elevator' && door.operational) {
+          door.root.visible = false;
+          door.collider.solid = false;
+      }
+  }
+
   this.squirrel = new Squirrel({
       position: [-5, 0, -10],
 

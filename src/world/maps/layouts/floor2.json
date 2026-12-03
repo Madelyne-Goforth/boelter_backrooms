@@ -2726,6 +2726,17 @@
         "The glass doors don't budge.",
         "Beyond them, only darkness."
       ]
+    },
+    {
+      "id": "se_elevator_door",
+      "wallId": "main_inner",
+      "openingIndex": 6,
+      "variant": "elevator",
+      "type": "elevator",
+      "material": "elevatorSteel",
+      "floor": 2,
+      "hallSide": 1,
+      "operational": true
     }
   ],
   "rooms": [],
