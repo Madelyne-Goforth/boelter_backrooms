@@ -321,7 +321,6 @@ export class SquirrelPuzzle {
   readPaper() {
     if (this.phase !== 'recovered') return;
     this.say([
-      'Messy ballpoint handwriting:',
       `PASSWORD: ${COMPUTER_CODE}`
     ], 'PAPER', 'INSPECT');
   }
