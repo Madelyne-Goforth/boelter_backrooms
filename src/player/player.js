@@ -422,20 +422,19 @@ resolveWallCollision(c) {
         if (!c.solid) continue;
         const b = c.box;
 
-        // Convert collider height to world coordinates
-        if (c.owner) {
-            const offsetY = c.owner.position.y;
+        // Check vertical clearance for ALL colliders,
+        // including generated walls and doorway lintels.
+        const offsetY = c.owner?.position.y ?? 0;
 
-            const bottom = b.min.y + offsetY;
-            const top = b.max.y + offsetY;
+        const bottom = b.min.y + offsetY;
+        const top = b.max.y + offsetY;
 
-            const playerBottom = this.groundY;
-            const playerTop = this.groundY + this.eyeHeight + 0.15;
+        const playerBottom = this.groundY;
+        const playerTop = this.groundY + this.eyeHeight + 0.15;
 
-            // Ignore objects above or below the player
-            if (playerTop <= bottom || playerBottom >= top) {
-                continue;
-            }
+        // Ignore objects above or below the player.
+        if (playerTop <= bottom || playerBottom >= top) {
+            continue;
         }
         
         // Handle rotated walls separately

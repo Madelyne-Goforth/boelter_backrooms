@@ -23,8 +23,16 @@ import './ui/phone.css';
 import { Floor2 } from './world/floors/floor2.js';
 import { Floor4 } from './world/floors/floor4.js';
 import { Floor5 } from './world/floors/floor5nml.js';
+import { Floor5Warped } from './world/floors/floor5_warped.js';
 import { RoofLevel } from './world/floors/roof.js';
 import { LockerLevel } from './world/puzzles/locker_level.js';
+
+
+// dev settings
+const DEV_PREVIEW_FLOOR = '5_warped';
+
+const DEV_SKIP_TO_FLOOR2 = DEV_PREVIEW_FLOOR === 2;
+const DEV_SKIP_TO_ROOF = false;
 
 
 // scene
@@ -70,7 +78,6 @@ document.body.appendChild(crosshair);
 // interaction prompt
 const interactPrompt = document.createElement('div');
 interactPrompt.id = 'interact-prompt';
-
 document.body.appendChild(interactPrompt);
 
 
@@ -78,15 +85,24 @@ document.body.appendChild(interactPrompt);
 const elevator = new Elevator();
 scene.add(elevator.group);
 
+
 // Floor 4
 const floor4 = new Floor4();
 floor4.group.visible = false;
 scene.add(floor4.group);
 
+
 // Floor 5
 const floor5 = new Floor5();
 floor5.group.visible = false;
 scene.add(floor5.group);
+
+
+// Warped Floor 5
+const floor5Warped = new Floor5Warped();
+floor5Warped.group.visible = false;
+scene.add(floor5Warped.group);
+
 
 const graffiti = createElevatorGraffiti(elevator);
 
@@ -165,9 +181,11 @@ scene.add(roof.group);
 const lockerLevel = new LockerLevel({
   scene,
   dialogue,
+
   onInputChange: () => {
     player.keys = {};
   },
+
   position: [20.35, 0, 3.86],
   rotation: -Math.PI / 2
 });
@@ -209,6 +227,7 @@ const elevatorLevel = new ElevatorLevel({
   onInventoryChange: () => {
     hotbar.render();
   },
+
   onEscape: () => lockerLevel.start()
 });
 
@@ -285,13 +304,6 @@ const elevatorWorkings = new ElevatorWorkings({
 });
 
 
-// dev skips
-const DEV_PREVIEW_FLOOR = 5;
-
-const DEV_SKIP_TO_FLOOR2 = DEV_PREVIEW_FLOOR === 2;
-const DEV_SKIP_TO_ROOF = false;
-
-
 if (DEV_SKIP_TO_FLOOR2) {
   elevatorWorkings.skipToEscape();
 }
@@ -335,56 +347,66 @@ floorManager.register(2, {
 
 // Temporary generated floor adapter
 function registerGeneratedFloor(id, level) {
-    floorManager.register(id, {
-        group: level.group,
+  floorManager.register(id, {
+    group: level.group,
 
-        activate() {
-            level.group.visible = true;
-            elevator.group.visible = false;
+    activate() {
+      level.group.visible = true;
+      elevator.group.visible = false;
 
-            scene.background.set(0x10141c);
-            ambientLight.intensity = 1.5;
+      scene.background.set(0x10141c);
+      ambientLight.intensity = 1.5;
 
-            player.keys = {};
-            player.setColliders(level.colliders);
+      player.keys = {};
+      player.setColliders(level.colliders);
 
-            player.position.set(0, 0, 4.5);
-            player.groundY = 0;
+      // Use custom spawn metadata when available.
+      // Otherwise use the normal generated floor spawn.
+      const spawn = level.spawn ?? [0, 0, 4.5];
 
-            player.posture = 'standing';
-            player.shakeTime = 0;
-            player.yaw = 0;
-            player.pitch = 0;
+      player.position.set(...spawn);
+      player.groundY = spawn[1];
 
-            camera.rotation.set(0, 0, 0);
-            player.updatePosture(1);
+      player.posture = 'standing';
+      player.shakeTime = 0;
+      player.yaw = 0;
+      player.pitch = 0;
 
-            camera.position.set(
-                player.position.x,
-                player.groundY + player.eyeHeight,
-                player.position.z
-            );
-        },
+      camera.rotation.set(0, 0, 0);
 
-        update(delta) {
-            level.update(delta);
-        },
+      player.updatePosture(1);
 
-        deactivate() {
-            level.group.visible = false;
-        }
-    });
+      camera.position.set(
+        player.position.x,
+        player.groundY + player.eyeHeight,
+        player.position.z
+      );
+
+      console.log('Activated floor:', id);
+      console.log('Player spawn:', spawn);
+    },
+
+    update(delta) {
+      level.update(delta);
+    },
+
+    deactivate() {
+      level.group.visible = false;
+    }
+  });
 }
 
+
+// register generated floors
 registerGeneratedFloor(4, floor4);
 registerGeneratedFloor(5, floor5);
-
+registerGeneratedFloor('5_warped', floor5Warped);
 
 
 // roof adapter
 // custom floor so we dont have to rewrite their stuff
-// the resolution fix of an unintended merge conflict from incompatibitieis after
-// the great code refactor migration
+// the resolution fix of an unintended merge conflict
+// from incompatibilities after the great code refactor
 floorManager.register(9, {
   group: roof.group,
 
@@ -431,8 +453,10 @@ floorManager.register(9, {
 // start with og elevator sequence
 floorManager.activate(2);
 
+
+// activate selected preview floor
 if (DEV_PREVIEW_FLOOR !== 2) {
-    floorManager.activate(DEV_PREVIEW_FLOOR);
+  floorManager.activate(DEV_PREVIEW_FLOOR);
 }
 
 
@@ -561,6 +585,7 @@ const interaction = new Interaction(
         kind: 'elevatorPuzzle',
         id: 'puzzlePanel'
       });
+
       return;
     }
 
