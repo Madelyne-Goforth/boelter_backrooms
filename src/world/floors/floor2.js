@@ -32,20 +32,39 @@ export class Floor2 {
   this.builder = new FloorBuilder(floor2Layout);
   this.group.add(this.builder.group);
   this.squirrel = new Squirrel({
-    position: [4, 0, 3.6],
-    waypoints: [[4, 0, 3.6], [-30, 0, 3.6]],
-  // position: [-5, 0, 4],
-  // waypoints: [
-  //   [-5, 0, -10],
-  //   [-5, 0, -15],
-  //   [-2, 0, -15],
-  //   [-2, 0, -10],
-  //   [-3, 0, -6]
-  // ],
-  walkSpeed: 0.7,
-  runSpeed: 3.8,
-  patrol: true
-});
+    position: [-5, 0, 4],
+    waypoints: [
+      [-30, 0, 3.6],
+      [10, 0, 3.6],
+      [16.7, 0, 2.2],
+      [18.3, 0, -1.7],
+      [17.7, 0, -11.8],
+      [15.7, 0, -18.9],
+      [18.3, 0, -32.5],
+      [14.0, 0, -37.9],
+      [3.3, 0, -37.7],
+      [-3.7, 0, -37.8]
+    ],
+    walkSpeed: 0.7,
+    runSpeed: 6.5,
+    patrol: true
+  });
+  this.squirrel.fleeDistance = 2.5;
+//   this.squirrel = new Squirrel({
+//     position: [4, 0, 3.6],
+//     waypoints: [[4, 0, 3.6], [-30, 0, 3.6]],
+//   // position: [-5, 0, 4],
+//   // waypoints: [
+//   //   [-5, 0, -10],
+//   //   [-5, 0, -15],
+//   //   [-2, 0, -15],
+//   //   [-2, 0, -10],
+//   //   [-3, 0, -6]
+//   // ],
+//   walkSpeed: 0.7,
+//   runSpeed: 3.8,
+//   patrol: true
+// });
 this.squirrel.group.rotation.y = Math.PI / 2;
 this.group.add(this.squirrel.group);
 
@@ -188,6 +207,17 @@ this.lab = new ScienceLab({
   }
 
   update(delta = 0.016) {
+    //temp for testing!!!
+    if (!this._logKey) {
+      this._logKey = true;
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'KeyP') {
+          const v = this.group.worldToLocal(new THREE.Vector3(this.player.position.x, this.player.groundY, this.player.position.z));
+          console.log(`[${v.x.toFixed(1)}, 0, ${v.z.toFixed(1)}],`);
+        }
+      });
+    }
+
     this.hallFloor.update();
 
     if (!this.revealed) {

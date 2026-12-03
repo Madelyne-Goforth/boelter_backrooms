@@ -166,6 +166,11 @@ player.setColliders([
   ...lockerLevel.colliders
 ]);
 
+floor.squirrel.setColliders([
+  ...floor.colliders,
+  ...lockerLevel.colliders
+]);
+
 //squirrel puzzle
 const squirrelPuzzle = new SquirrelPuzzle({ 
   floor, 
