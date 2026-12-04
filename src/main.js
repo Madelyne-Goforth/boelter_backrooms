@@ -31,7 +31,8 @@ import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
 
 // dev settings
 const DEV_MODE = true;
-const DEV_PREVIEW_FLOOR = 4;
+// const DEV_PREVIEW_FLOOR = 4;
+const DEV_PREVIEW_FLOOR = 5;
 
 const DEV_SKIP_TO_FLOOR2 = false;
 const DEV_SKIP_TO_ROOF = false;
@@ -61,6 +62,10 @@ const camera = new THREE.PerspectiveCamera(
 const renderer = new THREE.WebGLRenderer({
   antialias: true
 });
+
+//add shadowing
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 renderer.setSize(
   window.innerWidth,
