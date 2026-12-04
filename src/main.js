@@ -27,15 +27,15 @@ import { Floor5 } from './world/floors/floor5nml.js';
 import { Floor5Warped } from './world/floors/floor5_warped.js';
 import { RoofLevel } from './world/floors/roof.js';
 import { LockerLevel } from './world/puzzles/locker_level.js';
-
+import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
 
 // dev settings
 const DEV_MODE = true;
 const DEV_PREVIEW_FLOOR = 4;
 
 const DEV_SKIP_TO_FLOOR2 = false;
-const DEV_SKIP_TO_ROOF = false;
-import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
+const DEV_SKIP_TO_ROOF = true;
+
 
 
 // scene
@@ -181,15 +181,13 @@ const floor = new Floor2({
 
 scene.add(floor.group);
 
-
-// roof - custom floor implementation
 const roof = new RoofLevel({
   dialogue,
   elevator,
   player,
-  doorModel: floor.lab.pivot
+  doorModel: floor.lab.pivot,
+  inventory
 });
-
 scene.add(roof.group);
 
 
@@ -564,6 +562,11 @@ function isTyping(event) {
 
 // phone keyboard controls
 function handlePhoneKeys(event) {
+  if (floorManager.activeId === 9 && roof.climbingWindow) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    return;
+  }
   if (isTyping(event) || event.repeat) {
     return;
   }
@@ -817,6 +820,7 @@ function animate() {
 
   // ui state
   const uiOpen =
+    (floorManager.activeId === 9 && roof.climbingWindow) ||
     dialogue.active ||
     phone.isOpen ||
     elevatorWorkings.wiringOpen;
