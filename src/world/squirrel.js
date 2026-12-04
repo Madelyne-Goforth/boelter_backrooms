@@ -1,303 +1,152 @@
 import * as THREE from 'three';
-import { SquirrelModel } from './squirrel_model.js';
-import { behaviors } from './squirrel_behavior.js';
+
+const STATE = { WALK: 'walk', PAUSE: 'pause', TURN: 'turn' };
 
 export class Squirrel {
-    constructor({
-        position = [-5, 0, 4],
-        waypoints = [],
-        walkSpeed = 0.9,
-        runSpeed = 3.2,
-        patrol = false
-    } = {}) {
-        this.model = new SquirrelModel();
-        this.group = this.model.group;
+  constructor({ xMin, xMax, z, speed = 1.2 }) {
+    this.xMin = xMin;
+    this.xMax = xMax;
+    this.speed = speed;
 
-        this.group.position.set(...position);
+    this.group = new THREE.Group();
+    this.group.position.set(xMax, 0, z);
 
-        this.waypoints = waypoints.map(
-            p => new THREE.Vector3(...p)
-        );
+    this.dir = -1;                       
+    this.heading = this.targetHeading(); 
+    this.group.rotation.y = this.heading;
 
-        this.walkSpeed = walkSpeed;
-        this.runSpeed = runSpeed;
+    this.state = STATE.WALK;
+    this.timer = this.randomWalkTime();
+    this.t = 0;                      
 
-        this.stealSpeed = 7;
-        this.lureTarget = new THREE.Vector3();
-        this.onStolen = null;
-        this.radius = 0.15;
-        this.colliders = [];
-        this.stuckTime = 0;
-        this.patrol = patrol;
-        this.patrolIndex = 0;
-        this.patrolDir = 1;
-        this.patrolStarted = false;
-        this.moving = false;
-        this.state = this.homeState();
-        this.timer = 2;
-        this.target = null;
+    this.build();
+  }
 
-        this.fleeDistance = 2.0;
-        this.noticeDistance = 4.0;
+  build() {
+    const fur   = new THREE.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.9 });
+    const belly = new THREE.MeshStandardMaterial({ color: 0xd9c3a0, roughness: 0.9 });
+    const dark  = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 });
 
-        this.direction = new THREE.Vector3();
-        this.worldPosition = new THREE.Vector3();
-        this.playerLocal = new THREE.Vector3();
+    this.body = new THREE.Group();
+    this.group.add(this.body);
+
+    const torso = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), fur);
+    torso.scale.set(1.5, 1, 1);
+    torso.position.set(0, 0.17, 0);
+    this.body.add(torso);
+
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), belly);
+    chest.position.set(0.06, 0.15, 0);
+    this.body.add(chest);
+
+    this.head = new THREE.Group();
+    this.head.position.set(0.17, 0.25, 0);
+    this.body.add(this.head);
+    this.head.add(new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 10), fur));
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 6), dark);
+    nose.position.set(0.06, -0.01, 0);
+    this.head.add(nose);
+    for (const s of [-1, 1]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), dark);
+      eye.position.set(0.04, 0.02, s * 0.04);
+      this.head.add(eye);
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.05, 6), fur);
+      ear.position.set(-0.01, 0.07, s * 0.035);
+      this.head.add(ear);
     }
 
-    homeState() {
-        return this.patrol && this.waypoints.length > 1 ? 'patrol' : 'idle';
+    this.tail = new THREE.Group();
+    this.tail.position.set(-0.14, 0.17, 0);
+    this.body.add(this.tail);
+    const tailMesh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), fur);
+    tailMesh.scale.set(0.7, 2.0, 0.7);
+    tailMesh.position.set(-0.04, 0.12, 0);
+    this.tail.add(tailMesh);
+
+    this.legs = [];
+    for (const [x, z] of [[0.09, 0.05], [0.09, -0.05], [-0.09, 0.05], [-0.09, -0.05]]) {
+      const leg = new THREE.Group();
+      leg.position.set(x, 0.1, z);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.1, 0.03), fur);
+      m.position.y = -0.05;
+      leg.add(m);
+      this.body.add(leg);
+      this.legs.push(leg);
     }
+  }
 
-    nextPatrolPoint() {
-        const n = this.waypoints.length;
-        if (!n) return null;
+//states
+  setState(next) {
+    this.state = next;
+    if (next === STATE.WALK)  this.timer = this.randomWalkTime();
+    if (next === STATE.PAUSE) this.timer = 1 + Math.random() * 1.5;
+  }
 
-        if (!this.patrolStarted) {
-            this.patrolStarted = true;
-            let best = 0;
-            let bestDist = Infinity;
+  randomWalkTime() { return 4 + Math.random() * 6; }
 
-            this.waypoints.forEach((p, i) => {
-                const d = p.distanceTo(this.group.position);
-                if (d < bestDist) {
-                    bestDist = d;
-                    best = i;
-                }
-            });
+  targetHeading() { return this.dir > 0 ? 0 : Math.PI; }
 
-            this.patrolIndex = best;
-            return this.waypoints[best].clone();
-        }
+  update(delta = 0.016) {
+    this.t += delta;
+    const g = this.group;
 
-        let next = this.patrolIndex + this.patrolDir;
-
-        if (next < 0 || next >= n) {
-            this.patrolDir *= -1;
-            next = this.patrolIndex + this.patrolDir;
-        }
-
-        this.patrolIndex = THREE.MathUtils.clamp(next, 0, n - 1);
-        return this.waypoints[this.patrolIndex].clone();
-    }
-
-    startSteal(spawn) {
-        this.group.position.copy(spawn);
-        this.target = null;
-        this.setState('steal');
-    }
-
-    lure(point) {
-        this.lureTarget.copy(point);
-        this.target = null;
-        this.setState('lured');
-    }
-
-    runAway() {
-        this.target = this.chooseEscapePoint(this.playerLocal);
-        this.setState('flee', 2);
-    }
-
-    setState(state, duration = 0) {
-        if (state === 'flee') this.patrolStarted = false;
-        this.state = state;
-        this.timer = duration;
-    }
-
-    random(min, max) {
-        return min + Math.random() * (max - min);
-    }
-
-    chooseWaypoint() {
-        const candidates = this.waypoints.filter(
-            p => p.distanceTo(this.group.position) > 0.5
-        );
-
-        if (!candidates.length) return null;
-
-        return candidates[
-            Math.floor(Math.random() * candidates.length)
-        ].clone();
-    }
-
-    pathClear(a, b) {
-        const dx = b.x - a.x;
-        const dz = b.z - a.z;
-        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.15));
-        const r = this.radius;
-
-        for (let i = 0; i <= steps; i++) {
-            const x = a.x + (dx * i) / steps;
-            const z = a.z + (dz * i) / steps;
-
-            for (const c of this.colliders) {
-                if (!c.solid) continue;
-                const box = c.box;
-
-                if (
-                    x > box.min.x - r && x < box.max.x + r &&
-                    z > box.min.z - r && z < box.max.z + r
-                ) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    chooseEscapePoint(playerPosition) {
-        let best = null;
-        let bestScore = -Infinity;
-
-        for (const point of this.waypoints) {
-            if (!this.pathClear(this.group.position, point)) continue;
-
-            const distanceFromPlayer = point.distanceTo(playerPosition);
-            const travelDistance = point.distanceTo(this.group.position);
-            const score = distanceFromPlayer - travelDistance * 0.35;
-
-            if (score > bestScore) {
-                bestScore = score;
-                best = point;
-            }
-        }
-
-        if (best) return best.clone();
-
-        const away = new THREE.Vector3(
-            this.group.position.x - playerPosition.x,
-            0,
-            this.group.position.z - playerPosition.z
-        );
-
-        if (away.lengthSq() < 1e-6) away.set(1, 0, 0);
-
-        return this.group.position.clone().addScaledVector(away.normalize(), 4);
-    }
-
-    faceTarget(target, delta) {
-        const dx = target.x - this.group.position.x;
-        const dz = target.z - this.group.position.z;
-
-        if (Math.hypot(dx, dz) < 0.001) return;
-
-        const desired = Math.atan2(dx, dz);
-
-        const difference = Math.atan2(
-            Math.sin(desired - this.group.rotation.y),
-            Math.cos(desired - this.group.rotation.y)
-        );
-
-        this.group.rotation.y +=
-            difference * Math.min(1, delta * 12);
-    }
-
-    setColliders(list) {
-        this.colliders = list;
-    }
-
-    resolveCollisions() {
-        const p = this.group.position;
-        const r = this.radius;
-
-        for (let pass = 0; pass < 3; pass++) {
-            for (const c of this.colliders) {
-                if (!c.solid) continue;
-                const b = c.box;
-
-                const cx = THREE.MathUtils.clamp(p.x, b.min.x, b.max.x);
-                const cz = THREE.MathUtils.clamp(p.z, b.min.z, b.max.z);
-                const dx = p.x - cx;
-                const dz = p.z - cz;
-                const d2 = dx * dx + dz * dz;
-                if (d2 >= r * r) continue;
-
-                if (d2 > 1e-8) {
-                    const d = Math.sqrt(d2);
-                    const push = (r - d) / d;
-                    p.x += dx * push;
-                    p.z += dz * push;
-                } else {
-                    const opts = [
-                        [p.x - b.min.x, () => (p.x = b.min.x - r)],
-                        [b.max.x - p.x, () => (p.x = b.max.x + r)],
-                        [p.z - b.min.z, () => (p.z = b.min.z - r)],
-                        [b.max.z - p.z, () => (p.z = b.max.z + r)]
-                    ];
-                    opts.sort((a, b) => a[0] - b[0])[0][1]();
-                }
-            }
-        }
-    }
-
-    moveToTarget(delta, speed) {
-        if (!this.target) return true;
-
-        this.direction.subVectors(this.target, this.group.position);
-        this.direction.y = 0;
-
-        const distance = this.direction.length();
-
-        if (distance < 0.05) {
-            this.stuckTime = 0;
-            return true;
-        }
-
-        this.faceTarget(this.target, delta);
-        this.direction.normalize();
-
-        const stepLength = Math.min(distance, speed * delta);
-        const startX = this.group.position.x;
-        const startZ = this.group.position.z;
-
-        this.group.position.addScaledVector(this.direction, stepLength);
-        this.resolveCollisions();
-
-        const moved = Math.hypot(
-            this.group.position.x - startX,
-            this.group.position.z - startZ
-        );
-
-        if (moved < stepLength * 0.3) {
-            this.stuckTime += delta;
-
-            if (this.stuckTime > 1) {
-                this.stuckTime = 0;
-                return true;
-            }
-        } else {
-            this.stuckTime = 0;
-        }
-
-        return false;
-    }
-
-    update(delta, playerPosition) {
-        delta = Math.min(delta, 0.05);
+    switch (this.state) {
+      case STATE.WALK: {
+        g.position.x += this.dir * this.speed * delta;
         this.timer -= delta;
 
-        this.playerLocal.copy(playerPosition);
-        if (this.group.parent) this.group.parent.worldToLocal(this.playerLocal);
-
-        const distance = Math.hypot(
-            this.playerLocal.x - this.group.position.x,
-            this.playerLocal.z - this.group.position.z
-        );
-
-        if (
-            distance < this.fleeDistance &&
-            this.state !== 'flee' &&
-            this.state !== 'steal' &&
-            this.state !== 'lured' &&
-            this.state !== 'eat'
-        ) {
-            this.target = this.chooseEscapePoint(this.playerLocal);
-            this.setState('flee', 2);
+        const atEnd = (this.dir < 0 && g.position.x <= this.xMin) ||
+                      (this.dir > 0 && g.position.x >= this.xMax);
+        if (atEnd) {
+          g.position.x = THREE.MathUtils.clamp(g.position.x, this.xMin, this.xMax);
+          this.dir *= -1;               
+          this.setState(STATE.TURN);
+        } else if (this.timer <= 0) {
+          this.setState(STATE.PAUSE);   
         }
+        this.animateWalk();
+        break;
+      }
 
-        this.moving = false;
-        behaviors[this.state]?.(this, { delta, distance });
-        this.model.update(delta, this.moving);
+      case STATE.PAUSE: {
+        this.timer -= delta;
+        this.animateIdle();
+        if (this.timer <= 0) this.setState(STATE.WALK);
+        break;
+      }
+
+      case STATE.TURN: {
+        const target = this.targetHeading();
+        let diff = target - g.rotation.y;
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        const step = 4 * delta;
+        if (Math.abs(diff) <= step) {
+          g.rotation.y = target;
+          this.setState(STATE.PAUSE);   
+        } else {
+          g.rotation.y += Math.sign(diff) * step;
+        }
+        this.animateIdle();
+        break;
+      }
     }
+  }
+
+  animateWalk() {
+    const swing = Math.sin(this.t * 14) * 0.7;
+    this.legs[0].rotation.z =  swing;
+    this.legs[1].rotation.z = -swing;
+    this.legs[2].rotation.z = -swing;
+    this.legs[3].rotation.z =  swing;
+    this.body.position.y = Math.abs(Math.sin(this.t * 14)) * 0.012;  
+    this.head.rotation.z = 0;
+    this.tail.rotation.z = Math.sin(this.t * 7) * 0.12;
+  }
+
+  animateIdle() {
+    for (const leg of this.legs) leg.rotation.z = 0;
+    this.body.position.y = 0;
+    this.head.rotation.z = Math.sin(this.t * 6) * 0.25 - 0.1;  
+    this.tail.rotation.z = Math.sin(this.t * 3) * 0.35;         
+  }
 }
