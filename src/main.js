@@ -15,6 +15,10 @@ import { Player } from './player/player.js';
 import { Inventory } from './systems/inventory.js';
 import { Interaction } from './systems/interactions.js';
 import { FloorManager } from './systems/floor_manager.js';
+import { AccessControl } from './systems/access_control.js';
+import { installStorage } from './world/rooms/storage_hall.js';
+import { SeasLab } from './world/rooms/seas_lab.js';
+import { Workstation } from './world/puzzles/workstation.js';
 import { Progression } from './systems/progression.js';
 import { ElevatorEmergency } from './systems/elevator_emergency.js';
 import { LevelTransitions } from './systems/level_transitions.js';
@@ -160,6 +164,12 @@ const dialogue = new Dialogue({
 
 // floor management
 const progression = new Progression();
+
+const accessControl = new AccessControl({
+    inventory,
+    progression,
+    dialogue
+});
 const floorManager = new FloorManager(progression);
 
 
@@ -310,6 +320,37 @@ const phone = new Phone(
 
 squirrelPuzzle.phone = phone;
 
+accessControl.bindDoors(floor.builder.doors);
+accessControl.bindDoors(floor4.doors ?? []);
+accessControl.bindDoors(floor5.doors ?? []);
+
+const workstation = new Workstation({
+    player,
+    inventory,
+    phone,
+    progression,
+    accessControl
+});
+
+window.workstation = workstation;
+installStorage(floor, inventory, dialogue, progression);
+
+const seasLab = new SeasLab({
+    floor,
+    workstation,
+    player
+});
+
+seasLab.computer(
+    floor.lab.doorX - 1.8,
+    0.91,
+    floor.lab.zIn + 5.2,
+    floor.lab.group
+);
+
+
+
+
 // lighting
 const ambientLight = new THREE.AmbientLight(
   0xffffff,
@@ -401,9 +442,11 @@ floorManager.register(2, {
   update(delta) {
     floor.update(delta);
     lockerLevel.update(delta);
+    seasLab.update(delta);
   },
 
     deactivate() {
+        seasLab.releaseChairs();
         floor.group.visible = false;
         lockerLevel.objects.visible = false;
         elevatorLevel.objects.visible = false;
@@ -588,6 +631,9 @@ elevatorWorkings.showHint(
 
 // Debug access for integration testing
 window.gameDebug = {
+    accessControl,
+    workstation,
+    inventory,
     progression,
     floorManager,
     elevatorTravel,
@@ -614,6 +660,8 @@ function isTyping(event) {
 
 // phone keyboard controls
 function handlePhoneKeys(event) {
+    if (workstation.isOpen) return;
+
   if (floorManager.activeId === 9 && roof.climbingWindow) {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -688,6 +736,20 @@ window.addEventListener('keyup', (event) => {
 }, true);
 
 
+
+// grabbed chair release
+window.addEventListener('keydown', event => {
+    if (
+        event.code === 'KeyF' &&
+        !event.repeat &&
+        player.grabbedChair
+    ) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        player.grabbedChair.release();
+    }
+}, true);
+
 // object interactions
 const interaction = new Interaction(
   camera,
@@ -695,6 +757,7 @@ const interaction = new Interaction(
 
   (data, object) => {
     if (
+      workstation.isOpen ||
       dialogue.active ||
       phone.isOpen ||
       elevatorWorkings.wiringOpen
@@ -860,6 +923,7 @@ function animate() {
 
   // ui state
   const uiOpen =
+    workstation.isOpen ||
     (floorManager.activeId === 9 && roof.climbingWindow) ||
     dialogue.active ||
     phone.isOpen ||

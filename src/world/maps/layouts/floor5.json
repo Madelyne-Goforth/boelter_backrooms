@@ -3029,10 +3029,12 @@
       "variant": "stairwell",
       "type": "closed",
       "material": "door",
-      "accessGroup": "stair_sw",
+      "accessGroup": "stairwell",
       "lockedMessage": [
         "The stairwell door is jammed."
-      ]
+      ],
+      "cardReader": true,
+      "roomReady": true
     },
     {
       "id": "r5_door_23",
@@ -3070,10 +3072,12 @@
       "variant": "stairwell",
       "type": "closed",
       "material": "door",
-      "accessGroup": "stair_se",
+      "accessGroup": "stairwell",
       "lockedMessage": [
         "The stairwell door is jammed."
-      ]
+      ],
+      "cardReader": true,
+      "roomReady": true
     },
     {
       "id": "nw_stair_door",
@@ -3082,10 +3086,12 @@
       "variant": "stairwell",
       "type": "closed",
       "material": "door",
-      "accessGroup": "stair_nw",
+      "accessGroup": "stairwell",
       "lockedMessage": [
         "The stairwell door is jammed."
-      ]
+      ],
+      "cardReader": true,
+      "roomReady": true
     },
     {
       "id": "ne_stair_door",
@@ -3094,10 +3100,12 @@
       "variant": "stairwell",
       "type": "closed",
       "material": "door",
-      "accessGroup": "stair_ne",
+      "accessGroup": "stairwell",
       "lockedMessage": [
         "The stairwell door is jammed."
-      ]
+      ],
+      "cardReader": true,
+      "roomReady": true
     },
     {
       "id": "r5_door_3",
