@@ -34,7 +34,7 @@ const DEV_MODE = true;
 const DEV_PREVIEW_FLOOR = 4;
 
 const DEV_SKIP_TO_FLOOR2 = false;
-const DEV_SKIP_TO_ROOF = true;
+const DEV_SKIP_TO_ROOF = false;
 
 
 
