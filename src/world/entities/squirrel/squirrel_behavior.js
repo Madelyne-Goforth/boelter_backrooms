@@ -77,7 +77,7 @@ export const behaviors = {
 
         sq.moveToTarget(delta, sq.stealSpeed);
 
-        if (dist < 0.7) {
+        if (dist < 0.7 || sq.timer <= -5) {
             sq.moving = false;
             sq.onStolen?.();
             sq.runAway();
@@ -97,5 +97,5 @@ export const behaviors = {
 
     eat(sq, { delta }) {
         sq.faceTarget(sq.lureTarget, delta);
-    }
+    },
 };
