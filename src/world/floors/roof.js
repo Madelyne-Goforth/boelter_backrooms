@@ -3,6 +3,7 @@ import { addRoofChair } from '../roof_chair.js';
 import { makeInteractable } from '../interactable.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { addStairs, getStairElevation } from '../architecture/stairs.js';
+import { addNightSky } from '../environment/night_sky.js';
 
 export class RoofLevel {
   constructor({ dialogue, elevator, player, doorModel, inventory, onStairsExit }) {
@@ -17,6 +18,7 @@ export class RoofLevel {
     this.colliders = [];
     this.entryDoorState = 'closed';
     this.entryDoorUnlocked = false;
+    addNightSky(this.group);
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(160, 160),

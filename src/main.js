@@ -28,11 +28,12 @@ import { Floor5Warped } from './world/floors/floor5_warped.js';
 import { RoofLevel } from './world/floors/roof.js';
 import { LockerLevel } from './world/puzzles/locker_level.js';
 import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
+import { showEscapeScreen } from './systems/escape_screen.js';
 
 // dev settings
 const DEV_MODE = true;
-// const DEV_PREVIEW_FLOOR = 4;
-const DEV_PREVIEW_FLOOR = 5;
+const DEV_PREVIEW_FLOOR = 4;
+// const DEV_PREVIEW_FLOOR = 5;
 
 const DEV_SKIP_TO_FLOOR2 = false;
 const DEV_SKIP_TO_ROOF = true;
@@ -675,6 +676,15 @@ const interaction = new Interaction(
     }
 
     console.log('Interacted with:', data.id || data.kind);
+
+    // floor 5 escape doors
+    if (
+      floorManager.activeId === 5 &&
+      data.id === 'night_exit_glass_doors'
+    ) {
+      showEscapeScreen();
+      return;
+    }
 
     if (typeof data.onInteract === 'function') {
       data.onInteract(data, object);

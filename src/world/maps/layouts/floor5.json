@@ -194,7 +194,7 @@
           "height": 2.2
         },
         {
-          "offset": 37.4,
+          "offset": 50.4,
           "width": 1.2,
           "height": 2.2
         },
@@ -3000,6 +3000,14 @@
     },
     {
       "id": "r5_door_22",
+      "wallId": "r5_wall_11",
+      "openingIndex": 2,
+      "variant": "room",
+      "type": "closed",
+      "material": "door"
+    },
+    {
+      "id": "r5_elevator_hall_door",
       "wallId": "r5_wall_11",
       "openingIndex": 3,
       "variant": "room",
