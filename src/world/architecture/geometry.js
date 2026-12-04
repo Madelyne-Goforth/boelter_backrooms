@@ -81,7 +81,15 @@ export function addWall(
     );
 
     // material for each face of the box
-    const wallMaterials = Array(6).fill(material);
+    // DO NOT TOUCH
+    // Added fallback so raycaster doesnt have a stroke (257 errors??)
+    const fallbackMaterial =
+        material ?? new THREE.MeshStandardMaterial({
+            color: 0xf1eee2,
+            roughness: 0.9
+        });
+
+    const wallMaterials = Array(6).fill(fallbackMaterial);
 
     const faceNormals = [
         [1, 0, 0],
@@ -378,33 +386,37 @@ export function addWallWithOpenings(
         (a, b) => a.offset - b.offset
     );
 
+    
+    const EPS = 1e-6;
     let cursor = 0;
 
     for (const opening of sorted) {
-        const openingStart = opening.offset;
-        const openingEnd = opening.offset + opening.width;
+        const rawStart = opening.offset;
+        const rawEnd = opening.offset + opening.width;
         const openingHeight = opening.height ?? 2.1;
 
-        // Validate opening
-        if (openingStart < cursor ||
-            openingEnd > length ||
-            opening.width <= 0 ||
+        if (
+            !Number.isFinite(rawStart) ||
+            !Number.isFinite(rawEnd) ||
+            !Number.isFinite(openingHeight) ||
+            rawStart < cursor - EPS ||
+            rawEnd > length + EPS ||
+            opening.width <= EPS ||
             openingHeight <= 0 ||
-            openingHeight > height) {
+            openingHeight > height + EPS
+        ) {
             throw new Error(
                 `Invalid wall opening: ${JSON.stringify({
-                    start,
-                    end,
-                    length,
-                    height,
-                    opening,
-                    cursor
+                    start, end, length, height,
+                    opening, cursor
                 })}`
             );
         }
 
-        // Build full-height wall before opening
-        if (openingStart > cursor) {
+        const openingStart = Math.max(cursor, rawStart);
+        const openingEnd = Math.min(length, rawEnd);
+
+        if (openingStart - cursor > EPS) {
             addWall(
                 group, colliders,
                 pointAt(cursor),
@@ -413,8 +425,7 @@ export function addWallWithOpenings(
             );
         }
 
-        // Build lintel above opening
-        if (height > openingHeight) {
+        if (height - openingHeight > EPS) {
             addWall(
                 group, colliders,
                 pointAt(openingStart),
@@ -427,12 +438,10 @@ export function addWallWithOpenings(
             );
         }
 
-        // Advance cursor to end of opening
         cursor = openingEnd;
     }
 
-    // Build remaining wall
-    if (cursor < length) {
+    if (length - cursor > EPS) {
         addWall(
             group, colliders,
             pointAt(cursor),

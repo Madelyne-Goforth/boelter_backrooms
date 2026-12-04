@@ -4,6 +4,7 @@ import { addStairs, getStairElevation } from './stairs.js';
 import { addRailing } from './railings.js';
 import { addDoor } from './doors.js';
 import { addPlanter } from './planters.js';
+import { addElevatorLanding } from './elevator_landing.js';
 import {
     addWall,
     addSurface,
@@ -50,7 +51,7 @@ export class FloorBuilder {
     buildSurfaces() {
         for (const surface of this.layout.surfaces ?? []) {
             const options = {
-                material: materials[surface.material],
+                material: materials[surface.material] ?? materials.floor,
                 elevation: surface.elevation ?? 0,
                 thickness: surface.thickness ??
                     this.defaults.surfaceThickness ?? 0.1
@@ -218,7 +219,11 @@ export class FloorBuilder {
                 config.elevation = wall.elevation ?? 0;
             }
 
-            const object = addDoor(
+            const factory = config.type === 'elevator'
+                ? addElevatorLanding
+                : addDoor;
+
+            const object = factory(
                 this.group,
                 this.colliders,
                 config
