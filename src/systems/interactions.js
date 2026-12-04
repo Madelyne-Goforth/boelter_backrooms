@@ -1,145 +1,165 @@
 import * as THREE from 'three';
 
 export class Interaction {
-    constructor(camera, scene, onInteract, maxDistance = 2.5) {
-        this.camera = camera;
-        this.scene = scene;
-        this.onInteract = onInteract;
+  constructor(camera, scene, onInteract, maxDistance = 2.5) {
+    this.camera = camera;
+    this.scene = scene;
+    this.onInteract = onInteract;
 
-        this.raycaster = new THREE.Raycaster();
-        this.raycaster.far = maxDistance;
+    this.raycaster = new THREE.Raycaster();
+    this.raycaster.far = maxDistance;
 
-        this.center = new THREE.Vector2(0, 0);
-        this.target = null;
+    this.center = new THREE.Vector2(0, 0);
+    this.target = null;
 
-        this.warnedMeshes = new WeakSet();
+    this.warnedMeshes = new WeakSet();
 
-        this.handleKeyDown = this.handleKeyDown.bind(this);
-        window.addEventListener('keydown', this.handleKeyDown);
+    this.handleKeyDown = this.handleKeyDown.bind(this);
+    window.addEventListener('keydown', this.handleKeyDown);
+  }
+
+  // find out which mesh is having a stroke
+  reportInvalidMesh(object, error = null) {
+    if (this.warnedMeshes.has(object)) return;
+
+    this.warnedMeshes.add(object);
+
+    const parents = [];
+    let current = object.parent;
+
+    while (current) {
+      parents.push(current.name || current.type);
+      current = current.parent;
     }
 
-    // find out which mesh is having a stroke
-    reportInvalidMesh(object, error = null) {
-        if (this.warnedMeshes.has(object)) return;
+    console.warn("INVALID MESH:", {
+      name: object.name,
+      id: object.userData.id,
+      kind: object.userData.kind,
+      uuid: object.uuid,
 
-        this.warnedMeshes.add(object);
+      parents,
 
-        const parents = [];
-        let current = object.parent;
+      position: object.getWorldPosition(
+        new THREE.Vector3()
+      ).toArray(),
 
-        while (current) {
-            parents.push(current.name || current.type);
-            current = current.parent;
-        }
+      geometry: object.geometry?.type,
+      groups: object.geometry?.groups,
+      material: object.material,
+      userData: object.userData,
 
-        console.warn('INVALID MESH:', {
-            name: object.name,
-            id: object.userData.id,
-            kind: object.userData.kind,
-            uuid: object.uuid,
+      error,
+      object
+    });
+  }
 
-            parents,
+  getTarget() {
+    this.raycaster.setFromCamera(
+      this.center,
+      this.camera
+    );
 
-            position: object.getWorldPosition(new THREE.Vector3()).toArray(),
+    const candidates = [];
 
-            geometry: object.geometry?.type,
-            groups: object.geometry?.groups,
-            material: object.material,
-            userData: object.userData,
+    // dont raycast hidden floors
+    this.scene.traverseVisible(object => {
+      if (!object.isMesh) return;
 
-            error,
-            object,
-        });
-    }
+      const material = object.material;
 
-    getTarget() {
-        this.raycaster.setFromCamera(this.center, this.camera);
+      const invalidMaterial =
+        !material ||
+        (
+          Array.isArray(material) &&
+          object.geometry.groups.some(
+            group => !material[group.materialIndex]
+          )
+        );
 
-        const candidates = [];
+      if (invalidMaterial) {
+        this.reportInvalidMesh(object);
+        return;
+      }
 
-        // dont raycast hidden floors
-        this.scene.traverseVisible((object) => {
-            if (!object.isMesh) return;
+      candidates.push(object);
+    });
 
-            const material = object.material;
+    let hits = [];
 
-            const invalidMaterial =
-                !material ||
-                (Array.isArray(material) &&
-                    object.geometry.groups.some((group) => !material[group.materialIndex]));
+    try {
+      hits = this.raycaster.intersectObjects(
+        candidates,
+        false
+      );
 
-            if (invalidMaterial) {
-                this.reportInvalidMesh(object);
-                return;
-            }
-
-            candidates.push(object);
-        });
-
-        let hits = [];
-
+    } catch (error) {
+      // isolate the broken mesh if the first check missed it
+      for (const object of candidates) {
         try {
-            hits = this.raycaster.intersectObjects(candidates, false);
-        } catch (error) {
-            // isolate the broken mesh if the first check missed it
-            for (const object of candidates) {
-                try {
-                    const objectHits = this.raycaster.intersectObject(object, false);
+          const objectHits =
+            this.raycaster.intersectObject(
+              object,
+              false
+            );
 
-                    hits.push(...objectHits);
-                } catch (meshError) {
-                    this.reportInvalidMesh(object, meshError);
-                }
-            }
+          hits.push(...objectHits);
 
-            hits.sort((a, b) => a.distance - b.distance);
+        } catch (meshError) {
+          this.reportInvalidMesh(object, meshError);
         }
+      }
 
-        for (const hit of hits) {
-            const object = hit.object;
-
-            // disabled objects dont block interaction
-            if (object.userData.interactable === false) {
-                continue;
-            }
-
-            if (object.userData.interactable === true) {
-                return object;
-            }
-
-            // solid objects block the ray
-            return null;
-        }
-
-        return null;
+      hits.sort((a, b) => a.distance - b.distance);
     }
 
-    update() {
-        this.target = this.getTarget();
-        return this.target;
+    for (const hit of hits) {
+      const object = hit.object;
+
+      // disabled objects dont block interaction
+      if (object.userData.interactable === false) {
+        continue;
+      }
+
+      if (object.userData.interactable === true) {
+        return object;
+      }
+
+      // solid objects block the ray
+      return null;
     }
 
-    handleKeyDown(event) {
-        if (event.code !== 'KeyF' || event.repeat) return;
+    return null;
+  }
 
-        // dont interact while typing duhhhhh
-        const active = document.activeElement;
+  update() {
+    this.target = this.getTarget();
+    return this.target;
+  }
 
-        if (
-            active?.tagName === 'INPUT' ||
-            active?.tagName === 'TEXTAREA' ||
-            active?.isContentEditable
-        )
-            return;
+  handleKeyDown(event) {
+    if (event.code !== 'KeyF' || event.repeat) return;
 
-        const target = this.getTarget();
+    // dont interact while typing duhhhhh
+    const active = document.activeElement;
 
-        if (!target) return;
+    if (
+      active?.tagName === 'INPUT' ||
+      active?.tagName === 'TEXTAREA' ||
+      active?.isContentEditable
+    ) return;
 
-        this.onInteract?.(target.userData, target);
-    }
+    const target = this.getTarget();
 
-    dispose() {
-        window.removeEventListener('keydown', this.handleKeyDown);
-    }
+    if (!target) return;
+
+    this.onInteract?.(target.userData, target);
+  }
+
+  dispose() {
+    window.removeEventListener(
+      'keydown',
+      this.handleKeyDown
+    );
+  }
 }

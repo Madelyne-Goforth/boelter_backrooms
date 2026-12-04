@@ -1,10 +1,11 @@
+
 export function generateWarpedFloor5({
     seed = 42,
     size = 30,
     cell = 5,
     loops = 0.25,
     roomCount = 10,
-    doorCount = 50,
+    doorCount = 50
 } = {}) {
     if (!Number.isInteger(size) || size < 8 || cell < 3) {
         throw new Error('Invalid maze dimensions');
@@ -18,7 +19,7 @@ export function generateWarpedFloor5({
         return state / 4294967296;
     };
 
-    const shuffle = (a) => {
+    const shuffle = a => {
         for (let i = a.length - 1; i > 0; i--) {
             const j = Math.floor(rand() * (i + 1));
             [a[i], a[j]] = [a[j], a[i]];
@@ -30,7 +31,7 @@ export function generateWarpedFloor5({
     const n = size * size;
     const graph = Array.from({ length: n }, () => new Set());
 
-    const neighbors = (i) => {
+    const neighbors = i => {
         const x = i % size;
         const z = Math.floor(i / size);
 
@@ -38,8 +39,8 @@ export function generateWarpedFloor5({
             x > 0 ? i - 1 : -1,
             x < size - 1 ? i + 1 : -1,
             z > 0 ? i - size : -1,
-            z < size - 1 ? i + size : -1,
-        ].filter((j) => j >= 0);
+            z < size - 1 ? i + size : -1
+        ].filter(j => j >= 0);
     };
 
     const link = (a, b) => {
@@ -55,7 +56,9 @@ export function generateWarpedFloor5({
     while (stack.length) {
         const a = stack.at(-1);
 
-        const next = shuffle(neighbors(a).filter((b) => !seen.has(b)));
+        const next = shuffle(
+            neighbors(a).filter(b => !seen.has(b))
+        );
 
         if (!next.length) {
             stack.pop();
@@ -72,7 +75,11 @@ export function generateWarpedFloor5({
     // Add loops and alternate routes
     for (let a = 0; a < n; a++) {
         for (const b of neighbors(a)) {
-            if (b > a && !graph[a].has(b) && rand() < loops) {
+            if (
+                b > a &&
+                !graph[a].has(b) &&
+                rand() < loops
+            ) {
                 link(a, b);
             }
         }
@@ -82,21 +89,33 @@ export function generateWarpedFloor5({
     const rooms = [];
     const roomOf = new Map();
 
-    for (const a of shuffle(Array.from({ length: n }, (_, i) => i))) {
+    for (const a of shuffle(
+        Array.from({ length: n }, (_, i) => i)
+    )) {
         if (rooms.length >= roomCount) break;
 
         const x = a % size;
         const z = Math.floor(a / size);
 
-        if (x < 1 || z < 1 || x >= size - 2 || z >= size - 2) continue;
+        if (
+            x < 1 ||
+            z < 1 ||
+            x >= size - 2 ||
+            z >= size - 2
+        ) continue;
 
-        const ids = [a, a + 1, a + size, a + size + 1];
+        const ids = [
+            a,
+            a + 1,
+            a + size,
+            a + size + 1
+        ];
 
-        if (ids.some((i) => roomOf.has(i))) continue;
+        if (ids.some(i => roomOf.has(i))) continue;
 
         const id = rooms.length;
 
-        ids.forEach((i) => roomOf.set(i, id));
+        ids.forEach(i => roomOf.set(i, id));
 
         link(a, a + 1);
         link(a, a + size);
@@ -105,7 +124,7 @@ export function generateWarpedFloor5({
 
         rooms.push({
             id: `classroom_${id}`,
-            cells: ids,
+            cells: ids
         });
     }
 
@@ -113,10 +132,10 @@ export function generateWarpedFloor5({
     const originX = -cell / 2;
     const originZ = 2.4;
 
-    const center = (i) => [
-        originX + ((i % size) + 0.5) * cell,
+    const center = i => [
+        originX + (i % size + 0.5) * cell,
         0,
-        originZ + (Math.floor(i / size) + 0.5) * cell,
+        originZ + (Math.floor(i / size) + 0.5) * cell
     ];
 
     const walls = [];
@@ -128,7 +147,9 @@ export function generateWarpedFloor5({
         const open = b >= 0 && graph[a].has(b);
 
         const roomBoundary =
-            b >= 0 && roomOf.get(a) !== roomOf.get(b) && (roomOf.has(a) || roomOf.has(b));
+            b >= 0 &&
+            roomOf.get(a) !== roomOf.get(b) &&
+            (roomOf.has(a) || roomOf.has(b));
 
         if (open && !roomBoundary) return;
 
@@ -138,7 +159,7 @@ export function generateWarpedFloor5({
             start,
             end,
             open,
-            roomBoundary,
+            roomBoundary
         });
     }
 
@@ -150,24 +171,50 @@ export function generateWarpedFloor5({
             const Z = originZ + z * cell;
 
             if (z === 0) {
-                edge(a, -1, [X, Z], [X + cell, Z]);
+                edge(
+                    a, -1,
+                    [X, Z],
+                    [X + cell, Z]
+                );
             }
 
             if (x === 0) {
-                edge(a, -1, [X, Z], [X, Z + cell]);
+                edge(
+                    a, -1,
+                    [X, Z],
+                    [X, Z + cell]
+                );
             }
 
-            edge(a, x === size - 1 ? -1 : a + 1, [X + cell, Z], [X + cell, Z + cell]);
+            edge(
+                a,
+                x === size - 1 ? -1 : a + 1,
+                [X + cell, Z],
+                [X + cell, Z + cell]
+            );
 
-            edge(a, z === size - 1 ? -1 : a + size, [X, Z + cell], [X + cell, Z + cell]);
+            edge(
+                a,
+                z === size - 1 ? -1 : a + size,
+                [X, Z + cell],
+                [X + cell, Z + cell]
+            );
         }
     }
 
     // Select decorative locked doors
-    const candidates = shuffle(edges.filter((e) => !e.open && e.b >= 0));
+    const candidates = shuffle(
+        edges.filter(e => !e.open && e.b >= 0)
+    );
 
     const decorative = new Set(
-        candidates.slice(0, Math.max(0, doorCount - edges.filter((e) => e.open).length))
+        candidates.slice(
+            0,
+            Math.max(
+                0,
+                doorCount - edges.filter(e => e.open).length
+            )
+        )
     );
 
     // Generate walls and door openings
@@ -179,14 +226,14 @@ export function generateWarpedFloor5({
             start: e.start,
             end: e.end,
             material: 'wall',
-            openings: [],
+            openings: []
         };
 
         if (e.open || decorative.has(e)) {
             w.openings.push({
                 offset: (cell - 1.4) / 2,
                 width: 1.4,
-                height: 2.2,
+                height: 2.2
             });
 
             doors.push({
@@ -194,7 +241,7 @@ export function generateWarpedFloor5({
                 wallId: id,
                 openingIndex: 0,
                 type: e.open ? 'glassSwing' : 'closed',
-                material: 'door',
+                material: 'door'
             });
         }
 
@@ -238,7 +285,7 @@ export function generateWarpedFloor5({
         minX: originX,
         maxX: originX + size * cell,
         minZ: originZ,
-        maxZ: originZ + size * cell,
+        maxZ: originZ + size * cell
     };
 
     surfaces.push(
@@ -246,14 +293,14 @@ export function generateWarpedFloor5({
             id: 'warp_floor',
             ...bounds,
             material: 'floor',
-            elevation: 0,
+            elevation: 0
         },
         {
             id: 'warp_ceiling',
             ...bounds,
             material: 'ceiling',
             elevation: 4,
-            type: 'ceiling',
+            type: 'ceiling'
         }
     );
 
@@ -264,7 +311,7 @@ export function generateWarpedFloor5({
         defaults: {
             wallHeight: 3.9,
             wallThickness: 0.2,
-            surfaceThickness: 0.1,
+            surfaceThickness: 0.1
         },
 
         walls,
@@ -283,21 +330,30 @@ export function generateWarpedFloor5({
             spawn: center(entry),
             exit: center(exit),
 
-            checkpoint: center(route[Math.floor(route.length * 0.55)]),
+            checkpoint: center(
+                route[Math.floor(route.length * 0.55)]
+            ),
 
-            chaseTrigger: center(route[Math.floor(route.length * 0.65)]),
+            chaseTrigger: center(
+                route[Math.floor(route.length * 0.65)]
+            ),
 
-            lostSpawn: center(route[Math.floor(route.length * 0.4)]),
+            lostSpawn: center(
+                route[Math.floor(route.length * 0.4)]
+            ),
 
             navigation: {
-                nodes: Array.from({ length: n }, (_, i) => ({
-                    id: i,
-                    position: center(i),
-                    neighbors: [...graph[i]],
-                })),
+                nodes: Array.from(
+                    { length: n },
+                    (_, i) => ({
+                        id: i,
+                        position: center(i),
+                        neighbors: [...graph[i]]
+                    })
+                ),
 
-                route,
-            },
-        },
+                route
+            }
+        }
     };
 }

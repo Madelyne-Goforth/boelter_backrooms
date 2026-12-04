@@ -8,14 +8,16 @@ export class Squirrel {
         waypoints = [],
         walkSpeed = 0.9,
         runSpeed = 3.2,
-        patrol = false,
+        patrol = false
     } = {}) {
         this.model = new SquirrelModel();
         this.group = this.model.group;
 
         this.group.position.set(...position);
 
-        this.waypoints = waypoints.map((p) => new THREE.Vector3(...p));
+        this.waypoints = waypoints.map(
+            p => new THREE.Vector3(...p)
+        );
 
         this.walkSpeed = walkSpeed;
         this.runSpeed = runSpeed;
@@ -107,11 +109,15 @@ export class Squirrel {
     }
 
     chooseWaypoint() {
-        const candidates = this.waypoints.filter((p) => p.distanceTo(this.group.position) > 0.5);
+        const candidates = this.waypoints.filter(
+            p => p.distanceTo(this.group.position) > 0.5
+        );
 
         if (!candidates.length) return null;
 
-        return candidates[Math.floor(Math.random() * candidates.length)].clone();
+        return candidates[
+            Math.floor(Math.random() * candidates.length)
+        ].clone();
     }
 
     pathClear(a, b) {
@@ -129,10 +135,8 @@ export class Squirrel {
                 const box = c.box;
 
                 if (
-                    x > box.min.x - r &&
-                    x < box.max.x + r &&
-                    z > box.min.z - r &&
-                    z < box.max.z + r
+                    x > box.min.x - r && x < box.max.x + r &&
+                    z > box.min.z - r && z < box.max.z + r
                 ) {
                     return false;
                 }
@@ -185,7 +189,8 @@ export class Squirrel {
             Math.cos(desired - this.group.rotation.y)
         );
 
-        this.group.rotation.y += difference * Math.min(1, delta * 12);
+        this.group.rotation.y +=
+            difference * Math.min(1, delta * 12);
     }
 
     setColliders(list) {
@@ -218,7 +223,7 @@ export class Squirrel {
                         [p.x - b.min.x, () => (p.x = b.min.x - r)],
                         [b.max.x - p.x, () => (p.x = b.max.x + r)],
                         [p.z - b.min.z, () => (p.z = b.min.z - r)],
-                        [b.max.z - p.z, () => (p.z = b.max.z + r)],
+                        [b.max.z - p.z, () => (p.z = b.max.z + r)]
                     ];
                     opts.sort((a, b) => a[0] - b[0])[0][1]();
                 }
@@ -249,7 +254,10 @@ export class Squirrel {
         this.group.position.addScaledVector(this.direction, stepLength);
         this.resolveCollisions();
 
-        const moved = Math.hypot(this.group.position.x - startX, this.group.position.z - startZ);
+        const moved = Math.hypot(
+            this.group.position.x - startX,
+            this.group.position.z - startZ
+        );
 
         if (moved < stepLength * 0.3) {
             this.stuckTime += delta;

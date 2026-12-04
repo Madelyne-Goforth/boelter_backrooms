@@ -1,7 +1,14 @@
 import * as THREE from 'three';
 
 export function addStairs(group, stair, material) {
-    const { start, end, width, startElevation, endElevation, steps } = stair;
+    const {
+        start,
+        end,
+        width,
+        startElevation,
+        endElevation,
+        steps
+    } = stair;
 
     const dx = end[0] - start[0];
     const dz = end[1] - start[1];
@@ -20,7 +27,10 @@ export function addStairs(group, stair, material) {
         const elevation = startElevation + (i + 1) * rise;
         const height = Math.abs(rise);
 
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(run, height, width), material);
+        const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(run, height, width),
+            material
+        );
 
         mesh.position.set(
             start[0] + Math.cos(angle) * distance,
@@ -55,9 +65,17 @@ export function getStairElevation(stair, x, z) {
     const across = -px * uz + pz * ux;
 
     // Check whether player is over staircase
-    if (along < 0 || along > length || Math.abs(across) > stair.width / 2) {
+    if (
+        along < 0 ||
+        along > length ||
+        Math.abs(across) > stair.width / 2
+    ) {
         return null;
     }
 
-    return THREE.MathUtils.lerp(stair.startElevation, stair.endElevation, along / length);
+    return THREE.MathUtils.lerp(
+        stair.startElevation,
+        stair.endElevation,
+        along / length
+    );
 }
