@@ -89,14 +89,93 @@ this.hallFloor = new BoelterFloor({
         { x: 5.5, width: 3.4 }
     ]
 });
+// this.group.add(this.hallFloor.group);
+
+// shadows
+this.shadowLight = new THREE.DirectionalLight(0xffffff, 0.5);
+
+this.shadowLight.position.set(-13, 9, -5);
+this.shadowLight.target.position.set(-13, 0, 4);
+
+this.shadowLight.castShadow = true;
+
+this.shadowLight.shadow.mapSize.set(2048, 2048);
+
+// shdaow w camera 
+this.shadowLight.shadow.camera.left = -20;
+this.shadowLight.shadow.camera.right = 20;
+this.shadowLight.shadow.camera.top = 10;
+this.shadowLight.shadow.camera.bottom = -10;
+this.shadowLight.shadow.camera.near = 0.1;
+this.shadowLight.shadow.camera.far = 50;
+
+this.shadowLight.shadow.camera.updateProjectionMatrix();
+this.shadowLight.shadow.bias = -0.0003;
+this.shadowLight.shadow.normalBias = 0.02;
+
+this.group.add(this.shadowLight);
+this.group.add(this.shadowLight.target);
+
 
 // Legacy ceiling retained for lighting stuff just for rn (temporary keep)
-
 this.ceiling = new HallCeiling({
-    hall: this.hallFloor.hall,
-    height: elevator.height
+    hall: {
+        ...this.hallFloor.hall,
+        xLeft: 20.8
+    },
+    height: elevator.height,
+
+    fixtures: [
+        { x: -28, mode: 'steady' },
+        { x: -20, mode: 'flicker' },
+        { x: -12, mode: 'dying' },
+        { x: -4, mode: 'flicker' },
+        { x: 5, mode: 'steady' },
+        { x: 13, mode: 'flicker' },
+        { x: 18, mode: 'steady' }
+    ],
+
+    crossDuctXs: [-25, -16, -7, 2, 11, 18],
+    ventXs: [-31, -21, -11, -1, 9, 17]
 });
+
 this.group.add(this.ceiling.group);
+
+
+// adjacent hallway (buggy)
+this.adjacentCeiling = new HallCeiling({
+    hall: {
+        xRight: -13.2,
+        xLeft: 13.2,
+        z0: -3.5,
+        zFar: 3.5
+    },
+
+    height: elevator.height,
+
+    fixtures: [
+        { x: -10, mode: 'flicker' },
+        { x: -3, mode: 'steady' },
+        { x: 4, mode: 'flicker' },
+        { x: 11, mode: 'dying' }
+    ],
+
+    crossDuctXs: [-10, -4, 2, 8],
+    ventXs: [-11, -5, 1, 7, 12]
+});
+
+this.adjacentCeiling.group.position.set(
+    24.3,
+    0,
+    -10.8
+);
+
+this.adjacentCeiling.group.rotation.y = Math.PI / 2;
+
+this.group.add(this.adjacentCeiling.group);
+
+// this.group.add(this.ceiling.group);
+
 
 // Legacy lab retained for puzzle duh
 this.lab = new ScienceLab({
@@ -110,10 +189,17 @@ this.lab = new ScienceLab({
     onEscape: onLabEscape
 });
 
-  // Attach science lab to the new architecture
+  // add science lab
   this.group.add(this.lab.group);
 
-  // Register lab colliders
+  this.group.traverse((object) => {
+    if (object.isMesh) {
+      object.castShadow = true;
+      object.receiveShadow = true;
+    }
+  });
+
+  // lab colliders
   for (const collider of this.lab.colliders) {
       collider.owner = this.group;
       this.colliders.push(collider);
@@ -178,7 +264,6 @@ this.lab = new ScienceLab({
 
   updateCrawlExit(delta) {
     const p = this.player;
-    // Once outside, stop applying elevator movement logic
     if (this.exitedElevator) {
         p.groundY = this.floorY +
             this.builder.getGroundElevation(
@@ -241,9 +326,12 @@ this.lab = new ScienceLab({
     this.squirrel.update(delta, this.player.position);
     this.gate.solid = false;
     this.ceiling.update(delta);  
+    this.adjacentCeiling.update(delta);
     this.lab.update(delta);     
     this.updateMood(delta);   
     const target = this.lab.sealed ? 0 : 1;
     this.ceiling.master += (target - this.ceiling.master) * Math.min(1, delta * 5);
+    this.adjacentCeiling.master +=
+    (target - this.adjacentCeiling.master) * Math.min(1, delta * 5);
   }
 }

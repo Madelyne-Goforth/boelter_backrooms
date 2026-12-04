@@ -15,12 +15,20 @@ const MODE_SETTINGS = {
 };
 
 export class HallCeiling {
-  constructor({ hall, height, fixtures = FIXTURE_PLAN }) {
+  constructor({
+    hall,
+    height,
+    fixtures = FIXTURE_PLAN,
+    crossDuctXs = [-16, -25],
+    ventXs = [0, -8, -21, -31]
+  }) {
     this.hall = hall;
     this.H = height;
     this.group = new THREE.Group();
     this.fixtures = [];
-    this.master = 1;          
+    this.master = 1; 
+    this.crossDuctXs = crossDuctXs;
+    this.ventXs = ventXs;         
 
     const { z0, zFar } = hall;
     this.zMid = (z0 + zFar) / 2;
@@ -109,7 +117,7 @@ export class HallCeiling {
     const depth = zFar - z0;
 
     const h = 0.8;
-    for (const x of [-16, -25]) {
+    for (const x of this.crossDuctXs) {
       this.box(1.3, h, depth, ductMat, x, H - h / 2, (z0 + zFar) / 2);
       this.box(1.36, h + 0.04, 0.03, this.mat(0xcfcfca), x, H - h / 2, z0 + 0.02);
       this.box(1.36, h + 0.04, 0.03, this.mat(0xcfcfca), x, H - h / 2, zFar - 0.02);
@@ -123,7 +131,7 @@ export class HallCeiling {
     const gap   = this.mat(0x111111);
     const y = H - 0.02;
 
-    for (const x of [0, -8, -21, -31]) {
+    for (const x of this.ventXs) {
       const z = this.zMid - 0.15;
       this.box(0.6, 0.03, 0.6, frame, x, y, z);
       this.box(0.5, 0.032, 0.5, gap,  x, y - 0.002, z);
