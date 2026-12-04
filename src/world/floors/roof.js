@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { addRoofChair } from './roof_chair.js';
-import { makeInteractable } from './interactable.js';
+import { addRoofChair } from '../roof_chair.js';
+import { makeInteractable } from '../interactable.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 export class RoofLevel {
@@ -715,23 +715,7 @@ export class RoofLevel {
   }
 
   start() {
-    const cab = this.arrivalElevator;
-    this.group.add(cab.group);
-    cab.group.position.copy(this.spawn);
-    cab.group.rotation.set(0, Math.PI, 0);
-    cab.group.visible = true;
-    cab.controls.setFloor(9);
-
-    cab.controls.group.traverse(object => {
-      if (object.userData.interactable === true) {
-        object.userData.interactable = false;
-      }
-    });
-
-    cab.doorProgress = 0;
-    cab.doorState = 'closed';
-    cab.update(0);
-    cab.openDoors();
+      this.group.visible = true;
   }
 
   useEntryDoor() {

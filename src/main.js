@@ -1,34 +1,55 @@
+
 import * as THREE from 'three';
 import './style.css';
 
-import { Elevator } from './world/elevator.js';
-import { createElevatorReflectionEnvironment } from './world/elevator_interior.js';
-import { ElevatorLevel } from './world/elevator_level.js';
-import { ElevatorWorkings } from './world/elevator_workings.js';
-import { createElevatorGraffiti } from './world/elevator_graffiti.js';
-import { ElevatorWiring } from './world/elevator_wiring.js';
+import { Elevator } from './world/elevator/elevator.js';
+import { createElevatorReflectionEnvironment } from './world/elevator/elevator_interior.js';
+import { ElevatorLevel } from './world/elevator/elevator_level.js';
+import { ElevatorWorkings } from './world/elevator/elevator_workings.js';
+import { createElevatorGraffiti } from './world/elevator/elevator_graffiti.js';
+import { ElevatorWiring } from './world/elevator/elevator_wiring.js';
+import { ElevatorTravel } from './world/elevator/elevator_travel.js';
 
 import { Player } from './player/player.js';
+
 import { Inventory } from './systems/inventory.js';
-import { Hotbar } from './ui/hotbar.js';
 import { Interaction } from './systems/interactions.js';
+import { FloorManager } from './systems/floor_manager.js';
+
+import { Hotbar } from './ui/hotbar.js';
 import { Dialogue } from './ui/dialogue.js';
 import { Phone } from './ui/phone.js';
-
 import './ui/phone.css';
-import { Floor2 } from './world/floor2.js';
-import { LockerLevel } from './world/locker_level.js';
-import { RoofLevel } from './world/roof.js';
+
+import { Floor2 } from './world/floors/floor2.js';
+import { Floor4 } from './world/floors/floor4.js';
+import { Floor5 } from './world/floors/floor5nml.js';
+import { Floor5Warped } from './world/floors/floor5_warped.js';
+import { RoofLevel } from './world/floors/roof.js';
+import { LockerLevel } from './world/puzzles/locker_level.js';
+import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
+
+// dev settings
+const DEV_MODE = true;
+// const DEV_PREVIEW_FLOOR = 4;
+const DEV_PREVIEW_FLOOR = 5;
+
+const DEV_SKIP_TO_FLOOR2 = false;
+const DEV_SKIP_TO_ROOF = false;
 
 
-// Scene
+
+// scene
 const scene = new THREE.Scene();
 
 scene.background = new THREE.Color(0x10141c);
-scene.environment = createElevatorReflectionEnvironment();
+const elevatorEnvironment =
+    createElevatorReflectionEnvironment();
+
+scene.environment = elevatorEnvironment;
 
 
-// Camera
+// camera
 const camera = new THREE.PerspectiveCamera(
   75,
   window.innerWidth / window.innerHeight,
@@ -37,10 +58,14 @@ const camera = new THREE.PerspectiveCamera(
 );
 
 
-// Renderer
+// renderer
 const renderer = new THREE.WebGLRenderer({
   antialias: true
 });
+
+//add shadowing
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 renderer.setSize(
   window.innerWidth,
@@ -55,27 +80,45 @@ document.querySelector('#app').appendChild(
 );
 
 
-// Crosshair
+// crosshair
 const crosshair = document.createElement('div');
 crosshair.id = 'crosshair';
 document.body.appendChild(crosshair);
 
 
-// Interaction prompt
+// interaction prompt
 const interactPrompt = document.createElement('div');
 interactPrompt.id = 'interact-prompt';
-
 document.body.appendChild(interactPrompt);
 
 
-// Elevator
+// elevator
 const elevator = new Elevator();
 scene.add(elevator.group);
+
+
+// Floor 4
+const floor4 = new Floor4();
+floor4.group.visible = false;
+scene.add(floor4.group);
+
+
+// Floor 5
+const floor5 = new Floor5();
+floor5.group.visible = false;
+scene.add(floor5.group);
+
+
+// Warped Floor 5
+const floor5Warped = new Floor5Warped();
+floor5Warped.group.visible = false;
+scene.add(floor5Warped.group);
+
 
 const graffiti = createElevatorGraffiti(elevator);
 
 
-// Player
+// player
 const player = new Player(
   camera,
   renderer.domElement,
@@ -89,7 +132,7 @@ camera.position.set(
 );
 
 
-// Inventory and HUD
+// inventory and hud
 const inventory = new Inventory();
 const hotbar = new Hotbar(inventory);
 
@@ -100,7 +143,7 @@ inventory.onChange = () => {
 };
 
 
-// Dialogue
+// dialogue
 const dialogue = new Dialogue({
   onOpen: () => {
     player.keys = {};
@@ -112,15 +155,29 @@ const dialogue = new Dialogue({
 });
 
 
-let roofUnlocked = false;
+// floor management
+const floorManager = new FloorManager();
+
+let roofUnlocked = DEV_MODE;
 
 
-// Floor Two 
+// traveling elevator syste,
+const elevatorTravel = new ElevatorTravel({
+    elevator,
+    player,
+    floorManager,
+    dialogue,
+    canAccessFloor: id => id !== 9 || roofUnlocked
+});
+
+
+// floor 2
 const floor = new Floor2({
   elevator,
   dialogue,
   player,
   inventory,
+
   onLabEscape: () => {
     roofUnlocked = true;
     elevator.controls.buttons.floor9.userData.setLit(true);
@@ -138,13 +195,18 @@ const roof = new RoofLevel({
 });
 scene.add(roof.group);
 
-// Locker puzzle
+
+// locker puzzle
 const lockerLevel = new LockerLevel({
   scene,
   dialogue,
+
   onInputChange: () => {
     player.keys = {};
-  }
+  },
+
+  position: [20.35, 0, 3.86],
+  rotation: -Math.PI / 2
 });
 
 player.setColliders([
@@ -152,6 +214,22 @@ player.setColliders([
   ...lockerLevel.colliders
 ]);
 
+floor.squirrel.setColliders([
+  ...floor.colliders,
+  ...lockerLevel.colliders
+]);
+
+//squirrel puzzle
+const squirrelPuzzle = new SquirrelPuzzle({ 
+  floor, 
+  lockerLevel, 
+  player, 
+  inventory, 
+  dialogue, 
+  camera 
+});
+
+// game clock
 class GameClock {
   constructor() {
     this.time = new Date(
@@ -173,7 +251,7 @@ class GameClock {
 const gameClock = new GameClock();
 
 
-// Existing elevator puzzle
+// initial elevator puzzle
 const elevatorLevel = new ElevatorLevel({
   elevator,
   inventory,
@@ -182,6 +260,7 @@ const elevatorLevel = new ElevatorLevel({
   onInventoryChange: () => {
     hotbar.render();
   },
+
   onEscape: () => lockerLevel.start()
 });
 
@@ -191,7 +270,8 @@ roof.addRestroomKey(
   inventory
 );
 
-// Camera-mounted flashlight
+
+// flashlight
 const flashlight = new THREE.SpotLight(
   0xffffff,
   15,
@@ -211,9 +291,8 @@ camera.add(flashlight.target);
 scene.add(camera);
 
 
-// Phone
+// phone
 const phone = new Phone(
-  // Phone opens
   () => {
     player.keys = {};
 
@@ -222,12 +301,10 @@ const phone = new Phone(
     }
   },
 
-  // Phone closes
   () => {
     player.keys = {};
   },
 
-  // Flashlight changes
   (enabled) => {
     flashlight.visible = enabled;
   },
@@ -236,7 +313,7 @@ const phone = new Phone(
 );
 
 
-// Lighting
+// lighting
 const ambientLight = new THREE.AmbientLight(
   0xffffff,
   0.35
@@ -245,7 +322,7 @@ const ambientLight = new THREE.AmbientLight(
 scene.add(ambientLight);
 
 
-// Elevator workings
+// elevator workings
 const elevatorWorkings = new ElevatorWorkings({
   scene,
   elevator,
@@ -256,68 +333,22 @@ const elevatorWorkings = new ElevatorWorkings({
   dialogue,
   ambientLight,
 
-  // The emergency doors just released: Floor 2 appears below the stuck elevator.
   onEscaped: () => {
     const floorY = floor.reveal();
 
-    // lockers were laid out for a hall at y = 0, so lower them with the hall
+    // lower lockers with the hall
     lockerLevel.objects.position.y = floorY;
     lockerLevel.start();
   }
 });
 
-// dev only so can skip
-const DEV_SKIP_TO_FLOOR2 = false;
+
 if (DEV_SKIP_TO_FLOOR2) {
   elevatorWorkings.skipToEscape();
 }
 
-let activeLevel = {
-  update(delta) {
-    elevator.update(delta);
-    elevatorLevel.update(delta);
-    floor.update(delta);
-    lockerLevel.update(delta);
-    elevatorWorkings.update(delta);
-  }
-};
 
-function enterRoof() {
-  activeLevel = roof;
-
-  floor.group.visible = false;
-  lockerLevel.objects.visible = false;
-  elevatorLevel.objects.visible = false;
-  elevatorWorkings.shaft.visible = false;
-  elevatorWorkings.escapeLanding.visible = false;
-
-  if (elevatorWorkings.hint) {
-    elevatorWorkings.hint.hidden = true;
-  }
-
-  roof.group.visible = true;
-  roof.start();
-  scene.background.set(0x070a13);
-  scene.environment = null;
-  ambientLight.intensity = 0;
-
-  player.keys = {};
-  player.setColliders(roof.colliders);
-  player.position.copy(roof.spawn);
-  player.groundY = roof.spawn.y;
-  player.posture = 'standing';
-  player.shakeTime = 0;
-  player.yaw = 0;
-  player.pitch = 0;
-
-  camera.rotation.set(0, 0, 0);
-  player.updatePosture(1);
-  camera.position.x = player.position.x;
-  camera.position.z = player.position.z;
-}
-
-
-// Wiring puzzle
+// wiring puzzle
 const wiring = new ElevatorWiring(() => {
   elevatorWorkings.completeWiring();
 });
@@ -326,7 +357,205 @@ elevatorWorkings.wiringPuzzle = wiring;
 elevatorWorkings.graffiti = graffiti;
 
 
-// Check whether the player is typing
+// register floor 2 and the initial elevator sequence
+floorManager.register(2, {
+    group: floor.group,
+
+    activate() {
+        // Preserve the original game opening.
+        if (!DEV_MODE && !floor.exitedElevator) {
+            return;
+        }
+
+        // Normal elevator arrival.
+        floor.revealed = true;
+        floor.exitedElevator = true;
+
+        floor.floorY = 0;
+        floor.group.position.y = 0;
+        floor.group.visible = true;
+        floor.gate.solid = false;
+
+        lockerLevel.objects.position.y = 0;
+        lockerLevel.objects.visible = true;
+        lockerLevel.start();
+
+        elevatorLevel.objects.visible = false;
+        elevatorWorkings.shaft.visible = false;
+        elevatorWorkings.escapeLanding.visible = false;
+
+        if (elevatorWorkings.hint) {
+            elevatorWorkings.hint.hidden = true;
+        }
+
+        scene.background.set(0x10141c);
+        scene.environment = elevatorEnvironment;
+        ambientLight.intensity = 1.5;
+
+        scene.add(elevator.group);
+
+        for (const door of floor.builder.doors) {
+            if (door.type === 'elevator' && door.operational) {
+                door.root.visible = true;
+            }
+        }
+
+        elevatorTravel.enable(2, {
+            doors: floor.builder.doors,
+            colliders: [
+                ...floor.colliders,
+                ...lockerLevel.colliders
+            ]
+        });
+    },
+
+  update(delta) {
+    elevator.update(delta);
+    elevatorLevel.update(delta);
+    floor.update(delta);
+    lockerLevel.update(delta);
+    elevatorWorkings.update(delta);
+  },
+
+    deactivate() {
+        floor.group.visible = false;
+        lockerLevel.objects.visible = false;
+        elevatorLevel.objects.visible = false;
+
+        elevatorWorkings.shaft.visible = false;
+        elevatorWorkings.escapeLanding.visible = false;
+
+        if (elevatorWorkings.hint) {
+            elevatorWorkings.hint.hidden = true;
+        }
+    }
+});
+
+
+// Temporary generated floor adapter
+
+function registerGeneratedFloor(id, level) {
+    floorManager.register(id, {
+        group: level.group,
+
+        activate() {
+            level.group.visible = true;
+
+            scene.background.set(0x10141c);
+            scene.environment = elevatorEnvironment;
+            scene.environmentIntensity = 1;
+            ambientLight.intensity = 1.5;
+
+            player.keys = {};
+
+            const spawn = level.spawn ?? [0, 0, 4.5];
+
+            player.position.set(...spawn);
+            player.groundY = spawn[1];
+
+            player.posture = 'standing';
+            player.shakeTime = 0;
+            player.yaw = 0;
+            player.pitch = 0;
+
+            camera.rotation.set(0, 0, 0);
+            player.updatePosture(1);
+
+            camera.position.set(
+                player.position.x,
+                player.groundY + player.eyeHeight,
+                player.position.z
+            );
+
+            // Normal floors share the functional elevator.
+            if (id === 4 || id === 5) {
+                elevatorTravel.enable(id, level);
+            } else {
+                elevatorTravel.disable();
+                elevator.group.visible = false;
+                player.setColliders(level.colliders);
+            }
+
+            console.log('Activated floor:', id);
+            console.log('Player spawn:', spawn);
+        },
+
+        update(delta) {
+            level.update(delta);
+        },
+
+        deactivate() {
+            level.group.visible = false;
+        }
+    });
+}
+
+
+
+// register generated floors
+registerGeneratedFloor(4, floor4);
+registerGeneratedFloor(5, floor5);
+registerGeneratedFloor('5_warped', floor5Warped);
+
+
+// roof adapter
+// custom floor so we dont have to rewrite their stuff
+// the resolution fix of an unintended merge conflict
+// from incompatibilities after the great code refactor
+floorManager.register(9, {
+  group: roof.group,
+
+  activate() {
+    roof.group.visible = true;
+    roof.start();
+
+    scene.add(elevator.group);
+    elevatorTravel.enable(9, roof);
+
+    scene.background.set(0x070a13);
+    scene.environment = null;
+    ambientLight.intensity = 0;
+
+    player.keys = {};
+
+    player.position.copy(roof.spawn);
+    player.groundY = roof.spawn.y;
+
+    player.posture = 'standing';
+    player.shakeTime = 0;
+    player.yaw = 0;
+    player.pitch = 0;
+
+    camera.rotation.set(0, 0, 0);
+
+    player.updatePosture(1);
+
+    camera.position.set(
+      player.position.x,
+      player.groundY + player.eyeHeight,
+      player.position.z
+    );
+  },
+
+  update(delta) {
+    roof.update(delta);
+  },
+
+  deactivate() {
+    roof.group.visible = false;
+  }
+});
+
+
+// start with og elevator sequence
+if (DEV_MODE) {
+    floorManager.activate(DEV_PREVIEW_FLOOR);
+} else {
+    floorManager.activate(2);
+}
+
+
+// check whether player is typing
 function isTyping(event) {
   const element = event.target;
 
@@ -342,9 +571,9 @@ function isTyping(event) {
 }
 
 
-// Phone keyboard controls
+// phone keyboard controls
 function handlePhoneKeys(event) {
-  if (activeLevel === roof && roof.climbingWindow) {
+  if (floorManager.activeId === 9 && roof.climbingWindow) {
     event.preventDefault();
     event.stopImmediatePropagation();
     return;
@@ -353,7 +582,6 @@ function handlePhoneKeys(event) {
     return;
   }
 
-  // Phone is open
   if (phone.isOpen) {
     if (
       event.code === 'KeyE' ||
@@ -366,12 +594,11 @@ function handlePhoneKeys(event) {
       return;
     }
 
-    // Prevent game controls while phone is open
     event.stopImmediatePropagation();
     return;
   }
 
-  // Wiring puzzle is open
+  // wiring puzzle is open
   if (elevatorWorkings.wiringOpen) {
     if (event.code === 'Escape') {
       event.preventDefault();
@@ -385,7 +612,7 @@ function handlePhoneKeys(event) {
     return;
   }
 
-  // Open phone with E
+  // open phone with E
   if (event.code === 'KeyE') {
     if (dialogue.active) {
       return;
@@ -411,7 +638,7 @@ window.addEventListener(
 );
 
 
-// Prevent game controls while phone is open
+// prevent mvmt while phone or wiring is open
 window.addEventListener('keyup', (event) => {
   if (phone.isOpen || elevatorWorkings.wiringOpen) {
     player.keys = {};
@@ -420,7 +647,7 @@ window.addEventListener('keyup', (event) => {
 }, true);
 
 
-// Object interactions
+// object interactions
 const interaction = new Interaction(
   camera,
   scene,
@@ -435,18 +662,19 @@ const interaction = new Interaction(
     }
 
     console.log('Interacted with:', data.id || data.kind);
+
     if (typeof data.onInteract === 'function') {
       data.onInteract(data, object);
       return;
     }
 
-    // Existing elevator items
+    // initial elevator items
     if (data.kind === 'elevatorPuzzle') {
       elevatorLevel.interact(data);
       return;
     }
 
-    // Firefighter access panel
+    // firefighter access panel
     if (data.kind === 'firePanel') {
       if (elevatorLevel.panelUnlocked) {
         elevatorWorkings.openWiring();
@@ -457,30 +685,77 @@ const interaction = new Interaction(
         kind: 'elevatorPuzzle',
         id: 'puzzlePanel'
       });
+
       return;
     }
 
-    // Lockers
-    if (lockerLevel.interact(data)) {
+    // lockers
+    if (
+      floorManager.activeId === 2 &&
+      lockerLevel.interact(data)
+    ) {
       return;
     }
-    // Elevator buttons
+
+    // Exterior elevator call buttons
+    if (data.kind === 'elevatorCall') {
+
+        if (!data.operational) {
+            dialogue.show(
+                data.lockedMessage ?? [
+                    'The elevator is out of service.'
+                ],
+                'ELEVATOR',
+                'SYSTEM'
+            );
+
+            return;
+        }
+
+        if (
+            elevatorTravel.enabled &&
+            !elevatorTravel.busy &&
+            data.floor === floorManager.activeId
+        ) {
+            const landing = elevatorTravel.landings.find(
+                item => item.id === data.landingId
+            );
+
+            landing?.setCalled(true);
+
+            elevator.openDoors();
+        }
+
+        return;
+    }
+
+    // elevator buttons
     if (data.kind === 'elevatorButton') {
-      // Hidden button inside firefighter panel
+
+      if (elevatorTravel.handleButton(data)) {
+          return;
+      }
+
+      // roof access
+      // temporary teleport until actual travel is done
+      if (data.action === 'floor' && data.floor === 9) {
+        if (roofUnlocked) {
+          floorManager.activate(9);
+        } else {
+          dialogue.show([
+            'Roof access is locked. Finish the lab puzzle first.'
+          ], 'ELEVATOR', 'SYSTEM');
+        }
+
+        return;
+      }
+
+      // hidden button
       if (data.action === 'secretFloor') {
         if (elevatorLevel.panelUnlocked) {
           elevatorWorkings.openWiring();
         }
 
-        return;
-      }
-       
-      if (data.action === 'floor' && data.floor === 9) {
-        if (roofUnlocked) {
-          enterRoof();
-        } else {
-          dialogue.show(['Roof access is locked. Finish the lab puzzle first.']);
-        }
         return;
       }
 
@@ -504,7 +779,7 @@ const interaction = new Interaction(
         return;
       }
 
-      // Alarm
+      // alarm
       if (data.action === 'alarm') {
         dialogue.show([
           'You press the alarm button.',
@@ -515,7 +790,7 @@ const interaction = new Interaction(
         return;
       }
 
-      // Help
+      // help
       if (data.action === 'help') {
         dialogue.show([
           'You press the emergency help button.',
@@ -531,7 +806,7 @@ const interaction = new Interaction(
 );
 
 
-// Animation
+// animation
 const clock = new THREE.Clock();
 
 let phoneTimeUpdate = 0;
@@ -544,7 +819,7 @@ function animate() {
     0.05
   );
 
-  // Game time
+  // game time
   gameClock.update(delta);
 
   phoneTimeUpdate += delta;
@@ -554,31 +829,39 @@ function animate() {
     phoneTimeUpdate = 0;
   }
 
-  // UI state
+  // ui state
   const uiOpen =
-    (activeLevel === roof && roof.climbingWindow) ||
+    (floorManager.activeId === 9 && roof.climbingWindow) ||
     dialogue.active ||
     phone.isOpen ||
     elevatorWorkings.wiringOpen;
 
-  // Player movement
-  if (!uiOpen) {
-    player.updateMovement(delta);
-    player.updatePosture(delta);
-  } else {
-    player.keys = {};
-  }
+  // player mvmt
+if (!uiOpen) {
+        if (!elevatorTravel.busy) {
+            player.updateMovement(delta);
+        } else {
+            player.keys = {};
+        }
 
-  activeLevel.update?.(delta);
+        player.updatePosture(delta);
+    } else {
+        player.keys = {};
+    }
 
-  // Interaction detection
+  // update active floor only
+  floorManager.update(delta);
+  elevatorTravel.update(delta);
+  squirrelPuzzle.update(delta);
+
+  // interaction detection
   let target = null;
 
   if (!uiOpen) {
     target = interaction.update();
   }
 
-  // Crosshair
+  // crosshair
   crosshair.style.display = uiOpen
     ? 'none'
     : 'block';
@@ -588,7 +871,7 @@ function animate() {
     Boolean(target)
   );
 
-  // Interaction prompt
+  // interaction prompt
   if (target) {
     const data = target.userData;
 
@@ -616,16 +899,16 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-const DEV_SKIP_TO_ROOF = true;
 
+// roof testing
 if (DEV_SKIP_TO_ROOF) {
-  enterRoof();
+  floorManager.activate(9);
 }
 
 animate();
 
 
-// Resize
+// resize
 window.addEventListener('resize', () => {
   camera.aspect =
     window.innerWidth / window.innerHeight;

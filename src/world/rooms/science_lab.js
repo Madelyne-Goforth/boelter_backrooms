@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { makeInteractable } from './interactable.js';
-import { LabPuzzle, MIX_HEX, SOLUTION, KEY_ID } from './lab_puzzle.js';
+import { makeInteractable } from '../interactable.js';
+import { LabPuzzle, MIX_HEX, SOLUTION, KEY_ID } from '../puzzles/lab_puzzle.js';
 
 const LAB_W = 8;          
 const LAB_D = 7;           
@@ -286,7 +286,6 @@ export class ScienceLab {
       id: 'chemCabinet',
       label: 'Check cabinet',
       onInteract: () => this.dialogue.show([
-        "A flammables cabinet.",
         "Locked."
       ], 'YOU', 'INSPECT')
     });
@@ -372,40 +371,39 @@ export class ScienceLab {
   buildWhiteboard(x, z) {
     const tex = this.makeCanvasTexture(1024, 512, (g, w, h) => {
       g.fillStyle = '#f4f5f2'; g.fillRect(0, 0, w, h);
+
       g.fillStyle = 'rgba(0,0,0,0.05)';
       for (let i = 0; i < 14; i++) g.fillRect(40 + Math.random() * 900, 30 + Math.random() * 440, 120 + Math.random() * 200, 8);
 
-      g.fillStyle = 'rgba(29,59,139,0.35)';
-      g.font = '34px "Comic Sans MS", cursive, sans-serif';
-      g.fillText('PV = nRT', 760, 70);
-      g.fillText('\u0394G = \u0394H \u2212 T\u0394S', 700, 120);
-
-      g.fillStyle = '#1d1d1d';
-      g.font = 'bold 44px "Comic Sans MS", cursive, sans-serif';
-      g.fillText('HOOD SAMPLES - IN ORDER', 70, 90);
+      const cy = h / 2;
+      const radius = 85;
+      const gap = 260;
+      const startX = w / 2 - gap;
 
       SOLUTION.forEach((name, i) => {
-        const cx = 170 + i * 250, cy = 230;
-        g.fillStyle = '#' + MIX_HEX[name].toString(16).padStart(6, '0');
-        g.beginPath(); g.arc(cx, cy, 70, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = '#222'; g.lineWidth = 5; g.stroke();
+        const cx = startX + i * gap;
 
-        g.fillStyle = '#222';
-        g.font = 'bold 40px "Comic Sans MS", cursive, sans-serif';
-        g.textAlign = 'center';
-        g.fillText(String(i + 1), cx, cy + 118);
+        g.fillStyle = '#' + MIX_HEX[name].toString(16).padStart(6, '0');
+        g.beginPath(); g.arc(cx, cy, radius, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#222'; g.lineWidth = 6; g.stroke();
 
         if (i < SOLUTION.length - 1) {
-          g.font = 'bold 60px sans-serif';
-          g.fillText('\u2192', cx + 125, cy + 20);
-        }
-        g.textAlign = 'left';
-      });
+          const x1 = cx + radius + 22;
+          const x2 = cx + gap - radius - 22;
 
-      g.fillStyle = '#9b1c1c';
-      g.font = '36px "Comic Sans MS", cursive, sans-serif';
-      g.fillText("primaries only - we're out of", 70, 430);
-      g.fillText('everything else!', 70, 475);
+          g.strokeStyle = '#222';
+          g.lineWidth = 9;
+          g.lineCap = 'round';
+          g.lineJoin = 'round';
+          g.beginPath();
+          g.moveTo(x1, cy);
+          g.lineTo(x2, cy);
+          g.moveTo(x2 - 24, cy - 24);
+          g.lineTo(x2, cy);
+          g.lineTo(x2 - 24, cy + 24);
+          g.stroke();
+        }
+      });
     });
 
     const frame = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.26, 2.46), this.steelMat);
@@ -425,10 +423,7 @@ export class ScienceLab {
       id: 'whiteboard',
       label: 'Read whiteboard',
       onInteract: () => this.dialogue.show([
-        "Three colored circles, numbered 1 to 3, with arrows between them.",
-        "Above them: \"HOOD SAMPLES - IN ORDER\".",
-        "Below, in red marker: \"primaries only - we're out of everything else!\"",
-        "The fume hood has a lock with three lights. Samples... of these colors?"
+        "The fume hood has a lock"
       ], 'YOU', 'INSPECT')
     });
   }

@@ -181,7 +181,6 @@ function createFloorTexture() {
 }
 
 // Lines in the ceiling lights
-
 function createDiffuserTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 256;

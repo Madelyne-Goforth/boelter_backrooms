@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { makeInteractable } from './interactable.js';
+import { makeInteractable } from '../interactable.js';
 
 export const DYE_HEX = { red: 0xd32f2f, yellow: 0xfdd835, blue: 0x1e66d0 };
 export const MIX_HEX = { ...DYE_HEX, orange: 0xff8f00, green: 0x2e9d3f, purple: 0x7b3fb5 };
@@ -242,7 +242,7 @@ export class LabPuzzle {
 
     const name = this.mixName();
     if (!name) {
-      this.say(["The beaker is empty.", "The shelf has dyes in red, yellow and blue."]);
+      this.say(["The beaker is empty."]);
       return;
     }
 
@@ -324,7 +324,6 @@ export class LabPuzzle {
     }
 
     this.say([
-      "A three-slot sample lock.",
       "Each slot wants a colored sample, in order."
     ]);
   }
@@ -353,13 +352,10 @@ export class LabPuzzle {
 
     if (ok) {
       this.say([
-        "All three samples accepted.",
-        "The lock disengages and the sash begins to rise.",
-        "There's a key on the work surface."
+        "All three samples accepted."
       ]);
     } else {
       this.say([
-        "The lock buzzes angrily.",
         "The samples were rejected. Slots cleared."
       ]);
     }
@@ -415,7 +411,7 @@ export class LabPuzzle {
 
     this.keyTaken = true;
     this.keyMesh.removeFromParent();
-    this.say(["A brass key, tagged \"LAB DOOR\".", "That's my way out."]);
+    this.say(["A brass key, tagged \"LAB DOOR\"."]);
   }
 
   update(delta) {
