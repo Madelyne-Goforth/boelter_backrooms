@@ -11,7 +11,7 @@ export class ElevatorEmergency {
         player,
         scene,
         ambientLight,
-        environment
+        environment,
     }) {
         Object.assign(this, {
             progression,
@@ -23,7 +23,7 @@ export class ElevatorEmergency {
             player,
             scene,
             ambientLight,
-            environment
+            environment,
         });
 
         this.destination = null;
@@ -35,13 +35,10 @@ export class ElevatorEmergency {
 
         const material = new THREE.MeshStandardMaterial({
             color: 0x62666a,
-            roughness: 0.95
+            roughness: 0.95,
         });
 
-        const platform = new THREE.Mesh(
-            new THREE.BoxGeometry(4.5, 0.2, 4),
-            material
-        );
+        const platform = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.2, 4), material);
 
         platform.position.set(0, -0.75, 4);
         this.landing.add(platform);
@@ -52,13 +49,13 @@ export class ElevatorEmergency {
                 new THREE.Vector3(-1.2, 0.82, 2.08),
                 new THREE.Vector3(1.2, 3.5, 2.32)
             ),
-            owner: this.landing
+            owner: this.landing,
         };
 
         this.floorManager.register('elevator_emergency', {
             activate: () => this.activate(),
-            update: delta => this.update(delta),
-            deactivate: () => this.deactivate()
+            update: (delta) => this.update(delta),
+            deactivate: () => this.deactivate(),
         });
     }
 
@@ -87,11 +84,7 @@ export class ElevatorEmergency {
         cab.updateWorldMatrix(true, false);
 
         const local = cab.worldToLocal(
-            new THREE.Vector3(
-                this.player.position.x,
-                this.player.groundY,
-                this.player.position.z
-            )
+            new THREE.Vector3(this.player.position.x, this.player.groundY, this.player.position.z)
         );
 
         this.player.yaw -= cab.rotation.y;
@@ -105,11 +98,7 @@ export class ElevatorEmergency {
         this.player.position.set(local.x, 0, local.z);
         this.player.groundY = 0;
 
-        this.player.camera.rotation.set(
-            this.player.pitch,
-            this.player.yaw,
-            0
-        );
+        this.player.camera.rotation.set(this.player.pitch, this.player.yaw, 0);
 
         this.player.keys = {};
         this.player.setColliders([]);
@@ -121,12 +110,9 @@ export class ElevatorEmergency {
 
         this.elevatorWorkings.shaft.visible = true;
         this.elevatorWorkings.destination = this.destination;
-        this.elevatorWorkings.floor =
-            this.progression.startingFloor;
+        this.elevatorWorkings.floor = this.progression.startingFloor;
 
-        this.elevatorWorkings.startDescent(
-            this.destination
-        );
+        this.elevatorWorkings.startDescent(this.destination);
     }
 
     release() {
@@ -135,15 +121,13 @@ export class ElevatorEmergency {
             return;
         }
 
-        this.landing.position.y =
-            this.elevator.group.position.y;
+        this.landing.position.y = this.elevator.group.position.y;
 
         this.landing.visible = true;
 
         this.gate.solid = true;
 
-        const colliders =
-            this.elevatorTravel.createColliders();
+        const colliders = this.elevatorTravel.createColliders();
 
         // Keep cab side and back walls, remove sliding door.
         colliders.pop();
@@ -152,10 +136,7 @@ export class ElevatorEmergency {
             collider.owner = this.landing;
         }
 
-        this.player.setColliders([
-            ...colliders,
-            this.gate
-        ]);
+        this.player.setColliders([...colliders, this.gate]);
 
         this.player.setElevatorExit(true);
     }
@@ -167,10 +148,7 @@ export class ElevatorEmergency {
 
         if (!this.active) return;
 
-        if (
-            this.elevatorWorkings.phase === 'escaped' &&
-            this.player.position.z > 2.65
-        ) {
+        if (this.elevatorWorkings.phase === 'escaped' && this.player.position.z > 2.65) {
             this.finish();
         }
     }
@@ -185,9 +163,7 @@ export class ElevatorEmergency {
 
         this.elevatorWorkings.clearProgress();
 
-        this.elevator.controls.buttons[
-            `floor${destination}`
-        ]?.userData.setLit?.(false);
+        this.elevator.controls.buttons[`floor${destination}`]?.userData.setLit?.(false);
 
         this.floorManager.activate(destination);
 
@@ -205,9 +181,7 @@ export class ElevatorEmergency {
         this.player.pitch = 0;
         this.player.keys = {};
 
-        this.player.camera.rotation.set(
-            0, this.player.yaw, 0
-        );
+        this.player.camera.rotation.set(0, this.player.yaw, 0);
 
         this.player.camera.position.set(
             this.player.position.x,
@@ -217,9 +191,7 @@ export class ElevatorEmergency {
 
         this.elevator.openDoors();
 
-        this.elevatorWorkings.showHint(
-            `Floor ${destination}; explore the building.`
-        );
+        this.elevatorWorkings.showHint(`Floor ${destination}; explore the building.`);
     }
 
     deactivate() {

@@ -6,7 +6,7 @@ export class Progression {
         this.elevator = {
             malfunctionStarted: false,
             malfunctionCompleted: false,
-            destination: null
+            destination: null,
         };
 
         this.visitedFloors = new Set();
@@ -30,9 +30,9 @@ export class Progression {
     }
 
     shouldMalfunction(from, to) {
-        return from !== to &&
-            !this.elevator.malfunctionStarted &&
-            !this.elevator.malfunctionCompleted;
+        return (
+            from !== to && !this.elevator.malfunctionStarted && !this.elevator.malfunctionCompleted
+        );
     }
 
     visitFloor(id) {

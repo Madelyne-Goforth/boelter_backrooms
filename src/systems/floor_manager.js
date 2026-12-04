@@ -30,18 +30,17 @@ export class FloorManager {
         const previousId = this.activeId;
 
         this.active?.deactivate?.({
-            destination: id
+            destination: id,
         });
 
         this.activeId = id;
 
-        const state =
-            this.progression?.visitFloor(id);
+        const state = this.progression?.visitFloor(id);
 
         next.activate?.({
             from: previousId,
             state,
-            ...context
+            ...context,
         });
 
         return true;

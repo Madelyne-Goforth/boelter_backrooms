@@ -1,18 +1,12 @@
-
+import { CampusOS } from './campus_os.js';
 export class Workstation {
-    constructor({
-        player,
-        inventory,
-        phone,
-        progression,
-        accessControl
-    }) {
+    constructor({ player, inventory, phone, progression, accessControl }) {
         Object.assign(this, {
             player,
             inventory,
             phone,
             progression,
-            accessControl
+            accessControl,
         });
 
         this.isOpen = false;
@@ -20,21 +14,20 @@ export class Workstation {
 
         this.permissions = [
             {
-                id: 'stairwell', name: 'Stairwell access',
-                available: () => true
+                id: 'stairwell',
+                name: 'Stairwell access',
+                available: () => true,
             },
             {
                 id: 'makerspace',
                 name: 'Engineering Makerspace',
-                available: () =>
-                    progression.isCompleted('makerspace_authorized')
+                available: () => progression.isCompleted('makerspace_authorized'),
             },
             {
                 id: 'pavilion',
                 name: 'Engineering Pavilion',
-                available: () =>
-                    progression.isCompleted('pavilion_authorized')
-            }
+                available: () => progression.isCompleted('pavilion_authorized'),
+            },
         ];
 
         this.maintenanceNote =
@@ -43,7 +36,7 @@ export class Workstation {
             'courtyard doors. Please return it after use.';
     }
 
-    open() {
+    open(mode = 'admin') {
         if (this.isOpen) return;
 
         this.isOpen = true;
@@ -63,7 +56,7 @@ export class Workstation {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontFamily: 'Arial, sans-serif'
+            fontFamily: 'Arial, sans-serif',
         });
 
         this.panel = document.createElement('div');
@@ -77,14 +70,15 @@ export class Workstation {
             color: '#243044',
             border: '1px solid #52647a',
             boxShadow: '0 20px 80px #000',
-            borderRadius: '5px'
+            borderRadius: '5px',
         });
 
         this.overlay.appendChild(this.panel);
         document.body.appendChild(this.overlay);
 
-        this.keyHandler = event => {
-            event.stopImmediatePropagation();
+        this.keyHandler = (event) => {
+            if (!event.target.closest?.('input, textarea, button, form'))
+                event.stopImmediatePropagation();
 
             if (event.code === 'Escape') {
                 event.preventDefault();
@@ -92,15 +86,15 @@ export class Workstation {
             }
         };
 
-        window.addEventListener(
-            'keydown', this.keyHandler, true
-        );
+        window.addEventListener('keydown', this.keyHandler, true);
 
-        window.addEventListener(
-            'keyup', this.keyHandler, true
-        );
+        window.addEventListener('keyup', this.keyHandler, true);
 
-        this.login();
+        if (mode === 'admin') this.login();
+        else {
+            this.campusOS ??= new CampusOS(this);
+            this.campusOS.login();
+        }
     }
 
     render(title, content) {
@@ -147,7 +141,7 @@ export class Workstation {
                 padding: '10px 18px',
                 borderRadius: '3px',
                 cursor: 'pointer',
-                margin: '5px'
+                margin: '5px',
             });
         }
 
@@ -161,7 +155,9 @@ export class Workstation {
     }
 
     login() {
-        this.render('Administrator sign in', `
+        this.render(
+            'Administrator sign in',
+            `
             <p>Sign in to access campus administrative services.</p>
 
             <label>Username</label>
@@ -176,7 +172,8 @@ export class Workstation {
             <p id="login-error" style="color:#b42318"></p>
 
             <button data-action="login">Sign in</button>
-        `);
+        `
+        );
 
         const input = this.panel.querySelector('#admin-password');
 
@@ -185,8 +182,7 @@ export class Workstation {
                 this.progression.completePuzzle('admin_login');
                 this.home();
             } else {
-                this.panel.querySelector('#login-error')
-                    .textContent = 'Incorrect password.';
+                this.panel.querySelector('#login-error').textContent = 'Incorrect password.';
             }
         };
 
@@ -195,7 +191,9 @@ export class Workstation {
     }
 
     home() {
-        this.render('Administration dashboard', `
+        this.render(
+            'Administration dashboard',
+            `
             <p>Signed in as <strong>seas_admin</strong></p>
 
             <div style="display:grid;gap:15px;margin-top:25px">
@@ -209,7 +207,8 @@ export class Workstation {
 
                 <button data-action="logout">Sign out</button>
             </div>
-        `);
+        `
+        );
 
         this.bind('access', () => this.access());
         this.bind('maintenance', () => this.maintenance());
@@ -217,13 +216,13 @@ export class Workstation {
     }
 
     access() {
-        const rows = this.permissions.map(permission => {
-            const granted =
-                this.accessControl.hasAccess(permission.id);
+        const rows = this.permissions
+            .map((permission) => {
+                const granted = this.accessControl.hasAccess(permission.id);
 
-            const available = permission.available();
+                const available = permission.available();
 
-            return `
+                return `
                 <div style="
                     padding:16px 0;
                     border-bottom:1px solid #ddd;
@@ -234,9 +233,13 @@ export class Workstation {
                     <div>
                         <strong>${permission.name}</strong>
                         <div style="font-size:12px;color:#687688">
-                            ${granted ? 'Authorized' :
-                                available ? 'Available' :
-                                'Authorization pending'}
+                            ${
+                                granted
+                                    ? 'Authorized'
+                                    : available
+                                      ? 'Available'
+                                      : 'Authorization pending'
+                            }
                         </div>
                     </div>
 
@@ -246,22 +249,26 @@ export class Workstation {
                     </button>
                 </div>
             `;
-        }).join('');
+            })
+            .join('');
 
-        this.render('BruinCard access management', `
+        this.render(
+            'BruinCard access management',
+            `
             <p>Update access privileges for your BruinCard.</p>
             ${rows}
             <p id="access-message"></p>
             <button data-action="back">Back</button>
-        `);
+        `
+        );
 
         for (const permission of this.permissions) {
             this.bind(permission.id, () => {
                 if (!permission.available()) return;
 
                 if (!this.inventory.hasItem('bruincard')) {
-                    this.panel.querySelector('#access-message')
-                        .textContent = 'No BruinCard detected.';
+                    this.panel.querySelector('#access-message').textContent =
+                        'No BruinCard detected.';
                     return;
                 }
 
@@ -279,7 +286,9 @@ export class Workstation {
     }
 
     maintenance() {
-        this.render('Facilities & maintenance', `
+        this.render(
+            'Facilities & maintenance',
+            `
             <div style="
                 padding:20px;
                 background:white;
@@ -294,33 +303,29 @@ export class Workstation {
             <button data-action="save">Save to phone</button>
             <button data-action="back">Back</button>
             <p id="save-status"></p>
-        `);
+        `
+        );
 
         this.bind('save', () => {
             const title = 'Storage locker — spare key';
 
-            if (!this.phone.notes.some(n => n.title === title)) {
+            if (!this.phone.notes.some((n) => n.title === title)) {
                 this.phone.notes.push({
                     title,
-                    text: this.maintenanceNote
+                    text: this.maintenanceNote,
                 });
             }
 
-            this.panel.querySelector('#save-status')
-                .textContent = 'Saved to Notes.';
+            this.panel.querySelector('#save-status').textContent = 'Saved to Notes.';
         });
 
         this.bind('back', () => this.home());
     }
 
     close() {
-        window.removeEventListener(
-            'keydown', this.keyHandler, true
-        );
+        window.removeEventListener('keydown', this.keyHandler, true);
 
-        window.removeEventListener(
-            'keyup', this.keyHandler, true
-        );
+        window.removeEventListener('keyup', this.keyHandler, true);
 
         this.overlay?.remove();
         this.overlay = null;

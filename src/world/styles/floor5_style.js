@@ -27,9 +27,8 @@ function canvasTexture(size, draw, repeat = true) {
 
 function speckle(ctx, size, count, alpha) {
     for (let i = 0; i < count; i++) {
-        ctx.fillStyle = Math.random() > 0.5
-            ? `rgba(255,255,255,${alpha})`
-            : `rgba(60,50,40,${alpha})`;
+        ctx.fillStyle =
+            Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(60,50,40,${alpha})`;
         ctx.fillRect(Math.random() * size, Math.random() * size, 2, 2);
     }
 }
@@ -67,7 +66,7 @@ function makeFloorMaterial() {
     return new THREE.MeshStandardMaterial({
         map: texture,
         roughness: 0.22,
-        metalness: 0.05
+        metalness: 0.05,
     });
 }
 
@@ -75,7 +74,7 @@ function makeCeilingMaterial() {
     const texture = canvasTexture(256, (ctx, size) => {
         ctx.fillStyle = '#f1f1ee';
         ctx.fillRect(0, 0, size, size);
-        speckle(ctx, size, 1800, 0.10);
+        speckle(ctx, size, 1800, 0.1);
 
         ctx.strokeStyle = 'rgba(110,110,105,0.55)';
         ctx.lineWidth = 5;
@@ -84,7 +83,7 @@ function makeCeilingMaterial() {
 
     return new THREE.MeshStandardMaterial({
         map: texture,
-        roughness: 0.95
+        roughness: 0.95,
     });
 }
 
@@ -92,10 +91,7 @@ function setWorldUV(mesh, tile) {
     mesh.updateMatrix();
 
     const position = mesh.geometry.attributes.position;
-    const uv = new THREE.BufferAttribute(
-        new Float32Array(position.count * 2),
-        2
-    );
+    const uv = new THREE.BufferAttribute(new Float32Array(position.count * 2), 2);
     const p = new THREE.Vector3();
 
     for (let i = 0; i < position.count; i++) {
@@ -132,7 +128,7 @@ function addCeilingPanels(builder) {
         color: 0xffffff,
         emissive: 0xfff4dc,
         emissiveIntensity: 1.5,
-        roughness: 0.4
+        roughness: 0.4,
     });
 
     const frameGeometry = new THREE.BoxGeometry(1.3, 0.04, 0.7);
@@ -206,7 +202,7 @@ function addBaseboards(builder) {
                 material: baseboard,
                 height: 0.14,
                 thickness,
-                elevation: wall.elevation ?? 0
+                elevation: wall.elevation ?? 0,
             });
         };
 

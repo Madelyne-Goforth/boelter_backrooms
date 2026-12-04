@@ -13,11 +13,7 @@ visisble = gen visible mesh?
 solid = whether obj blocks mvmt
 */
 export function addBox(group, colliders, min, max, options = {}) {
-    const {
-        material,
-        visible = true,
-        solid = true
-    } = options;
+    const { material, visible = true, solid = true } = options;
 
     // Construct bounding box
     const box = new THREE.Box3(
@@ -41,15 +37,7 @@ export function addBox(group, colliders, min, max, options = {}) {
     return collider;
 }
 
-
-
-export function addWall(
-    group,
-    colliders,
-    start,
-    end,
-    options = {}
-) {
+export function addWall(group, colliders, start, end, options = {}) {
     const {
         material,
         faceMaterials = {},
@@ -57,7 +45,7 @@ export function addWall(
         thickness = 0.2,
         elevation = 0,
         visible = true,
-        solid = true
+        solid = true,
     } = options;
 
     const [x1, z1] = start;
@@ -69,24 +57,21 @@ export function addWall(
     const length = Math.hypot(dx, dz);
 
     if (length < 0.000001) {
-        throw new Error("Wall must have nonzero length");
+        throw new Error('Wall must have nonzero length');
     }
 
     const angle = Math.atan2(dz, dx);
 
-    const geometry = new THREE.BoxGeometry(
-        length,
-        height,
-        thickness
-    );
+    const geometry = new THREE.BoxGeometry(length, height, thickness);
 
     // material for each face of the box
     // DO NOT TOUCH
     // Added fallback so raycaster doesnt have a stroke (257 errors??)
     const fallbackMaterial =
-        material ?? new THREE.MeshStandardMaterial({
+        material ??
+        new THREE.MeshStandardMaterial({
             color: 0xf1eee2,
-            roughness: 0.9
+            roughness: 0.9,
         });
 
     const wallMaterials = Array(6).fill(fallbackMaterial);
@@ -97,40 +82,39 @@ export function addWall(
         [0, 1, 0],
         [0, -1, 0],
         [0, 0, 1],
-        [0, 0, -1]
+        [0, 0, -1],
     ];
 
-    const rotation = new THREE.Matrix4()
-        .makeRotationY(-angle);
+    const rotation = new THREE.Matrix4().makeRotationY(-angle);
 
     // figure out which faces point in world directions
     const directions = {
         positiveX: [1, 0, 0],
         negativeX: [-1, 0, 0],
         positiveZ: [0, 0, 1],
-        negativeZ: [0, 0, -1]
+        negativeZ: [0, 0, -1],
     };
 
     for (const [face, mat] of Object.entries(faceMaterials)) {
         if (!mat) continue;
 
         // relative to start -> end
-        if (face === "left") {
+        if (face === 'left') {
             wallMaterials[4] = mat;
             continue;
         }
 
-        if (face === "right") {
+        if (face === 'right') {
             wallMaterials[5] = mat;
             continue;
         }
 
-        if (face === "top") {
+        if (face === 'top') {
             wallMaterials[2] = mat;
             continue;
         }
 
-        if (face === "bottom") {
+        if (face === 'bottom') {
             wallMaterials[3] = mat;
             continue;
         }
@@ -144,9 +128,7 @@ export function addWall(
         let bestDot = -Infinity;
 
         for (let i = 0; i < faceNormals.length; i++) {
-            const normal = new THREE.Vector3(
-                ...faceNormals[i]
-            ).transformDirection(rotation);
+            const normal = new THREE.Vector3(...faceNormals[i]).transformDirection(rotation);
 
             const dot = normal.dot(target);
 
@@ -192,18 +174,11 @@ export function addWall(
         const py = position.getY(i);
         const pz = position.getZ(i);
 
-        const worldX =
-            centerX +
-            px * Math.cos(angle) -
-            pz * Math.sin(angle);
+        const worldX = centerX + px * Math.cos(angle) - pz * Math.sin(angle);
 
-        const worldZ =
-            centerZ +
-            px * Math.sin(angle) +
-            pz * Math.cos(angle);
+        const worldZ = centerZ + px * Math.sin(angle) + pz * Math.cos(angle);
 
-        const worldY =
-            elevation + height / 2 + py;
+        const worldY = elevation + height / 2 + py;
 
         let u;
         let v;
@@ -211,20 +186,12 @@ export function addWall(
         if (Math.abs(ny) > 0.5) {
             u = worldX / tileWidth;
             v = worldZ / tileHeight;
-
         } else if (Math.abs(nx) > 0.5) {
-            u = (
-                -worldX * Math.sin(angle) +
-                worldZ * Math.cos(angle)
-            ) / tileWidth;
+            u = (-worldX * Math.sin(angle) + worldZ * Math.cos(angle)) / tileWidth;
 
             v = worldY / tileHeight;
-
         } else {
-            u = (
-                worldX * Math.cos(angle) +
-                worldZ * Math.sin(angle)
-            ) / tileWidth;
+            u = (worldX * Math.cos(angle) + worldZ * Math.sin(angle)) / tileWidth;
 
             v = worldY / tileHeight;
         }
@@ -234,16 +201,9 @@ export function addWall(
 
     uv.needsUpdate = true;
 
-    const mesh = new THREE.Mesh(
-        geometry,
-        wallMaterials
-    );
+    const mesh = new THREE.Mesh(geometry, wallMaterials);
 
-    mesh.position.set(
-        centerX,
-        elevation + height / 2,
-        centerZ
-    );
+    mesh.position.set(centerX, elevation + height / 2, centerZ);
 
     mesh.rotation.y = -angle;
     mesh.visible = visible;
@@ -254,18 +214,17 @@ export function addWall(
     // same collision geometry as before
     geometry.computeBoundingBox();
 
-    const box = geometry.boundingBox.clone()
-        .applyMatrix4(mesh.matrix);
+    const box = geometry.boundingBox.clone().applyMatrix4(mesh.matrix);
 
     const collider = {
         box,
         solid,
-        type: "wall",
+        type: 'wall',
         start: [...start],
         end: [...end],
         thickness,
         elevation,
-        height
+        height,
     };
 
     colliders.push(collider);
@@ -273,14 +232,8 @@ export function addWall(
     return collider;
 }
 
-
-
 export function addSurface(group, bounds, options = {}) {
-    const {
-        material,
-        elevation = 0,
-        thickness = 0.1
-    } = options;
+    const { material, elevation = 0, thickness = 0.1 } = options;
 
     const { minX, maxX, minZ, maxZ } = bounds;
 
@@ -296,11 +249,7 @@ export function addSurface(group, bounds, options = {}) {
     const floorMesh = new THREE.Mesh(floorGeometry, material);
 
     // Set mesh position
-    floorMesh.position.set(
-        (minX + maxX) / 2,
-        elevation - height / 2,
-        (minZ + maxZ) / 2
-    );
+    floorMesh.position.set((minX + maxX) / 2, elevation - height / 2, (minZ + maxZ) / 2);
 
     // Add mesh to group
     group.add(floorMesh);
@@ -310,14 +259,10 @@ export function addSurface(group, bounds, options = {}) {
 }
 
 export function addPolygonSurface(group, points, options = {}) {
-    const {
-        material,
-        elevation = 0,
-        thickness = 0.1
-    } = options;
+    const { material, elevation = 0, thickness = 0.1 } = options;
 
     if (points.length < 3) {
-        throw new Error("Polygon requires at least 3 points");
+        throw new Error('Polygon requires at least 3 points');
     }
 
     const shape = new THREE.Shape();
@@ -332,7 +277,7 @@ export function addPolygonSurface(group, points, options = {}) {
 
     const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: thickness,
-        bevelEnabled: false
+        bevelEnabled: false,
     });
 
     const mesh = new THREE.Mesh(geometry, material);
@@ -349,44 +294,30 @@ export function addPolygonSurface(group, points, options = {}) {
 COMPLEX GEOMETRY
 */
 
-export function addWallWithOpenings(
-    group, colliders, start, end, openings, options = {}
-) {
-    const {
-        height = 3,
-        elevation = 0
-    } = options;
+export function addWallWithOpenings(group, colliders, start, end, openings, options = {}) {
+    const { height = 3, elevation = 0 } = options;
 
     const [x1, z1] = start;
     const [x2, z2] = end;
 
     // Reject diagonal and zero-length walls
     if (Math.hypot(x2 - x1, z2 - z1) < 0.000001) {
-        throw new Error("Wall must have nonzero length");
+        throw new Error('Wall must have nonzero length');
     }
 
     // Calculate wall length and direction
     const length = Math.hypot(x2 - x1, z2 - z1);
 
-    const direction = [
-        (x2 - x1) / length,
-        (z2 - z1) / length
-    ];
+    const direction = [(x2 - x1) / length, (z2 - z1) / length];
 
     // Convert distance along wall into coordinates
     function pointAt(distance) {
-        return [
-            x1 + direction[0] * distance,
-            z1 + direction[1] * distance
-        ];
+        return [x1 + direction[0] * distance, z1 + direction[1] * distance];
     }
 
     // Sort openings by offset
-    const sorted = [...openings].sort(
-        (a, b) => a.offset - b.offset
-    );
+    const sorted = [...openings].sort((a, b) => a.offset - b.offset);
 
-    
     const EPS = 1e-6;
     let cursor = 0;
 
@@ -407,8 +338,12 @@ export function addWallWithOpenings(
         ) {
             throw new Error(
                 `Invalid wall opening: ${JSON.stringify({
-                    start, end, length, height,
-                    opening, cursor
+                    start,
+                    end,
+                    length,
+                    height,
+                    opening,
+                    cursor,
                 })}`
             );
         }
@@ -417,57 +352,37 @@ export function addWallWithOpenings(
         const openingEnd = Math.min(length, rawEnd);
 
         if (openingStart - cursor > EPS) {
-            addWall(
-                group, colliders,
-                pointAt(cursor),
-                pointAt(openingStart),
-                options
-            );
+            addWall(group, colliders, pointAt(cursor), pointAt(openingStart), options);
         }
 
         if (height - openingHeight > EPS) {
-            addWall(
-                group, colliders,
-                pointAt(openingStart),
-                pointAt(openingEnd),
-                {
-                    ...options,
-                    height: height - openingHeight,
-                    elevation: elevation + openingHeight
-                }
-            );
+            addWall(group, colliders, pointAt(openingStart), pointAt(openingEnd), {
+                ...options,
+                height: height - openingHeight,
+                elevation: elevation + openingHeight,
+            });
         }
 
         cursor = openingEnd;
     }
 
     if (length - cursor > EPS) {
-        addWall(
-            group, colliders,
-            pointAt(cursor),
-            end,
-            options
-        );
+        addWall(group, colliders, pointAt(cursor), end, options);
     }
 }
 
 export function addBaseboard(group, start, end, options = {}) {
-    const {
-        material,
-        height = 0.15,
-        thickness = 0.04,
-        elevation = 0
-    } = options;
+    const { material, height = 0.15, thickness = 0.04, elevation = 0 } = options;
 
     // Create a temporary empty collider array (no running into baseboards)
     const colliders = [];
 
     // Call addWall() (yay reusing old code)
     addWall(group, colliders, start, end, {
-    material,
-    height,
-    thickness,
-    elevation,
-    solid: false
+        material,
+        height,
+        thickness,
+        elevation,
+        solid: false,
     });
 }

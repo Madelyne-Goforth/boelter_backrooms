@@ -1,4609 +1,3398 @@
 {
-  "walls": [
-    {
-      "id": "r4_wall_0",
-      "start": [
-        -79.8,
-        -61.0
-      ],
-      "end": [
-        18.2,
-        -61.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_1",
-      "start": [
-        -79.8,
-        -44.0
-      ],
-      "end": [
-        -68.8,
-        -44.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_2",
-      "start": [
-        -61.6,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -44.0
-      ],
-      "material": "wall",
-      "openings": [
+    "walls": [
         {
-          "offset": 2.7,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_wall_0",
+            "start": [-79.8, -61.0],
+            "end": [18.2, -61.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_1",
+            "start": [-79.8, -44.0],
+            "end": [-68.8, -44.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_2",
+            "start": [-61.6, -44.0],
+            "end": [-55.0, -44.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 2.7,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_3",
+            "start": [-44.0, -44.0],
+            "end": [-17.6, -44.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 6.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 10.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 14.8,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.2,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_4",
+            "start": [-6.6, -44.0],
+            "end": [0.0, -44.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 2.7,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_5",
+            "start": [7.2, -44.0],
+            "end": [18.2, -44.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 9.4,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_6",
+            "start": [-79.8, -38.0],
+            "end": [-68.8, -38.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_7",
+            "start": [7.2, -38.0],
+            "end": [16.2, -38.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_8",
+            "start": [-68.8, -52.0],
+            "end": [7.2, -52.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 1.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 7.7,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 14.3,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 20.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 26.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 31.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 37.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 42.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 48.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 53.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 60.5,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 67.1,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 72.9,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_9",
+            "start": [-77.8, -30.0],
+            "end": [-68.8, -30.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_10",
+            "start": [-63.8, -30.0],
+            "end": [2.2, -30.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 6.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 57.7,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_11",
+            "start": [7.2, -30.0],
+            "end": [16.2, -30.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 6.9,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_12",
+            "start": [-77.8, -0.933],
+            "end": [-68.8, -0.933],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_13",
+            "start": [-77.8, 13.4],
+            "end": [-44.0, 13.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_14",
+            "start": [-17.6, 13.4],
+            "end": [16.2, 13.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_15",
+            "start": [-61.6, -40.0],
+            "end": [-55.0, -40.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_16",
+            "start": [-6.6, -40.0],
+            "end": [0.0, -40.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_17",
+            "start": [16.2, -40.0],
+            "end": [18.2, -40.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_18",
+            "start": [-63.8, -2.6],
+            "end": [-36.78, -2.6],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_19",
+            "start": [-32.82, -2.6],
+            "end": [2.2, -2.6],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_20",
+            "start": [7.2, -2.6],
+            "end": [16.2, -2.6],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_21",
+            "start": [-63.8, -7.167],
+            "end": [-61.6, -7.167],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_22",
+            "start": [-8.8, -7.167],
+            "end": [2.2, -7.167],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_23",
+            "start": [7.2, -7.167],
+            "end": [16.2, -7.167],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_24",
+            "start": [-63.8, -25.433],
+            "end": [-52.8, -25.433],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_25",
+            "start": [-8.8, -25.433],
+            "end": [2.2, -25.433],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_26",
+            "start": [7.2, -25.433],
+            "end": [10.2, -25.433],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_27",
+            "start": [-63.8, 2.4],
+            "end": [2.2, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 1.8,
+                    "width": 2.4,
+                    "height": 2.6
+                },
+                {
+                    "offset": 7.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 12.6,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 17.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 22.5,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 28.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 34.7,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 42.3,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 50.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 57.7,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 62.6,
+                    "width": 2.4,
+                    "height": 3.8
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_28",
+            "start": [7.2, 2.4],
+            "end": [16.2, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 5.4,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_29",
+            "start": [-57.2, -9.45],
+            "end": [-52.8, -9.45],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_30",
+            "start": [0.0, -9.45],
+            "end": [2.2, -9.45],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_31",
+            "start": [-63.8, -4.883],
+            "end": [-57.2, -4.883],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_32",
+            "start": [-57.2, -18.583],
+            "end": [-52.8, -18.583],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_33",
+            "start": [0.0, -18.583],
+            "end": [2.2, -18.583],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_34",
+            "start": [7.2, -18.583],
+            "end": [10.2, -18.583],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_35",
+            "start": [-63.8, -23.15],
+            "end": [-61.6, -23.15],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_36",
+            "start": [0.0, -23.15],
+            "end": [2.2, -23.15],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_37",
+            "start": [-63.8, -16.3],
+            "end": [-61.6, -16.3],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_38",
+            "start": [-63.8, -11.733],
+            "end": [-61.6, -11.733],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_39",
+            "start": [13.2, -11.733],
+            "end": [16.2, -11.733],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_40",
+            "start": [0.0, -14.017],
+            "end": [2.2, -14.017],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_41",
+            "start": [7.2, -14.017],
+            "end": [10.2, -14.017],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_42",
+            "start": [-61.6, -36.0],
+            "end": [-55.0, -36.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 2.1,
+                    "width": 2.4,
+                    "height": 2.6
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_43",
+            "start": [-44.0, -36.0],
+            "end": [-17.6, -36.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_44",
+            "start": [-6.6, -36.0],
+            "end": [0.0, -36.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 2.1,
+                    "width": 2.4,
+                    "height": 2.6
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_45",
+            "start": [-68.8, 7.4],
+            "end": [16.2, 7.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 3.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 8.8,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 13.2,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 17.6,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 22.0,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 37.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 52.8,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 57.2,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 61.6,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 74.1,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_46",
+            "start": [-44.0, 11.4],
+            "end": [-17.6, 11.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_47",
+            "start": [-61.6, 9.4],
+            "end": [-52.8, 9.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 6.0,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ],
+            "faceMaterials": {
+                "negativeZ": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_48",
+            "start": [13.2, -20.867],
+            "end": [16.2, -20.867],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_49",
+            "start": [18.2, -61.0],
+            "end": [18.2, -40.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_50",
+            "start": [16.2, -61.0],
+            "end": [16.2, 13.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 7.9,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_51",
+            "start": [7.2, -61.0],
+            "end": [7.2, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 12.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 26.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 32.683,
+                    "width": 1.201,
+                    "height": 2.2
+                },
+                {
+                    "offset": 38.392,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 49.808,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 55.517,
+                    "width": 1.199,
+                    "height": 2.2
+                },
+                {
+                    "offset": 60.3,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_52",
+            "start": [2.2, -61.0],
+            "end": [2.2, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_53",
+            "start": [2.2, -30.0],
+            "end": [2.2, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 1.683,
+                    "width": 1.201,
+                    "height": 2.2
+                },
+                {
+                    "offset": 8.534,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 13.1,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 17.667,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 24.516,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_54",
+            "start": [-4.4, -61.0],
+            "end": [-4.4, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_55",
+            "start": [-4.4, -25.433],
+            "end": [-4.4, -7.167],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 8.533,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_56",
+            "start": [-4.4, 7.4],
+            "end": [-4.4, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_57",
+            "start": [-11.0, -61.0],
+            "end": [-11.0, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_58",
+            "start": [-17.6, -61.0],
+            "end": [-17.6, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_59",
+            "start": [-17.6, -44.0],
+            "end": [-17.6, -36.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 3.4,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_60",
+            "start": [-17.6, -2.6],
+            "end": [-17.6, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_61",
+            "start": [-17.6, 7.4],
+            "end": [-17.6, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_62",
+            "start": [-22.0, -61.0],
+            "end": [-22.0, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_63",
+            "start": [-22.0, -44.0],
+            "end": [-22.0, -36.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_64",
+            "start": [-28.6, -61.0],
+            "end": [-28.6, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_65",
+            "start": [-33.0, -61.0],
+            "end": [-33.0, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_66",
+            "start": [-39.6, -61.0],
+            "end": [-39.6, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_67",
+            "start": [-39.6, -44.0],
+            "end": [-39.6, -36.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_68",
+            "start": [-44.0, -61.0],
+            "end": [-44.0, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_69",
+            "start": [-44.0, -44.0],
+            "end": [-44.0, -36.0],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 3.4,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_70",
+            "start": [-44.0, -2.6],
+            "end": [-44.0, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_71",
+            "start": [-44.0, 7.4],
+            "end": [-44.0, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_72",
+            "start": [-50.6, -61.0],
+            "end": [-50.6, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_73",
+            "start": [-57.2, -61.0],
+            "end": [-57.2, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_74",
+            "start": [-57.2, -25.433],
+            "end": [-57.2, -2.58],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 2.825,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 10.817,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 21.092,
+                    "width": 1.199,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_75",
+            "start": [-57.2, 7.4],
+            "end": [-57.2, 9.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_76",
+            "start": [-63.8, -61.0],
+            "end": [-63.8, -52.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_77",
+            "start": [-63.8, -30.0],
+            "end": [-63.8, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 1.683,
+                    "width": 1.201,
+                    "height": 2.2
+                },
+                {
+                    "offset": 9.675,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 15.383,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.95,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 25.659,
+                    "width": 1.199,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_78",
+            "start": [-68.8, -61.0],
+            "end": [-68.8, 13.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 12.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 26.4,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 44.933,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 63.634,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_79",
+            "start": [-77.8, -61.0],
+            "end": [-77.8, 13.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 7.9,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.4,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_80",
+            "start": [-79.8, -61.0],
+            "end": [-79.8, -38.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_81",
+            "start": [-8.8, -30.0],
+            "end": [-8.8, 2.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_82",
+            "start": [-8.8, 7.4],
+            "end": [-8.8, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_83",
+            "start": [-2.2, -30.0],
+            "end": [-2.2, -25.433],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_84",
+            "start": [-2.2, -2.6],
+            "end": [-2.2, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_85",
+            "start": [-24.2, -2.6],
+            "end": [-24.2, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_86",
+            "start": [-37.4, -2.6],
+            "end": [-37.4, 2.4],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 1.9,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_87",
+            "start": [-48.4, -2.6],
+            "end": [-48.4, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_88",
+            "start": [-48.4, 7.4],
+            "end": [-48.4, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_89",
+            "start": [-52.8, -30.0],
+            "end": [-52.8, 2.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_90",
+            "start": [-52.8, 7.4],
+            "end": [-52.8, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_91",
+            "start": [-61.6, -44.0],
+            "end": [-61.6, -36.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_92",
+            "start": [-61.6, -30.0],
+            "end": [-61.6, -25.433],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_93",
+            "start": [-61.6, -23.15],
+            "end": [-61.6, -16.3],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_94",
+            "start": [-61.6, -11.733],
+            "end": [-61.6, -7.167],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_95",
+            "start": [-61.6, 7.4],
+            "end": [-61.6, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_96",
+            "start": [0.0, -44.0],
+            "end": [0.0, -36.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_97",
+            "start": [0.0, -23.15],
+            "end": [0.0, -18.583],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_98",
+            "start": [0.0, -14.017],
+            "end": [0.0, -9.45],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_99",
+            "start": [-55.0, -44.0],
+            "end": [-55.0, -36.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_100",
+            "start": [-26.4, -44.0],
+            "end": [-26.4, -36.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_101",
+            "start": [-30.8, -44.0],
+            "end": [-30.8, -36.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_102",
+            "start": [-35.2, -44.0],
+            "end": [-35.2, -36.0],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_103",
+            "start": [-6.6, -44.0],
+            "end": [-6.6, -36.0],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_104",
+            "start": [-13.2, 7.4],
+            "end": [-13.2, 13.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_105",
+            "start": [10.2, -25.433],
+            "end": [10.2, -18.583],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_106",
+            "start": [10.2, -14.017],
+            "end": [10.2, -7.167],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_107",
+            "start": [10.2, -2.6],
+            "end": [10.2, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_108",
+            "start": [13.2, -30.0],
+            "end": [13.2, -7.167],
+            "material": "wall",
+            "openings": [
+                {
+                    "offset": 13.1,
+                    "width": 1.2,
+                    "height": 2.2
+                },
+                {
+                    "offset": 19.95,
+                    "width": 1.2,
+                    "height": 2.2
+                }
+            ]
+        },
+        {
+            "id": "r4_wall_109",
+            "start": [-36.8, -2.6],
+            "end": [-36.8, 2.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "positiveX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_110",
+            "start": [-32.8, -2.6],
+            "end": [-32.8, 2.4],
+            "material": "wall",
+            "openings": [],
+            "faceMaterials": {
+                "negativeX": "brick"
+            }
+        },
+        {
+            "id": "r4_wall_111",
+            "start": [-57.8, -2.6],
+            "end": [-57.8, 2.4],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_112",
+            "start": [-2.18, 1.642],
+            "end": [-2.2, 1.659],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "r4_wall_113",
+            "start": [-2.2, 1.659],
+            "end": [-2.22, 1.676],
+            "material": "wall",
+            "openings": []
+        },
+        {
+            "id": "elevator_shaft_up_w",
+            "start": [-2.2, -2.6],
+            "end": [-2.2, 2.4],
+            "material": "wall",
+            "openings": [],
+            "height": 8.1,
+            "elevation": 3.9
+        },
+        {
+            "id": "elevator_shaft_up_e",
+            "start": [2.2, -2.6],
+            "end": [2.2, 2.4],
+            "material": "wall",
+            "openings": [],
+            "height": 8.1,
+            "elevation": 3.9
+        },
+        {
+            "id": "down_court_s",
+            "start": [-52.8, -2.6],
+            "end": [-8.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 7.8,
+            "elevation": -7.8
+        },
+        {
+            "id": "up_court_s",
+            "start": [-52.8, -2.6],
+            "end": [-8.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 15.6,
+            "elevation": 3.9
+        },
+        {
+            "id": "down_court_w",
+            "start": [-52.8, -30.0],
+            "end": [-52.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 7.8,
+            "elevation": -7.8
+        },
+        {
+            "id": "up_court_w",
+            "start": [-52.8, -30.0],
+            "end": [-52.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 15.6,
+            "elevation": 3.9
+        },
+        {
+            "id": "down_court_n",
+            "start": [-52.8, -30.0],
+            "end": [-8.8, -30.0],
+            "material": "brick",
+            "openings": [],
+            "height": 7.8,
+            "elevation": -7.8
+        },
+        {
+            "id": "up_court_n",
+            "start": [-52.8, -30.0],
+            "end": [-8.8, -30.0],
+            "material": "brick",
+            "openings": [],
+            "height": 15.6,
+            "elevation": 3.9
+        },
+        {
+            "id": "down_court_e",
+            "start": [-8.8, -30.0],
+            "end": [-8.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 7.8,
+            "elevation": -7.8
+        },
+        {
+            "id": "up_court_e",
+            "start": [-8.8, -30.0],
+            "end": [-8.8, -2.6],
+            "material": "brick",
+            "openings": [],
+            "height": 15.6,
+            "elevation": 3.9
+        },
+        {
+            "id": "pavilion_0",
+            "start": [-36.8, -2.6],
+            "end": [-36.8, -6.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_1",
+            "start": [-36.8, -6.0],
+            "end": [-38.8, -7.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_2",
+            "start": [-38.8, -7.0],
+            "end": [-40.3, -8.5],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_3",
+            "start": [-40.3, -8.5],
+            "end": [-40.8, -10.5],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_4",
+            "start": [-40.8, -10.5],
+            "end": [-40.8, -15.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_5",
+            "start": [-40.8, -15.0],
+            "end": [-39.8, -17.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_6",
+            "start": [-39.8, -17.0],
+            "end": [-37.8, -18.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_7",
+            "start": [-37.8, -18.0],
+            "end": [-31.8, -18.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_8",
+            "start": [-31.8, -18.0],
+            "end": [-29.8, -17.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_9",
+            "start": [-29.8, -17.0],
+            "end": [-28.8, -15.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_10",
+            "start": [-28.8, -15.0],
+            "end": [-28.8, -10.5],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_11",
+            "start": [-28.8, -10.5],
+            "end": [-29.3, -8.5],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_12",
+            "start": [-29.3, -8.5],
+            "end": [-30.8, -7.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_13",
+            "start": [-30.8, -7.0],
+            "end": [-32.8, -6.0],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "pavilion_14",
+            "start": [-32.8, -6.0],
+            "end": [-32.8, -2.6],
+            "material": "wall",
+            "openings": [],
+            "height": 15.6,
+            "elevation": -7.8,
+            "faceMaterials": {
+                "right": "brick"
+            }
+        },
+        {
+            "id": "nw_stair_shaft_down_0",
+            "start": [-61.6, -44.0],
+            "end": [-55.0, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "nw_stair_shaft_up_0",
+            "start": [-61.6, -44.0],
+            "end": [-55.0, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "nw_stair_shaft_down_1",
+            "start": [-55.0, -44.0],
+            "end": [-55.0, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "nw_stair_shaft_up_1",
+            "start": [-55.0, -44.0],
+            "end": [-55.0, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "nw_stair_shaft_down_2",
+            "start": [-55.0, -40.0],
+            "end": [-61.6, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "nw_stair_shaft_up_2",
+            "start": [-55.0, -40.0],
+            "end": [-61.6, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "nw_stair_shaft_down_3",
+            "start": [-61.6, -40.0],
+            "end": [-61.6, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "nw_stair_shaft_up_3",
+            "start": [-61.6, -40.0],
+            "end": [-61.6, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "ne_stair_shaft_down_0",
+            "start": [-6.6, -44.0],
+            "end": [0.0, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "ne_stair_shaft_up_0",
+            "start": [-6.6, -44.0],
+            "end": [0.0, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "ne_stair_shaft_down_1",
+            "start": [0.0, -44.0],
+            "end": [0.0, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "ne_stair_shaft_up_1",
+            "start": [0.0, -44.0],
+            "end": [0.0, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "ne_stair_shaft_down_2",
+            "start": [0.0, -40.0],
+            "end": [-6.6, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "ne_stair_shaft_up_2",
+            "start": [0.0, -40.0],
+            "end": [-6.6, -40.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "ne_stair_shaft_down_3",
+            "start": [-6.6, -40.0],
+            "end": [-6.6, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "ne_stair_shaft_up_3",
+            "start": [-6.6, -40.0],
+            "end": [-6.6, -44.0],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "sw_stair_shaft_down_0",
+            "start": [-57.8, -2.6],
+            "end": [-52.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "sw_stair_shaft_up_0",
+            "start": [-57.8, -2.6],
+            "end": [-52.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "sw_stair_shaft_down_1",
+            "start": [-52.8, -2.6],
+            "end": [-52.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "sw_stair_shaft_up_1",
+            "start": [-52.8, -2.6],
+            "end": [-52.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "sw_stair_shaft_down_2",
+            "start": [-52.8, 2.4],
+            "end": [-57.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "sw_stair_shaft_up_2",
+            "start": [-52.8, 2.4],
+            "end": [-57.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "sw_stair_shaft_down_3",
+            "start": [-57.8, 2.4],
+            "end": [-57.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "sw_stair_shaft_up_3",
+            "start": [-57.8, 2.4],
+            "end": [-57.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "se_stair_shaft_down_0",
+            "start": [-8.8, -2.6],
+            "end": [-2.2, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "se_stair_shaft_up_0",
+            "start": [-8.8, -2.6],
+            "end": [-2.2, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "se_stair_shaft_down_1",
+            "start": [-2.2, -2.6],
+            "end": [-2.2, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "se_stair_shaft_up_1",
+            "start": [-2.2, -2.6],
+            "end": [-2.2, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "se_stair_shaft_down_2",
+            "start": [-2.2, 2.4],
+            "end": [-8.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "se_stair_shaft_up_2",
+            "start": [-2.2, 2.4],
+            "end": [-8.8, 2.4],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
+        },
+        {
+            "id": "se_stair_shaft_down_3",
+            "start": [-8.8, 2.4],
+            "end": [-8.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": -3.9
+        },
+        {
+            "id": "se_stair_shaft_up_3",
+            "start": [-8.8, 2.4],
+            "end": [-8.8, -2.6],
+            "material": "concrete",
+            "openings": [],
+            "height": 3.9,
+            "elevation": 3.9
         }
-      ]
-    },
-    {
-      "id": "r4_wall_3",
-      "start": [
-        -44.0,
-        -44.0
-      ],
-      "end": [
-        -17.6,
-        -44.0
-      ],
-      "material": "wall",
-      "openings": [
+    ],
+    "surfaces": [
         {
-          "offset": 6.0,
-          "width": 1.2,
-          "height": 2.2
+            "id": "court_main",
+            "minX": -52.8,
+            "maxX": -15.8,
+            "minZ": -30.0,
+            "maxZ": -2.6,
+            "elevation": -7.8,
+            "material": "outdoorFloor"
         },
         {
-          "offset": 10.4,
-          "width": 1.2,
-          "height": 2.2
+            "id": "court_north",
+            "minX": -15.8,
+            "maxX": -8.8,
+            "minZ": -30.0,
+            "maxZ": -14.6,
+            "elevation": -7.8,
+            "material": "outdoorFloor"
         },
         {
-          "offset": 14.8,
-          "width": 1.2,
-          "height": 2.2
+            "id": "court_pit",
+            "minX": -15.8,
+            "maxX": -8.8,
+            "minZ": -14.6,
+            "maxZ": -2.6,
+            "elevation": -10.8,
+            "material": "concrete"
         },
         {
-          "offset": 19.2,
-          "width": 1.2,
-          "height": 2.2
+            "id": "pavilion_roof",
+            "points": [
+                [-36.8, -2.6],
+                [-36.8, -6.0],
+                [-38.8, -7.0],
+                [-40.3, -8.5],
+                [-40.8, -10.5],
+                [-40.8, -15.0],
+                [-39.8, -17.0],
+                [-37.8, -18.0],
+                [-31.8, -18.0],
+                [-29.8, -17.0],
+                [-28.8, -15.0],
+                [-28.8, -10.5],
+                [-29.3, -8.5],
+                [-30.8, -7.0],
+                [-32.8, -6.0],
+                [-32.8, -2.6]
+            ],
+            "material": "ceiling",
+            "elevation": 7.8
+        },
+        {
+            "id": "hall_rake_sides_floor",
+            "minX": -40.8,
+            "maxX": -28.8,
+            "minZ": -15.0,
+            "maxZ": -10.5,
+            "material": "floor",
+            "elevation": -1.8
+        },
+        {
+            "id": "hall_stage_floor",
+            "minX": -39.8,
+            "maxX": -29.8,
+            "minZ": -17.0,
+            "maxZ": -15.0,
+            "material": "floor",
+            "elevation": -2.4
+        },
+        {
+            "id": "hall_stage_visual",
+            "points": [
+                [-40.8, -15.0],
+                [-28.8, -15.0],
+                [-29.8, -17.0],
+                [-31.8, -18.0],
+                [-37.8, -18.0],
+                [-39.8, -17.0]
+            ],
+            "material": "floor",
+            "elevation": -2.4
+        },
+        {
+            "id": "r4_area_0_floor",
+            "minX": -79.8,
+            "maxX": -77.8,
+            "minZ": -61.0,
+            "maxZ": -38.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_0_ceiling",
+            "minX": -79.8,
+            "maxX": -77.8,
+            "minZ": -61.0,
+            "maxZ": -38.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_1_floor",
+            "minX": -77.8,
+            "maxX": -61.6,
+            "minZ": -61.0,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_1_ceiling",
+            "minX": -77.8,
+            "maxX": -61.6,
+            "minZ": -61.0,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_2_floor",
+            "minX": -61.6,
+            "maxX": -57.8,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_2_ceiling",
+            "minX": -61.6,
+            "maxX": -57.8,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_3_floor",
+            "minX": -61.6,
+            "maxX": -57.8,
+            "minZ": -40.0,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_3_ceiling",
+            "minX": -61.6,
+            "maxX": -57.8,
+            "minZ": -40.0,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_4_floor",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_4_ceiling",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_5_floor",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": -40.0,
+            "maxZ": -2.6,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_5_ceiling",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": -40.0,
+            "maxZ": -2.6,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_6_floor",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_6_ceiling",
+            "minX": -57.8,
+            "maxX": -55.0,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_7_floor",
+            "minX": -55.0,
+            "maxX": -52.8,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_7_ceiling",
+            "minX": -55.0,
+            "maxX": -52.8,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_8_floor",
+            "minX": -55.0,
+            "maxX": -52.8,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_8_ceiling",
+            "minX": -55.0,
+            "maxX": -52.8,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_9_floor",
+            "minX": -52.8,
+            "maxX": -44.0,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_9_ceiling",
+            "minX": -52.8,
+            "maxX": -44.0,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_10_floor",
+            "minX": -52.8,
+            "maxX": -44.0,
+            "minZ": -2.6,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_10_ceiling",
+            "minX": -52.8,
+            "maxX": -44.0,
+            "minZ": -2.6,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_11_floor",
+            "minX": -44.0,
+            "maxX": -36.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_11_ceiling",
+            "minX": -44.0,
+            "maxX": -36.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_12_floor",
+            "minX": -44.0,
+            "maxX": -36.8,
+            "minZ": -2.6,
+            "maxZ": 11.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_12_ceiling",
+            "minX": -44.0,
+            "maxX": -36.8,
+            "minZ": -2.6,
+            "maxZ": 11.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_13_floor",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_13_ceiling",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_14_floor",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": 2.4,
+            "maxZ": 11.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_14_ceiling",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": 2.4,
+            "maxZ": 11.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_15_floor",
+            "minX": -32.8,
+            "maxX": -17.6,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_15_ceiling",
+            "minX": -32.8,
+            "maxX": -17.6,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_16_floor",
+            "minX": -32.8,
+            "maxX": -17.6,
+            "minZ": -2.6,
+            "maxZ": 11.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_16_ceiling",
+            "minX": -32.8,
+            "maxX": -17.6,
+            "minZ": -2.6,
+            "maxZ": 11.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_17_floor",
+            "minX": -17.6,
+            "maxX": -8.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_17_ceiling",
+            "minX": -17.6,
+            "maxX": -8.8,
+            "minZ": -61.0,
+            "maxZ": -30.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_18_floor",
+            "minX": -17.6,
+            "maxX": -8.8,
+            "minZ": -2.6,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_18_ceiling",
+            "minX": -17.6,
+            "maxX": -8.8,
+            "minZ": -2.6,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_19_floor",
+            "minX": -8.8,
+            "maxX": -6.6,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_19_ceiling",
+            "minX": -8.8,
+            "maxX": -6.6,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_20_floor",
+            "minX": -8.8,
+            "maxX": -6.6,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_20_ceiling",
+            "minX": -8.8,
+            "maxX": -6.6,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_21_floor",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_21_ceiling",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": -61.0,
+            "maxZ": -44.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_22_floor",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": -40.0,
+            "maxZ": -2.6,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_22_ceiling",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": -40.0,
+            "maxZ": -2.6,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_23_floor",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_23_ceiling",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_24_floor",
+            "minX": 0.0,
+            "maxX": 2.2,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_24_ceiling",
+            "minX": 0.0,
+            "maxX": 2.2,
+            "minZ": -61.0,
+            "maxZ": -2.6,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_25_floor",
+            "minX": 0.0,
+            "maxX": 2.2,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_25_ceiling",
+            "minX": 0.0,
+            "maxX": 2.2,
+            "minZ": 2.4,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_26_floor",
+            "minX": 2.2,
+            "maxX": 16.2,
+            "minZ": -61.0,
+            "maxZ": 13.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_26_ceiling",
+            "minX": 2.2,
+            "maxX": 16.2,
+            "minZ": -61.0,
+            "maxZ": 13.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "r4_area_27_floor",
+            "minX": 16.2,
+            "maxX": 18.2,
+            "minZ": -61.0,
+            "maxZ": -40.0,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "r4_area_27_ceiling",
+            "minX": 16.2,
+            "maxX": 18.2,
+            "minZ": -61.0,
+            "maxZ": -40.0,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "hall_neck_floor",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": -6.0,
+            "maxZ": 2.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "hall_neck_ceiling",
+            "minX": -36.8,
+            "maxX": -32.8,
+            "minZ": -6.0,
+            "maxZ": 2.4,
+            "material": "ceiling",
+            "elevation": 3.9
+        },
+        {
+            "id": "nw_stair_landing_floor",
+            "minX": -61.6,
+            "maxX": -55.0,
+            "minZ": -44.0,
+            "maxZ": -42.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "ne_stair_landing_floor",
+            "minX": -6.6,
+            "maxX": 0.0,
+            "minZ": -44.0,
+            "maxZ": -42.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "sw_stair_landing_floor",
+            "minX": -57.8,
+            "maxX": -52.8,
+            "minZ": 0.8,
+            "maxZ": 2.4,
+            "material": "floor",
+            "elevation": 0.0
+        },
+        {
+            "id": "se_stair_landing_floor",
+            "minX": -8.8,
+            "maxX": -2.2,
+            "minZ": 0.8,
+            "maxZ": 2.4,
+            "material": "floor",
+            "elevation": 0.0
         }
-      ],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_4",
-      "start": [
-        -6.6,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -44.0
-      ],
-      "material": "wall",
-      "openings": [
+    ],
+    "stairs": [
         {
-          "offset": 2.7,
-          "width": 1.2,
-          "height": 2.2
+            "id": "hall_rake_upper",
+            "start": [-34.8, -6.0],
+            "end": [-34.8, -8.5],
+            "width": 8,
+            "startElevation": 0.0,
+            "endElevation": -0.6,
+            "steps": 4,
+            "material": "concrete"
+        },
+        {
+            "id": "hall_rake_lower",
+            "start": [-34.8, -8.5],
+            "end": [-34.8, -15.0],
+            "width": 11,
+            "startElevation": -0.6,
+            "endElevation": -2.4,
+            "steps": 12,
+            "material": "concrete"
+        },
+        {
+            "id": "nw_stair_up",
+            "start": [-59.95, -42.4],
+            "end": [-59.95, -40.0],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": 1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "nw_stair_down",
+            "start": [-56.65, -42.4],
+            "end": [-56.65, -40.0],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": -1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "ne_stair_up",
+            "start": [-4.95, -42.4],
+            "end": [-4.95, -40.0],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": 1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "ne_stair_down",
+            "start": [-1.65, -42.4],
+            "end": [-1.65, -40.0],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": -1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "sw_stair_up",
+            "start": [-56.55, 0.8],
+            "end": [-56.55, -2.6],
+            "width": 2.4,
+            "startElevation": 0.0,
+            "endElevation": 1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "sw_stair_down",
+            "start": [-54.05, 0.8],
+            "end": [-54.05, -2.6],
+            "width": 2.4,
+            "startElevation": 0.0,
+            "endElevation": -1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "se_stair_up",
+            "start": [-7.15, 0.8],
+            "end": [-7.15, -2.6],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": 1.95,
+            "steps": 9,
+            "material": "concrete"
+        },
+        {
+            "id": "se_stair_down",
+            "start": [-3.85, 0.8],
+            "end": [-3.85, -2.6],
+            "width": 3.2,
+            "startElevation": 0.0,
+            "endElevation": -1.95,
+            "steps": 9,
+            "material": "concrete"
         }
-      ]
-    },
-    {
-      "id": "r4_wall_5",
-      "start": [
-        7.2,
-        -44.0
-      ],
-      "end": [
-        18.2,
-        -44.0
-      ],
-      "material": "wall",
-      "openings": [
+    ],
+    "railings": [
         {
-          "offset": 9.4,
-          "width": 1.2,
-          "height": 2.2
+            "id": "nw_stair_divider",
+            "start": [-58.3, -42.4],
+            "end": [-58.3, -40.0],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "nw_stair_well_guard",
+            "start": [-58.3, -42.4],
+            "end": [-55.0, -42.4],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "ne_stair_divider",
+            "start": [-3.3, -42.4],
+            "end": [-3.3, -40.0],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "ne_stair_well_guard",
+            "start": [-3.3, -42.4],
+            "end": [0.0, -42.4],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "sw_stair_divider",
+            "start": [-55.3, 0.8],
+            "end": [-55.3, -2.6],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "sw_stair_well_guard",
+            "start": [-55.3, 0.8],
+            "end": [-52.8, 0.8],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "se_stair_divider",
+            "start": [-5.5, 0.8],
+            "end": [-5.5, -2.6],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
+        },
+        {
+            "id": "se_stair_well_guard",
+            "start": [-5.5, 0.8],
+            "end": [-2.2, 0.8],
+            "height": 1.1,
+            "elevation": 0.0,
+            "material": "metal"
         }
-      ]
-    },
-    {
-      "id": "r4_wall_6",
-      "start": [
-        -79.8,
-        -38.0
-      ],
-      "end": [
-        -68.8,
-        -38.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_7",
-      "start": [
-        7.2,
-        -38.0
-      ],
-      "end": [
-        16.2,
-        -38.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_8",
-      "start": [
-        -68.8,
-        -52.0
-      ],
-      "end": [
-        7.2,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": [
+    ],
+    "planters": [],
+    "doors": [
         {
-          "offset": 1.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "nw_stair_door",
+            "wallId": "r4_wall_2",
+            "openingIndex": 0,
+            "variant": "stairwell",
+            "type": "closed",
+            "material": "door",
+            "accessGroup": "stairwell",
+            "lockedMessage": ["The stairwell door is jammed."],
+            "cardReader": true,
+            "roomReady": true
         },
         {
-          "offset": 7.7,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_51",
+            "wallId": "r4_wall_3",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 14.3,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_52",
+            "wallId": "r4_wall_3",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 20.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_53",
+            "wallId": "r4_wall_3",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 26.4,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_54",
+            "wallId": "r4_wall_3",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 31.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "ne_stair_door",
+            "wallId": "r4_wall_4",
+            "openingIndex": 0,
+            "variant": "stairwell",
+            "type": "closed",
+            "material": "door",
+            "accessGroup": "stairwell",
+            "lockedMessage": ["The stairwell door is jammed."],
+            "cardReader": true,
+            "roomReady": true
         },
         {
-          "offset": 37.4,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_17",
+            "wallId": "r4_wall_5",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 42.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_2",
+            "wallId": "r4_wall_8",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 48.4,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_3",
+            "wallId": "r4_wall_8",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 53.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_4",
+            "wallId": "r4_wall_8",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 60.5,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_5",
+            "wallId": "r4_wall_8",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 67.1,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_6",
+            "wallId": "r4_wall_8",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
         },
         {
-          "offset": 72.9,
-          "width": 1.2,
-          "height": 2.2
+            "id": "r4_door_7",
+            "wallId": "r4_wall_8",
+            "openingIndex": 5,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_8",
+            "wallId": "r4_wall_8",
+            "openingIndex": 6,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_9",
+            "wallId": "r4_wall_8",
+            "openingIndex": 7,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_10",
+            "wallId": "r4_wall_8",
+            "openingIndex": 8,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_11",
+            "wallId": "r4_wall_8",
+            "openingIndex": 9,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_12",
+            "wallId": "r4_wall_8",
+            "openingIndex": 10,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_13",
+            "wallId": "r4_wall_8",
+            "openingIndex": 11,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_14",
+            "wallId": "r4_wall_8",
+            "openingIndex": 12,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_24",
+            "wallId": "r4_wall_10",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_23",
+            "wallId": "r4_wall_10",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_20",
+            "wallId": "r4_wall_11",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "sw_elevator_door",
+            "wallId": "r4_wall_27",
+            "openingIndex": 0,
+            "variant": "elevator",
+            "type": "elevator",
+            "material": "elevatorSteel",
+            "accessGroup": "core_elevator_sw",
+            "lockedMessage": [
+                "The call button doesn't light up.",
+                "Somewhere above, cables creak."
+            ],
+            "floor": 4,
+            "hallSide": 1,
+            "operational": false
+        },
+        {
+            "id": "sw_stair_door",
+            "wallId": "r4_wall_27",
+            "openingIndex": 1,
+            "variant": "stairwell",
+            "type": "closed",
+            "material": "door",
+            "accessGroup": "stairwell",
+            "lockedMessage": ["The stairwell door is jammed."],
+            "cardReader": true,
+            "roomReady": true
+        },
+        {
+            "id": "r4_door_42",
+            "wallId": "r4_wall_27",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_41",
+            "wallId": "r4_wall_27",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_40",
+            "wallId": "r4_wall_27",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "pavilion_entry",
+            "wallId": "r4_wall_27",
+            "openingIndex": 5,
+            "variant": "pavilion",
+            "type": "closed",
+            "material": "doorPavilion",
+            "accessGroup": "pavilion",
+            "lockedMessage": ["Locked.", "The conference hall is closed."]
+        },
+        {
+            "id": "r4_door_39",
+            "wallId": "r4_wall_27",
+            "openingIndex": 6,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_38",
+            "wallId": "r4_wall_27",
+            "openingIndex": 7,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_37",
+            "wallId": "r4_wall_27",
+            "openingIndex": 8,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "se_stair_door",
+            "wallId": "r4_wall_27",
+            "openingIndex": 9,
+            "variant": "stairwell",
+            "type": "closed",
+            "material": "door",
+            "accessGroup": "stairwell",
+            "lockedMessage": ["The stairwell door is jammed."],
+            "cardReader": true,
+            "roomReady": true
+        },
+        {
+            "id": "r4_door_66",
+            "wallId": "r4_wall_28",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "nw_elevator_door",
+            "wallId": "r4_wall_42",
+            "openingIndex": 0,
+            "variant": "elevator",
+            "type": "elevator",
+            "material": "elevatorSteel",
+            "accessGroup": "core_elevator_nw",
+            "lockedMessage": [
+                "The call button doesn't light up.",
+                "Somewhere above, cables creak."
+            ],
+            "floor": 4,
+            "hallSide": 1,
+            "operational": false
+        },
+        {
+            "id": "ne_elevator_door",
+            "wallId": "r4_wall_44",
+            "openingIndex": 0,
+            "variant": "elevator",
+            "type": "elevator",
+            "material": "elevatorSteel",
+            "accessGroup": "core_elevator_ne",
+            "lockedMessage": [
+                "The call button doesn't light up.",
+                "Somewhere above, cables creak."
+            ],
+            "floor": 4,
+            "hallSide": 1,
+            "operational": false
+        },
+        {
+            "id": "r4_door_31",
+            "wallId": "r4_wall_45",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_56",
+            "wallId": "r4_wall_45",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_57",
+            "wallId": "r4_wall_45",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_58",
+            "wallId": "r4_wall_45",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_59",
+            "wallId": "r4_wall_45",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_60",
+            "wallId": "r4_wall_45",
+            "openingIndex": 5,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_61",
+            "wallId": "r4_wall_45",
+            "openingIndex": 6,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_62",
+            "wallId": "r4_wall_45",
+            "openingIndex": 7,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_63",
+            "wallId": "r4_wall_45",
+            "openingIndex": 8,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_64",
+            "wallId": "r4_wall_45",
+            "openingIndex": 9,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_65",
+            "wallId": "r4_wall_47",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_16",
+            "wallId": "r4_wall_50",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_15",
+            "wallId": "r4_wall_51",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_18",
+            "wallId": "r4_wall_51",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_19",
+            "wallId": "r4_wall_51",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_21",
+            "wallId": "r4_wall_51",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_72",
+            "wallId": "r4_wall_51",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_69",
+            "wallId": "r4_wall_51",
+            "openingIndex": 5,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_68",
+            "wallId": "r4_wall_51",
+            "openingIndex": 6,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_67",
+            "wallId": "r4_wall_51",
+            "openingIndex": 7,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_22",
+            "wallId": "r4_wall_53",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_33",
+            "wallId": "r4_wall_53",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_32",
+            "wallId": "r4_wall_53",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_34",
+            "wallId": "r4_wall_53",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_35",
+            "wallId": "r4_wall_53",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_36",
+            "wallId": "r4_wall_55",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_55",
+            "wallId": "r4_wall_59",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_50",
+            "wallId": "r4_wall_69",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_47",
+            "wallId": "r4_wall_74",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_46",
+            "wallId": "r4_wall_74",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_44",
+            "wallId": "r4_wall_74",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_25",
+            "wallId": "r4_wall_77",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_49",
+            "wallId": "r4_wall_77",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_45",
+            "wallId": "r4_wall_77",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_48",
+            "wallId": "r4_wall_77",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_43",
+            "wallId": "r4_wall_77",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_1",
+            "wallId": "r4_wall_78",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_28",
+            "wallId": "r4_wall_78",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_27",
+            "wallId": "r4_wall_78",
+            "openingIndex": 2,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_26",
+            "wallId": "r4_wall_78",
+            "openingIndex": 3,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_30",
+            "wallId": "r4_wall_78",
+            "openingIndex": 4,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_29",
+            "wallId": "r4_wall_79",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_73",
+            "wallId": "r4_wall_79",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_74",
+            "wallId": "r4_wall_86",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_71",
+            "wallId": "r4_wall_108",
+            "openingIndex": 0,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "r4_door_70",
+            "wallId": "r4_wall_108",
+            "openingIndex": 1,
+            "variant": "room",
+            "type": "closed",
+            "material": "door"
+        },
+        {
+            "id": "se_elevator_door",
+            "wallId": "r4_wall_27",
+            "openingIndex": 10,
+            "variant": "elevator",
+            "type": "elevator",
+            "material": "elevatorSteel",
+            "floor": 4,
+            "hallSide": 1,
+            "operational": true,
+            "accessGroup": "core_elevator_se"
         }
-      ]
-    },
-    {
-      "id": "r4_wall_9",
-      "start": [
-        -77.8,
-        -30.0
-      ],
-      "end": [
-        -68.8,
-        -30.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_10",
-      "start": [
-        -63.8,
-        -30.0
-      ],
-      "end": [
-        2.2,
-        -30.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 6.0,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 57.7,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_11",
-      "start": [
-        7.2,
-        -30.0
-      ],
-      "end": [
-        16.2,
-        -30.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 6.9,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_12",
-      "start": [
-        -77.8,
-        -0.933
-      ],
-      "end": [
-        -68.8,
-        -0.933
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_13",
-      "start": [
-        -77.8,
-        13.4
-      ],
-      "end": [
-        -44.0,
-        13.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_14",
-      "start": [
-        -17.6,
-        13.4
-      ],
-      "end": [
-        16.2,
-        13.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_15",
-      "start": [
-        -61.6,
-        -40.0
-      ],
-      "end": [
-        -55.0,
-        -40.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_16",
-      "start": [
-        -6.6,
-        -40.0
-      ],
-      "end": [
-        0.0,
-        -40.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_17",
-      "start": [
-        16.2,
-        -40.0
-      ],
-      "end": [
-        18.2,
-        -40.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_18",
-      "start": [
-        -63.8,
-        -2.6
-      ],
-      "end": [
-        -36.78,
-        -2.6
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_19",
-      "start": [
-        -32.82,
-        -2.6
-      ],
-      "end": [
-        2.2,
-        -2.6
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_20",
-      "start": [
-        7.2,
-        -2.6
-      ],
-      "end": [
-        16.2,
-        -2.6
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_21",
-      "start": [
-        -63.8,
-        -7.167
-      ],
-      "end": [
-        -61.6,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_22",
-      "start": [
-        -8.8,
-        -7.167
-      ],
-      "end": [
-        2.2,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_23",
-      "start": [
-        7.2,
-        -7.167
-      ],
-      "end": [
-        16.2,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_24",
-      "start": [
-        -63.8,
-        -25.433
-      ],
-      "end": [
-        -52.8,
-        -25.433
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_25",
-      "start": [
-        -8.8,
-        -25.433
-      ],
-      "end": [
-        2.2,
-        -25.433
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_26",
-      "start": [
-        7.2,
-        -25.433
-      ],
-      "end": [
-        10.2,
-        -25.433
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_27",
-      "start": [
-        -63.8,
-        2.4
-      ],
-      "end": [
-        2.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 1.8,
-          "width": 2.4,
-          "height": 2.6
-        },
-        {
-          "offset": 7.9,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 12.6,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 17.0,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 22.5,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 28.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 34.7,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 42.3,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 50.0,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 57.7,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 62.6,
-          "width": 2.4,
-          "height": 3.8
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_28",
-      "start": [
-        7.2,
-        2.4
-      ],
-      "end": [
-        16.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 5.4,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_29",
-      "start": [
-        -57.2,
-        -9.45
-      ],
-      "end": [
-        -52.8,
-        -9.45
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_30",
-      "start": [
-        0.0,
-        -9.45
-      ],
-      "end": [
-        2.2,
-        -9.45
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_31",
-      "start": [
-        -63.8,
-        -4.883
-      ],
-      "end": [
-        -57.2,
-        -4.883
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_32",
-      "start": [
-        -57.2,
-        -18.583
-      ],
-      "end": [
-        -52.8,
-        -18.583
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_33",
-      "start": [
-        0.0,
-        -18.583
-      ],
-      "end": [
-        2.2,
-        -18.583
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_34",
-      "start": [
-        7.2,
-        -18.583
-      ],
-      "end": [
-        10.2,
-        -18.583
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_35",
-      "start": [
-        -63.8,
-        -23.15
-      ],
-      "end": [
-        -61.6,
-        -23.15
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_36",
-      "start": [
-        0.0,
-        -23.15
-      ],
-      "end": [
-        2.2,
-        -23.15
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_37",
-      "start": [
-        -63.8,
-        -16.3
-      ],
-      "end": [
-        -61.6,
-        -16.3
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_38",
-      "start": [
-        -63.8,
-        -11.733
-      ],
-      "end": [
-        -61.6,
-        -11.733
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_39",
-      "start": [
-        13.2,
-        -11.733
-      ],
-      "end": [
-        16.2,
-        -11.733
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_40",
-      "start": [
-        0.0,
-        -14.017
-      ],
-      "end": [
-        2.2,
-        -14.017
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_41",
-      "start": [
-        7.2,
-        -14.017
-      ],
-      "end": [
-        10.2,
-        -14.017
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_42",
-      "start": [
-        -61.6,
-        -36.0
-      ],
-      "end": [
-        -55.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 2.1,
-          "width": 2.4,
-          "height": 2.6
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_43",
-      "start": [
-        -44.0,
-        -36.0
-      ],
-      "end": [
-        -17.6,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_44",
-      "start": [
-        -6.6,
-        -36.0
-      ],
-      "end": [
-        0.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 2.1,
-          "width": 2.4,
-          "height": 2.6
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_45",
-      "start": [
-        -68.8,
-        7.4
-      ],
-      "end": [
-        16.2,
-        7.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 3.0,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 8.8,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 13.2,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 17.6,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 22.0,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 37.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 52.8,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 57.2,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 61.6,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 74.1,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_46",
-      "start": [
-        -44.0,
-        11.4
-      ],
-      "end": [
-        -17.6,
-        11.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_47",
-      "start": [
-        -61.6,
-        9.4
-      ],
-      "end": [
-        -52.8,
-        9.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 6.0,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ],
-      "faceMaterials": {
-        "negativeZ": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_48",
-      "start": [
-        13.2,
-        -20.867
-      ],
-      "end": [
-        16.2,
-        -20.867
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_49",
-      "start": [
-        18.2,
-        -61.0
-      ],
-      "end": [
-        18.2,
-        -40.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_50",
-      "start": [
-        16.2,
-        -61.0
-      ],
-      "end": [
-        16.2,
-        13.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 7.9,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_51",
-      "start": [
-        7.2,
-        -61.0
-      ],
-      "end": [
-        7.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 12.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 19.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 26.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 32.683,
-          "width": 1.201,
-          "height": 2.2
-        },
-        {
-          "offset": 38.392,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 49.808,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 55.517,
-          "width": 1.199,
-          "height": 2.2
-        },
-        {
-          "offset": 60.3,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_52",
-      "start": [
-        2.2,
-        -61.0
-      ],
-      "end": [
-        2.2,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_53",
-      "start": [
-        2.2,
-        -30.0
-      ],
-      "end": [
-        2.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 1.683,
-          "width": 1.201,
-          "height": 2.2
-        },
-        {
-          "offset": 8.534,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 13.1,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 17.667,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 24.516,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_54",
-      "start": [
-        -4.4,
-        -61.0
-      ],
-      "end": [
-        -4.4,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_55",
-      "start": [
-        -4.4,
-        -25.433
-      ],
-      "end": [
-        -4.4,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 8.533,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_56",
-      "start": [
-        -4.4,
-        7.4
-      ],
-      "end": [
-        -4.4,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_57",
-      "start": [
-        -11.0,
-        -61.0
-      ],
-      "end": [
-        -11.0,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_58",
-      "start": [
-        -17.6,
-        -61.0
-      ],
-      "end": [
-        -17.6,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_59",
-      "start": [
-        -17.6,
-        -44.0
-      ],
-      "end": [
-        -17.6,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 3.4,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_60",
-      "start": [
-        -17.6,
-        -2.6
-      ],
-      "end": [
-        -17.6,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_61",
-      "start": [
-        -17.6,
-        7.4
-      ],
-      "end": [
-        -17.6,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_62",
-      "start": [
-        -22.0,
-        -61.0
-      ],
-      "end": [
-        -22.0,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_63",
-      "start": [
-        -22.0,
-        -44.0
-      ],
-      "end": [
-        -22.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_64",
-      "start": [
-        -28.6,
-        -61.0
-      ],
-      "end": [
-        -28.6,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_65",
-      "start": [
-        -33.0,
-        -61.0
-      ],
-      "end": [
-        -33.0,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_66",
-      "start": [
-        -39.6,
-        -61.0
-      ],
-      "end": [
-        -39.6,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_67",
-      "start": [
-        -39.6,
-        -44.0
-      ],
-      "end": [
-        -39.6,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_68",
-      "start": [
-        -44.0,
-        -61.0
-      ],
-      "end": [
-        -44.0,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_69",
-      "start": [
-        -44.0,
-        -44.0
-      ],
-      "end": [
-        -44.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 3.4,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_70",
-      "start": [
-        -44.0,
-        -2.6
-      ],
-      "end": [
-        -44.0,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_71",
-      "start": [
-        -44.0,
-        7.4
-      ],
-      "end": [
-        -44.0,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_72",
-      "start": [
-        -50.6,
-        -61.0
-      ],
-      "end": [
-        -50.6,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_73",
-      "start": [
-        -57.2,
-        -61.0
-      ],
-      "end": [
-        -57.2,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_74",
-      "start": [
-        -57.2,
-        -25.433
-      ],
-      "end": [
-        -57.2,
-        -2.58
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 2.825,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 10.817,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 21.092,
-          "width": 1.199,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_75",
-      "start": [
-        -57.2,
-        7.4
-      ],
-      "end": [
-        -57.2,
-        9.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_76",
-      "start": [
-        -63.8,
-        -61.0
-      ],
-      "end": [
-        -63.8,
-        -52.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_77",
-      "start": [
-        -63.8,
-        -30.0
-      ],
-      "end": [
-        -63.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 1.683,
-          "width": 1.201,
-          "height": 2.2
-        },
-        {
-          "offset": 9.675,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 15.383,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 19.95,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 25.659,
-          "width": 1.199,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_78",
-      "start": [
-        -68.8,
-        -61.0
-      ],
-      "end": [
-        -68.8,
-        13.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 12.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 19.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 26.4,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 44.933,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 63.634,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_79",
-      "start": [
-        -77.8,
-        -61.0
-      ],
-      "end": [
-        -77.8,
-        13.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 7.9,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 19.4,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_80",
-      "start": [
-        -79.8,
-        -61.0
-      ],
-      "end": [
-        -79.8,
-        -38.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_81",
-      "start": [
-        -8.8,
-        -30.0
-      ],
-      "end": [
-        -8.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_82",
-      "start": [
-        -8.8,
-        7.4
-      ],
-      "end": [
-        -8.8,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_83",
-      "start": [
-        -2.2,
-        -30.0
-      ],
-      "end": [
-        -2.2,
-        -25.433
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_84",
-      "start": [
-        -2.2,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_85",
-      "start": [
-        -24.2,
-        -2.6
-      ],
-      "end": [
-        -24.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_86",
-      "start": [
-        -37.4,
-        -2.6
-      ],
-      "end": [
-        -37.4,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 1.9,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_87",
-      "start": [
-        -48.4,
-        -2.6
-      ],
-      "end": [
-        -48.4,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_88",
-      "start": [
-        -48.4,
-        7.4
-      ],
-      "end": [
-        -48.4,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_89",
-      "start": [
-        -52.8,
-        -30.0
-      ],
-      "end": [
-        -52.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_90",
-      "start": [
-        -52.8,
-        7.4
-      ],
-      "end": [
-        -52.8,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_91",
-      "start": [
-        -61.6,
-        -44.0
-      ],
-      "end": [
-        -61.6,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_92",
-      "start": [
-        -61.6,
-        -30.0
-      ],
-      "end": [
-        -61.6,
-        -25.433
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_93",
-      "start": [
-        -61.6,
-        -23.15
-      ],
-      "end": [
-        -61.6,
-        -16.3
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_94",
-      "start": [
-        -61.6,
-        -11.733
-      ],
-      "end": [
-        -61.6,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_95",
-      "start": [
-        -61.6,
-        7.4
-      ],
-      "end": [
-        -61.6,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_96",
-      "start": [
-        0.0,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_97",
-      "start": [
-        0.0,
-        -23.15
-      ],
-      "end": [
-        0.0,
-        -18.583
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_98",
-      "start": [
-        0.0,
-        -14.017
-      ],
-      "end": [
-        0.0,
-        -9.45
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_99",
-      "start": [
-        -55.0,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_100",
-      "start": [
-        -26.4,
-        -44.0
-      ],
-      "end": [
-        -26.4,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_101",
-      "start": [
-        -30.8,
-        -44.0
-      ],
-      "end": [
-        -30.8,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_102",
-      "start": [
-        -35.2,
-        -44.0
-      ],
-      "end": [
-        -35.2,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_103",
-      "start": [
-        -6.6,
-        -44.0
-      ],
-      "end": [
-        -6.6,
-        -36.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_104",
-      "start": [
-        -13.2,
-        7.4
-      ],
-      "end": [
-        -13.2,
-        13.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_105",
-      "start": [
-        10.2,
-        -25.433
-      ],
-      "end": [
-        10.2,
-        -18.583
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_106",
-      "start": [
-        10.2,
-        -14.017
-      ],
-      "end": [
-        10.2,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_107",
-      "start": [
-        10.2,
-        -2.6
-      ],
-      "end": [
-        10.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_108",
-      "start": [
-        13.2,
-        -30.0
-      ],
-      "end": [
-        13.2,
-        -7.167
-      ],
-      "material": "wall",
-      "openings": [
-        {
-          "offset": 13.1,
-          "width": 1.2,
-          "height": 2.2
-        },
-        {
-          "offset": 19.95,
-          "width": 1.2,
-          "height": 2.2
-        }
-      ]
-    },
-    {
-      "id": "r4_wall_109",
-      "start": [
-        -36.8,
-        -2.6
-      ],
-      "end": [
-        -36.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "positiveX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_110",
-      "start": [
-        -32.8,
-        -2.6
-      ],
-      "end": [
-        -32.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "faceMaterials": {
-        "negativeX": "brick"
-      }
-    },
-    {
-      "id": "r4_wall_111",
-      "start": [
-        -57.8,
-        -2.6
-      ],
-      "end": [
-        -57.8,
-        2.4
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_112",
-      "start": [
-        -2.18,
-        1.642
-      ],
-      "end": [
-        -2.2,
-        1.659
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "r4_wall_113",
-      "start": [
-        -2.2,
-        1.659
-      ],
-      "end": [
-        -2.22,
-        1.676
-      ],
-      "material": "wall",
-      "openings": []
-    },
-    {
-      "id": "elevator_shaft_up_w",
-      "start": [
-        -2.2,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 8.1,
-      "elevation": 3.9
-    },
-    {
-      "id": "elevator_shaft_up_e",
-      "start": [
-        2.2,
-        -2.6
-      ],
-      "end": [
-        2.2,
-        2.4
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 8.1,
-      "elevation": 3.9
-    },
-    {
-      "id": "down_court_s",
-      "start": [
-        -52.8,
-        -2.6
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 7.8,
-      "elevation": -7.8
-    },
-    {
-      "id": "up_court_s",
-      "start": [
-        -52.8,
-        -2.6
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 15.6,
-      "elevation": 3.9
-    },
-    {
-      "id": "down_court_w",
-      "start": [
-        -52.8,
-        -30.0
-      ],
-      "end": [
-        -52.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 7.8,
-      "elevation": -7.8
-    },
-    {
-      "id": "up_court_w",
-      "start": [
-        -52.8,
-        -30.0
-      ],
-      "end": [
-        -52.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 15.6,
-      "elevation": 3.9
-    },
-    {
-      "id": "down_court_n",
-      "start": [
-        -52.8,
-        -30.0
-      ],
-      "end": [
-        -8.8,
-        -30.0
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 7.8,
-      "elevation": -7.8
-    },
-    {
-      "id": "up_court_n",
-      "start": [
-        -52.8,
-        -30.0
-      ],
-      "end": [
-        -8.8,
-        -30.0
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 15.6,
-      "elevation": 3.9
-    },
-    {
-      "id": "down_court_e",
-      "start": [
-        -8.8,
-        -30.0
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 7.8,
-      "elevation": -7.8
-    },
-    {
-      "id": "up_court_e",
-      "start": [
-        -8.8,
-        -30.0
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "brick",
-      "openings": [],
-      "height": 15.6,
-      "elevation": 3.9
-    },
-    {
-      "id": "pavilion_0",
-      "start": [
-        -36.8,
-        -2.6
-      ],
-      "end": [
-        -36.8,
-        -6.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_1",
-      "start": [
-        -36.8,
-        -6.0
-      ],
-      "end": [
-        -38.8,
-        -7.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_2",
-      "start": [
-        -38.8,
-        -7.0
-      ],
-      "end": [
-        -40.3,
-        -8.5
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_3",
-      "start": [
-        -40.3,
-        -8.5
-      ],
-      "end": [
-        -40.8,
-        -10.5
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_4",
-      "start": [
-        -40.8,
-        -10.5
-      ],
-      "end": [
-        -40.8,
-        -15.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_5",
-      "start": [
-        -40.8,
-        -15.0
-      ],
-      "end": [
-        -39.8,
-        -17.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_6",
-      "start": [
-        -39.8,
-        -17.0
-      ],
-      "end": [
-        -37.8,
-        -18.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_7",
-      "start": [
-        -37.8,
-        -18.0
-      ],
-      "end": [
-        -31.8,
-        -18.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_8",
-      "start": [
-        -31.8,
-        -18.0
-      ],
-      "end": [
-        -29.8,
-        -17.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_9",
-      "start": [
-        -29.8,
-        -17.0
-      ],
-      "end": [
-        -28.8,
-        -15.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_10",
-      "start": [
-        -28.8,
-        -15.0
-      ],
-      "end": [
-        -28.8,
-        -10.5
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_11",
-      "start": [
-        -28.8,
-        -10.5
-      ],
-      "end": [
-        -29.3,
-        -8.5
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_12",
-      "start": [
-        -29.3,
-        -8.5
-      ],
-      "end": [
-        -30.8,
-        -7.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_13",
-      "start": [
-        -30.8,
-        -7.0
-      ],
-      "end": [
-        -32.8,
-        -6.0
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "pavilion_14",
-      "start": [
-        -32.8,
-        -6.0
-      ],
-      "end": [
-        -32.8,
-        -2.6
-      ],
-      "material": "wall",
-      "openings": [],
-      "height": 15.6,
-      "elevation": -7.8,
-      "faceMaterials": {
-        "right": "brick"
-      }
-    },
-    {
-      "id": "nw_stair_shaft_down_0",
-      "start": [
-        -61.6,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "nw_stair_shaft_up_0",
-      "start": [
-        -61.6,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "nw_stair_shaft_down_1",
-      "start": [
-        -55.0,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "nw_stair_shaft_up_1",
-      "start": [
-        -55.0,
-        -44.0
-      ],
-      "end": [
-        -55.0,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "nw_stair_shaft_down_2",
-      "start": [
-        -55.0,
-        -40.0
-      ],
-      "end": [
-        -61.6,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "nw_stair_shaft_up_2",
-      "start": [
-        -55.0,
-        -40.0
-      ],
-      "end": [
-        -61.6,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "nw_stair_shaft_down_3",
-      "start": [
-        -61.6,
-        -40.0
-      ],
-      "end": [
-        -61.6,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "nw_stair_shaft_up_3",
-      "start": [
-        -61.6,
-        -40.0
-      ],
-      "end": [
-        -61.6,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "ne_stair_shaft_down_0",
-      "start": [
-        -6.6,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "ne_stair_shaft_up_0",
-      "start": [
-        -6.6,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "ne_stair_shaft_down_1",
-      "start": [
-        0.0,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "ne_stair_shaft_up_1",
-      "start": [
-        0.0,
-        -44.0
-      ],
-      "end": [
-        0.0,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "ne_stair_shaft_down_2",
-      "start": [
-        0.0,
-        -40.0
-      ],
-      "end": [
-        -6.6,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "ne_stair_shaft_up_2",
-      "start": [
-        0.0,
-        -40.0
-      ],
-      "end": [
-        -6.6,
-        -40.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "ne_stair_shaft_down_3",
-      "start": [
-        -6.6,
-        -40.0
-      ],
-      "end": [
-        -6.6,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "ne_stair_shaft_up_3",
-      "start": [
-        -6.6,
-        -40.0
-      ],
-      "end": [
-        -6.6,
-        -44.0
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "sw_stair_shaft_down_0",
-      "start": [
-        -57.8,
-        -2.6
-      ],
-      "end": [
-        -52.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "sw_stair_shaft_up_0",
-      "start": [
-        -57.8,
-        -2.6
-      ],
-      "end": [
-        -52.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "sw_stair_shaft_down_1",
-      "start": [
-        -52.8,
-        -2.6
-      ],
-      "end": [
-        -52.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "sw_stair_shaft_up_1",
-      "start": [
-        -52.8,
-        -2.6
-      ],
-      "end": [
-        -52.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "sw_stair_shaft_down_2",
-      "start": [
-        -52.8,
-        2.4
-      ],
-      "end": [
-        -57.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "sw_stair_shaft_up_2",
-      "start": [
-        -52.8,
-        2.4
-      ],
-      "end": [
-        -57.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "sw_stair_shaft_down_3",
-      "start": [
-        -57.8,
-        2.4
-      ],
-      "end": [
-        -57.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "sw_stair_shaft_up_3",
-      "start": [
-        -57.8,
-        2.4
-      ],
-      "end": [
-        -57.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "se_stair_shaft_down_0",
-      "start": [
-        -8.8,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "se_stair_shaft_up_0",
-      "start": [
-        -8.8,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "se_stair_shaft_down_1",
-      "start": [
-        -2.2,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "se_stair_shaft_up_1",
-      "start": [
-        -2.2,
-        -2.6
-      ],
-      "end": [
-        -2.2,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "se_stair_shaft_down_2",
-      "start": [
-        -2.2,
-        2.4
-      ],
-      "end": [
-        -8.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "se_stair_shaft_up_2",
-      "start": [
-        -2.2,
-        2.4
-      ],
-      "end": [
-        -8.8,
-        2.4
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
-    },
-    {
-      "id": "se_stair_shaft_down_3",
-      "start": [
-        -8.8,
-        2.4
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": -3.9
-    },
-    {
-      "id": "se_stair_shaft_up_3",
-      "start": [
-        -8.8,
-        2.4
-      ],
-      "end": [
-        -8.8,
-        -2.6
-      ],
-      "material": "concrete",
-      "openings": [],
-      "height": 3.9,
-      "elevation": 3.9
+    ],
+    "rooms": [],
+    "name": "Fictional Floor 4",
+    "defaults": {
+        "wallHeight": 3.9,
+        "wallThickness": 0.2,
+        "surfaceThickness": 0.1
     }
-  ],
-  "surfaces": [
-    {
-      "id": "court_main",
-      "minX": -52.8,
-      "maxX": -15.8,
-      "minZ": -30.0,
-      "maxZ": -2.6,
-      "elevation": -7.8,
-      "material": "outdoorFloor"
-    },
-    {
-      "id": "court_north",
-      "minX": -15.8,
-      "maxX": -8.8,
-      "minZ": -30.0,
-      "maxZ": -14.6,
-      "elevation": -7.8,
-      "material": "outdoorFloor"
-    },
-    {
-      "id": "court_pit",
-      "minX": -15.8,
-      "maxX": -8.8,
-      "minZ": -14.6,
-      "maxZ": -2.6,
-      "elevation": -10.8,
-      "material": "concrete"
-    },
-    {
-      "id": "pavilion_roof",
-      "points": [
-        [
-          -36.8,
-          -2.6
-        ],
-        [
-          -36.8,
-          -6.0
-        ],
-        [
-          -38.8,
-          -7.0
-        ],
-        [
-          -40.3,
-          -8.5
-        ],
-        [
-          -40.8,
-          -10.5
-        ],
-        [
-          -40.8,
-          -15.0
-        ],
-        [
-          -39.8,
-          -17.0
-        ],
-        [
-          -37.8,
-          -18.0
-        ],
-        [
-          -31.8,
-          -18.0
-        ],
-        [
-          -29.8,
-          -17.0
-        ],
-        [
-          -28.8,
-          -15.0
-        ],
-        [
-          -28.8,
-          -10.5
-        ],
-        [
-          -29.3,
-          -8.5
-        ],
-        [
-          -30.8,
-          -7.0
-        ],
-        [
-          -32.8,
-          -6.0
-        ],
-        [
-          -32.8,
-          -2.6
-        ]
-      ],
-      "material": "ceiling",
-      "elevation": 7.8
-    },
-    {
-      "id": "hall_rake_sides_floor",
-      "minX": -40.8,
-      "maxX": -28.8,
-      "minZ": -15.0,
-      "maxZ": -10.5,
-      "material": "floor",
-      "elevation": -1.8
-    },
-    {
-      "id": "hall_stage_floor",
-      "minX": -39.8,
-      "maxX": -29.8,
-      "minZ": -17.0,
-      "maxZ": -15.0,
-      "material": "floor",
-      "elevation": -2.4
-    },
-    {
-      "id": "hall_stage_visual",
-      "points": [
-        [
-          -40.8,
-          -15.0
-        ],
-        [
-          -28.8,
-          -15.0
-        ],
-        [
-          -29.8,
-          -17.0
-        ],
-        [
-          -31.8,
-          -18.0
-        ],
-        [
-          -37.8,
-          -18.0
-        ],
-        [
-          -39.8,
-          -17.0
-        ]
-      ],
-      "material": "floor",
-      "elevation": -2.4
-    },
-    {
-      "id": "r4_area_0_floor",
-      "minX": -79.8,
-      "maxX": -77.8,
-      "minZ": -61.0,
-      "maxZ": -38.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_0_ceiling",
-      "minX": -79.8,
-      "maxX": -77.8,
-      "minZ": -61.0,
-      "maxZ": -38.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_1_floor",
-      "minX": -77.8,
-      "maxX": -61.6,
-      "minZ": -61.0,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_1_ceiling",
-      "minX": -77.8,
-      "maxX": -61.6,
-      "minZ": -61.0,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_2_floor",
-      "minX": -61.6,
-      "maxX": -57.8,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_2_ceiling",
-      "minX": -61.6,
-      "maxX": -57.8,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_3_floor",
-      "minX": -61.6,
-      "maxX": -57.8,
-      "minZ": -40.0,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_3_ceiling",
-      "minX": -61.6,
-      "maxX": -57.8,
-      "minZ": -40.0,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_4_floor",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_4_ceiling",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_5_floor",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": -40.0,
-      "maxZ": -2.6,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_5_ceiling",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": -40.0,
-      "maxZ": -2.6,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_6_floor",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_6_ceiling",
-      "minX": -57.8,
-      "maxX": -55.0,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_7_floor",
-      "minX": -55.0,
-      "maxX": -52.8,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_7_ceiling",
-      "minX": -55.0,
-      "maxX": -52.8,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_8_floor",
-      "minX": -55.0,
-      "maxX": -52.8,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_8_ceiling",
-      "minX": -55.0,
-      "maxX": -52.8,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_9_floor",
-      "minX": -52.8,
-      "maxX": -44.0,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_9_ceiling",
-      "minX": -52.8,
-      "maxX": -44.0,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_10_floor",
-      "minX": -52.8,
-      "maxX": -44.0,
-      "minZ": -2.6,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_10_ceiling",
-      "minX": -52.8,
-      "maxX": -44.0,
-      "minZ": -2.6,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_11_floor",
-      "minX": -44.0,
-      "maxX": -36.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_11_ceiling",
-      "minX": -44.0,
-      "maxX": -36.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_12_floor",
-      "minX": -44.0,
-      "maxX": -36.8,
-      "minZ": -2.6,
-      "maxZ": 11.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_12_ceiling",
-      "minX": -44.0,
-      "maxX": -36.8,
-      "minZ": -2.6,
-      "maxZ": 11.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_13_floor",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_13_ceiling",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_14_floor",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": 2.4,
-      "maxZ": 11.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_14_ceiling",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": 2.4,
-      "maxZ": 11.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_15_floor",
-      "minX": -32.8,
-      "maxX": -17.6,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_15_ceiling",
-      "minX": -32.8,
-      "maxX": -17.6,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_16_floor",
-      "minX": -32.8,
-      "maxX": -17.6,
-      "minZ": -2.6,
-      "maxZ": 11.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_16_ceiling",
-      "minX": -32.8,
-      "maxX": -17.6,
-      "minZ": -2.6,
-      "maxZ": 11.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_17_floor",
-      "minX": -17.6,
-      "maxX": -8.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_17_ceiling",
-      "minX": -17.6,
-      "maxX": -8.8,
-      "minZ": -61.0,
-      "maxZ": -30.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_18_floor",
-      "minX": -17.6,
-      "maxX": -8.8,
-      "minZ": -2.6,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_18_ceiling",
-      "minX": -17.6,
-      "maxX": -8.8,
-      "minZ": -2.6,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_19_floor",
-      "minX": -8.8,
-      "maxX": -6.6,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_19_ceiling",
-      "minX": -8.8,
-      "maxX": -6.6,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_20_floor",
-      "minX": -8.8,
-      "maxX": -6.6,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_20_ceiling",
-      "minX": -8.8,
-      "maxX": -6.6,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_21_floor",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_21_ceiling",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": -61.0,
-      "maxZ": -44.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_22_floor",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": -40.0,
-      "maxZ": -2.6,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_22_ceiling",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": -40.0,
-      "maxZ": -2.6,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_23_floor",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_23_ceiling",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_24_floor",
-      "minX": 0.0,
-      "maxX": 2.2,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_24_ceiling",
-      "minX": 0.0,
-      "maxX": 2.2,
-      "minZ": -61.0,
-      "maxZ": -2.6,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_25_floor",
-      "minX": 0.0,
-      "maxX": 2.2,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_25_ceiling",
-      "minX": 0.0,
-      "maxX": 2.2,
-      "minZ": 2.4,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_26_floor",
-      "minX": 2.2,
-      "maxX": 16.2,
-      "minZ": -61.0,
-      "maxZ": 13.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_26_ceiling",
-      "minX": 2.2,
-      "maxX": 16.2,
-      "minZ": -61.0,
-      "maxZ": 13.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "r4_area_27_floor",
-      "minX": 16.2,
-      "maxX": 18.2,
-      "minZ": -61.0,
-      "maxZ": -40.0,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "r4_area_27_ceiling",
-      "minX": 16.2,
-      "maxX": 18.2,
-      "minZ": -61.0,
-      "maxZ": -40.0,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "hall_neck_floor",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": -6.0,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "hall_neck_ceiling",
-      "minX": -36.8,
-      "maxX": -32.8,
-      "minZ": -6.0,
-      "maxZ": 2.4,
-      "material": "ceiling",
-      "elevation": 3.9
-    },
-    {
-      "id": "nw_stair_landing_floor",
-      "minX": -61.6,
-      "maxX": -55.0,
-      "minZ": -44.0,
-      "maxZ": -42.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "ne_stair_landing_floor",
-      "minX": -6.6,
-      "maxX": 0.0,
-      "minZ": -44.0,
-      "maxZ": -42.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "sw_stair_landing_floor",
-      "minX": -57.8,
-      "maxX": -52.8,
-      "minZ": 0.8,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0.0
-    },
-    {
-      "id": "se_stair_landing_floor",
-      "minX": -8.8,
-      "maxX": -2.2,
-      "minZ": 0.8,
-      "maxZ": 2.4,
-      "material": "floor",
-      "elevation": 0.0
-    }
-  ],
-  "stairs": [
-    {
-      "id": "hall_rake_upper",
-      "start": [
-        -34.8,
-        -6.0
-      ],
-      "end": [
-        -34.8,
-        -8.5
-      ],
-      "width": 8,
-      "startElevation": 0.0,
-      "endElevation": -0.6,
-      "steps": 4,
-      "material": "concrete"
-    },
-    {
-      "id": "hall_rake_lower",
-      "start": [
-        -34.8,
-        -8.5
-      ],
-      "end": [
-        -34.8,
-        -15.0
-      ],
-      "width": 11,
-      "startElevation": -0.6,
-      "endElevation": -2.4,
-      "steps": 12,
-      "material": "concrete"
-    },
-    {
-      "id": "nw_stair_up",
-      "start": [
-        -59.95,
-        -42.4
-      ],
-      "end": [
-        -59.95,
-        -40.0
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": 1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "nw_stair_down",
-      "start": [
-        -56.65,
-        -42.4
-      ],
-      "end": [
-        -56.65,
-        -40.0
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": -1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "ne_stair_up",
-      "start": [
-        -4.95,
-        -42.4
-      ],
-      "end": [
-        -4.95,
-        -40.0
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": 1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "ne_stair_down",
-      "start": [
-        -1.65,
-        -42.4
-      ],
-      "end": [
-        -1.65,
-        -40.0
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": -1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "sw_stair_up",
-      "start": [
-        -56.55,
-        0.8
-      ],
-      "end": [
-        -56.55,
-        -2.6
-      ],
-      "width": 2.4,
-      "startElevation": 0.0,
-      "endElevation": 1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "sw_stair_down",
-      "start": [
-        -54.05,
-        0.8
-      ],
-      "end": [
-        -54.05,
-        -2.6
-      ],
-      "width": 2.4,
-      "startElevation": 0.0,
-      "endElevation": -1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "se_stair_up",
-      "start": [
-        -7.15,
-        0.8
-      ],
-      "end": [
-        -7.15,
-        -2.6
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": 1.95,
-      "steps": 9,
-      "material": "concrete"
-    },
-    {
-      "id": "se_stair_down",
-      "start": [
-        -3.85,
-        0.8
-      ],
-      "end": [
-        -3.85,
-        -2.6
-      ],
-      "width": 3.2,
-      "startElevation": 0.0,
-      "endElevation": -1.95,
-      "steps": 9,
-      "material": "concrete"
-    }
-  ],
-  "railings": [
-    {
-      "id": "nw_stair_divider",
-      "start": [
-        -58.3,
-        -42.4
-      ],
-      "end": [
-        -58.3,
-        -40.0
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "nw_stair_well_guard",
-      "start": [
-        -58.3,
-        -42.4
-      ],
-      "end": [
-        -55.0,
-        -42.4
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "ne_stair_divider",
-      "start": [
-        -3.3,
-        -42.4
-      ],
-      "end": [
-        -3.3,
-        -40.0
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "ne_stair_well_guard",
-      "start": [
-        -3.3,
-        -42.4
-      ],
-      "end": [
-        0.0,
-        -42.4
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "sw_stair_divider",
-      "start": [
-        -55.3,
-        0.8
-      ],
-      "end": [
-        -55.3,
-        -2.6
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "sw_stair_well_guard",
-      "start": [
-        -55.3,
-        0.8
-      ],
-      "end": [
-        -52.8,
-        0.8
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "se_stair_divider",
-      "start": [
-        -5.5,
-        0.8
-      ],
-      "end": [
-        -5.5,
-        -2.6
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    },
-    {
-      "id": "se_stair_well_guard",
-      "start": [
-        -5.5,
-        0.8
-      ],
-      "end": [
-        -2.2,
-        0.8
-      ],
-      "height": 1.1,
-      "elevation": 0.0,
-      "material": "metal"
-    }
-  ],
-  "planters": [],
-  "doors": [
-    {
-      "id": "nw_stair_door",
-      "wallId": "r4_wall_2",
-      "openingIndex": 0,
-      "variant": "stairwell",
-      "type": "closed",
-      "material": "door",
-      "accessGroup": "stairwell",
-      "lockedMessage": [
-        "The stairwell door is jammed."
-      ],
-      "cardReader": true,
-      "roomReady": true
-    },
-    {
-      "id": "r4_door_51",
-      "wallId": "r4_wall_3",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_52",
-      "wallId": "r4_wall_3",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_53",
-      "wallId": "r4_wall_3",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_54",
-      "wallId": "r4_wall_3",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "ne_stair_door",
-      "wallId": "r4_wall_4",
-      "openingIndex": 0,
-      "variant": "stairwell",
-      "type": "closed",
-      "material": "door",
-      "accessGroup": "stairwell",
-      "lockedMessage": [
-        "The stairwell door is jammed."
-      ],
-      "cardReader": true,
-      "roomReady": true
-    },
-    {
-      "id": "r4_door_17",
-      "wallId": "r4_wall_5",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_2",
-      "wallId": "r4_wall_8",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_3",
-      "wallId": "r4_wall_8",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_4",
-      "wallId": "r4_wall_8",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_5",
-      "wallId": "r4_wall_8",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_6",
-      "wallId": "r4_wall_8",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_7",
-      "wallId": "r4_wall_8",
-      "openingIndex": 5,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_8",
-      "wallId": "r4_wall_8",
-      "openingIndex": 6,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_9",
-      "wallId": "r4_wall_8",
-      "openingIndex": 7,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_10",
-      "wallId": "r4_wall_8",
-      "openingIndex": 8,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_11",
-      "wallId": "r4_wall_8",
-      "openingIndex": 9,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_12",
-      "wallId": "r4_wall_8",
-      "openingIndex": 10,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_13",
-      "wallId": "r4_wall_8",
-      "openingIndex": 11,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_14",
-      "wallId": "r4_wall_8",
-      "openingIndex": 12,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_24",
-      "wallId": "r4_wall_10",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_23",
-      "wallId": "r4_wall_10",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_20",
-      "wallId": "r4_wall_11",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "sw_elevator_door",
-      "wallId": "r4_wall_27",
-      "openingIndex": 0,
-      "variant": "elevator",
-      "type": "elevator",
-      "material": "elevatorSteel",
-      "accessGroup": "core_elevator_sw",
-      "lockedMessage": [
-        "The call button doesn't light up.",
-        "Somewhere above, cables creak."
-      ],
-      "floor": 4,
-      "hallSide": 1,
-      "operational": false
-    },
-    {
-      "id": "sw_stair_door",
-      "wallId": "r4_wall_27",
-      "openingIndex": 1,
-      "variant": "stairwell",
-      "type": "closed",
-      "material": "door",
-      "accessGroup": "stairwell",
-      "lockedMessage": [
-        "The stairwell door is jammed."
-      ],
-      "cardReader": true,
-      "roomReady": true
-    },
-    {
-      "id": "r4_door_42",
-      "wallId": "r4_wall_27",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_41",
-      "wallId": "r4_wall_27",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_40",
-      "wallId": "r4_wall_27",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "pavilion_entry",
-      "wallId": "r4_wall_27",
-      "openingIndex": 5,
-      "variant": "pavilion",
-      "type": "closed",
-      "material": "doorPavilion",
-      "accessGroup": "pavilion",
-      "lockedMessage": [
-        "Locked.",
-        "The conference hall is closed."
-      ]
-    },
-    {
-      "id": "r4_door_39",
-      "wallId": "r4_wall_27",
-      "openingIndex": 6,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_38",
-      "wallId": "r4_wall_27",
-      "openingIndex": 7,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_37",
-      "wallId": "r4_wall_27",
-      "openingIndex": 8,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "se_stair_door",
-      "wallId": "r4_wall_27",
-      "openingIndex": 9,
-      "variant": "stairwell",
-      "type": "closed",
-      "material": "door",
-      "accessGroup": "stairwell",
-      "lockedMessage": [
-        "The stairwell door is jammed."
-      ],
-      "cardReader": true,
-      "roomReady": true
-    },
-    {
-      "id": "r4_door_66",
-      "wallId": "r4_wall_28",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "nw_elevator_door",
-      "wallId": "r4_wall_42",
-      "openingIndex": 0,
-      "variant": "elevator",
-      "type": "elevator",
-      "material": "elevatorSteel",
-      "accessGroup": "core_elevator_nw",
-      "lockedMessage": [
-        "The call button doesn't light up.",
-        "Somewhere above, cables creak."
-      ],
-      "floor": 4,
-      "hallSide": 1,
-      "operational": false
-    },
-    {
-      "id": "ne_elevator_door",
-      "wallId": "r4_wall_44",
-      "openingIndex": 0,
-      "variant": "elevator",
-      "type": "elevator",
-      "material": "elevatorSteel",
-      "accessGroup": "core_elevator_ne",
-      "lockedMessage": [
-        "The call button doesn't light up.",
-        "Somewhere above, cables creak."
-      ],
-      "floor": 4,
-      "hallSide": 1,
-      "operational": false
-    },
-    {
-      "id": "r4_door_31",
-      "wallId": "r4_wall_45",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_56",
-      "wallId": "r4_wall_45",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_57",
-      "wallId": "r4_wall_45",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_58",
-      "wallId": "r4_wall_45",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_59",
-      "wallId": "r4_wall_45",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_60",
-      "wallId": "r4_wall_45",
-      "openingIndex": 5,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_61",
-      "wallId": "r4_wall_45",
-      "openingIndex": 6,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_62",
-      "wallId": "r4_wall_45",
-      "openingIndex": 7,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_63",
-      "wallId": "r4_wall_45",
-      "openingIndex": 8,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_64",
-      "wallId": "r4_wall_45",
-      "openingIndex": 9,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_65",
-      "wallId": "r4_wall_47",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_16",
-      "wallId": "r4_wall_50",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_15",
-      "wallId": "r4_wall_51",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_18",
-      "wallId": "r4_wall_51",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_19",
-      "wallId": "r4_wall_51",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_21",
-      "wallId": "r4_wall_51",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_72",
-      "wallId": "r4_wall_51",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_69",
-      "wallId": "r4_wall_51",
-      "openingIndex": 5,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_68",
-      "wallId": "r4_wall_51",
-      "openingIndex": 6,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_67",
-      "wallId": "r4_wall_51",
-      "openingIndex": 7,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_22",
-      "wallId": "r4_wall_53",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_33",
-      "wallId": "r4_wall_53",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_32",
-      "wallId": "r4_wall_53",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_34",
-      "wallId": "r4_wall_53",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_35",
-      "wallId": "r4_wall_53",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_36",
-      "wallId": "r4_wall_55",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_55",
-      "wallId": "r4_wall_59",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_50",
-      "wallId": "r4_wall_69",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_47",
-      "wallId": "r4_wall_74",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_46",
-      "wallId": "r4_wall_74",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_44",
-      "wallId": "r4_wall_74",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_25",
-      "wallId": "r4_wall_77",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_49",
-      "wallId": "r4_wall_77",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_45",
-      "wallId": "r4_wall_77",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_48",
-      "wallId": "r4_wall_77",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_43",
-      "wallId": "r4_wall_77",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_1",
-      "wallId": "r4_wall_78",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_28",
-      "wallId": "r4_wall_78",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_27",
-      "wallId": "r4_wall_78",
-      "openingIndex": 2,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_26",
-      "wallId": "r4_wall_78",
-      "openingIndex": 3,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_30",
-      "wallId": "r4_wall_78",
-      "openingIndex": 4,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_29",
-      "wallId": "r4_wall_79",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_73",
-      "wallId": "r4_wall_79",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_74",
-      "wallId": "r4_wall_86",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_71",
-      "wallId": "r4_wall_108",
-      "openingIndex": 0,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "r4_door_70",
-      "wallId": "r4_wall_108",
-      "openingIndex": 1,
-      "variant": "room",
-      "type": "closed",
-      "material": "door"
-    },
-    {
-      "id": "se_elevator_door",
-      "wallId": "r4_wall_27",
-      "openingIndex": 10,
-      "variant": "elevator",
-      "type": "elevator",
-      "material": "elevatorSteel",
-      "floor": 4,
-      "hallSide": 1,
-      "operational": true,
-      "accessGroup": "core_elevator_se"
-    }
-  ],
-  "rooms": [],
-  "name": "Fictional Floor 4",
-  "defaults": {
-    "wallHeight": 3.9,
-    "wallThickness": 0.2,
-    "surfaceThickness": 0.1
-  }
 }

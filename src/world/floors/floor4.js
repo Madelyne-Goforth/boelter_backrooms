@@ -1,4 +1,3 @@
-
 import { FloorBuilder } from '../architecture/floor_builder.js';
 import floor4Layout from '../maps/layouts/floor4.json';
 

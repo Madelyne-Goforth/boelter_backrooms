@@ -1,26 +1,19 @@
-
 import * as THREE from 'three';
 
 const CAB_POSITIONS = {
     2: { x: 0, y: 0, z: -0.1, yaw: 0 },
     4: { x: 0, y: 0, z: -0.1, yaw: 0 },
     5: { x: 0, y: 0, z: -0.1, yaw: 0 },
-    9: { x: 0, y: 0, z: 11.1, yaw: Math.PI }
+    9: { x: 0, y: 0, z: 11.1, yaw: Math.PI },
 };
 
 export class ElevatorTravel {
-    constructor({
-        elevator,
-        player,
-        floorManager,
-        dialogue,
-        canAccessFloor = () => true
-    }) {
+    constructor({ elevator, player, floorManager, dialogue, canAccessFloor = () => true }) {
         Object.assign(this, {
             elevator,
             player,
             floorManager,
-            dialogue
+            dialogue,
         });
 
         this.enabled = false;
@@ -45,31 +38,26 @@ export class ElevatorTravel {
         const box = (x1, z1, x2, z2) => {
             const collider = {
                 solid: true,
-                box: new THREE.Box3(
-                    new THREE.Vector3(x1, 0, z1),
-                    new THREE.Vector3(x2, 3.5, z2)
-                )
+                box: new THREE.Box3(new THREE.Vector3(x1, 0, z1), new THREE.Vector3(x2, 3.5, z2)),
             };
 
             result.push(collider);
             return collider;
         };
 
-            // Side walls
-            box(-2.1, -2.1, -2.0, 1.9);
-            box(2.0, -2.1, 2.1, 1.9);
+        // Side walls
+        box(-2.1, -2.1, -2.0, 1.9);
+        box(2.0, -2.1, 2.1, 1.9);
 
-            // Back wall
-            box(-2.1, -2.1, 2.1, -2.0);
+        // Back wall
+        box(-2.1, -2.1, 2.1, -2.0);
 
-            // Front wall sections
-            box(-2.1, 1.75, -1.05, 1.9);
-            box(1.05, 1.75, 2.1, 1.9);
+        // Front wall sections
+        box(-2.1, 1.75, -1.05, 1.9);
+        box(1.05, 1.75, 2.1, 1.9);
 
-            // Sliding door
-            this.doorCollider = box(
-                -1.05, 1.75, 1.05, 1.9
-            );
+        // Sliding door
+        this.doorCollider = box(-1.05, 1.75, 1.05, 1.9);
         return result;
     }
 
@@ -80,24 +68,17 @@ export class ElevatorTravel {
         const config = CAB_POSITIONS[floorId];
 
         this.landings = (level.doors ?? []).filter(
-            door => door.type === 'elevator'
-                && door.operational
+            (door) => door.type === 'elevator' && door.operational
         );
 
-        this.elevator.group.position.set(
-            config.x,
-            config.y,
-            config.z
-        );
+        this.elevator.group.position.set(config.x, config.y, config.z);
 
-        this.elevator.group.rotation.set(
-            0, config.yaw, 0
-        );
+        this.elevator.group.rotation.set(0, config.yaw, 0);
 
         this.elevator.group.visible = true;
         this.elevator.controls.setFloor(floorId, 'idle');
 
-        this.elevator.controls.group.traverse(object => {
+        this.elevator.controls.group.traverse((object) => {
             if (object.userData.kind === 'elevatorButton') {
                 object.userData.interactable = true;
             }
@@ -106,9 +87,7 @@ export class ElevatorTravel {
         this.roofDoorway = level.arrivalDoorway ?? null;
 
         this.player.setColliders(
-            floorId === 9
-                ? level.colliders
-                : [...level.colliders, ...this.colliders]
+            floorId === 9 ? level.colliders : [...level.colliders, ...this.colliders]
         );
 
         if (!this.busy) {
@@ -128,18 +107,11 @@ export class ElevatorTravel {
         this.elevator.group.updateWorldMatrix(true, false);
 
         const local = this.elevator.group.worldToLocal(
-            new THREE.Vector3(
-                this.player.position.x,
-                this.player.groundY,
-                this.player.position.z
-            )
+            new THREE.Vector3(this.player.position.x, this.player.groundY, this.player.position.z)
         );
 
         return (
-            Math.abs(local.x) < 1.85 &&
-            local.z > -1.75 &&
-            local.z < 1.75 &&
-            Math.abs(local.y) < 0.3
+            Math.abs(local.x) < 1.85 && local.z > -1.75 && local.z < 1.75 && Math.abs(local.y) < 0.3
         );
     }
 
@@ -166,10 +138,7 @@ export class ElevatorTravel {
 
         if (!this.enabled || this.busy) return false;
 
-        if (
-            !this.supportedFloors.has(floorId) ||
-            !this.canAccessFloor(floorId)
-        ) {
+        if (!this.supportedFloors.has(floorId) || !this.canAccessFloor(floorId)) {
             this.dialogue.show(
                 ['Nothing happens. The button must be broken.'],
                 'ELEVATOR',
@@ -194,18 +163,11 @@ export class ElevatorTravel {
         this.phase = 'closing';
         this.elapsed = 0;
 
-        this.duration = Math.max(
-            1.5,
-            Math.abs(
-                floorId - this.floorManager.activeId
-            ) * 1.5
-        );
+        this.duration = Math.max(1.5, Math.abs(floorId - this.floorManager.activeId) * 1.5);
 
         this.player.keys = {};
 
-        this.elevator.controls.buttons[
-            `floor${floorId}`
-        ]?.userData.setLit?.(true);
+        this.elevator.controls.buttons[`floor${floorId}`]?.userData.setLit?.(true);
 
         this.elevator.closeDoors();
 
@@ -250,17 +212,13 @@ export class ElevatorTravel {
 
                 this.player.shake?.(0.025, this.duration);
             }
-        }
-
-        else if (this.phase === 'traveling') {
+        } else if (this.phase === 'traveling') {
             this.elapsed += delta;
 
             if (this.elapsed >= this.duration) {
                 this.arrive();
             }
-        }
-
-        else if (this.phase === 'opening') {
+        } else if (this.phase === 'opening') {
             if (this.elevator.doorState === 'open') {
                 this.phase = 'idle';
                 this.destination = null;
@@ -275,15 +233,10 @@ export class ElevatorTravel {
         cab.updateWorldMatrix(true, false);
 
         const localPosition = cab.worldToLocal(
-            new THREE.Vector3(
-                this.player.position.x,
-                this.player.groundY,
-                this.player.position.z
-            )
+            new THREE.Vector3(this.player.position.x, this.player.groundY, this.player.position.z)
         );
 
-        const relativeYaw =
-            this.player.yaw - cab.rotation.y;
+        const relativeYaw = this.player.yaw - cab.rotation.y;
 
         const pitch = this.player.pitch;
 
@@ -302,30 +255,17 @@ export class ElevatorTravel {
         this.player.position.copy(position);
         this.player.groundY = position.y;
 
-        this.player.yaw =
-            relativeYaw + cab.rotation.y;
+        this.player.yaw = relativeYaw + cab.rotation.y;
 
         this.player.pitch = pitch;
 
-        this.player.camera.rotation.set(
-            pitch,
-            this.player.yaw,
-            0
-        );
+        this.player.camera.rotation.set(pitch, this.player.yaw, 0);
 
-        this.player.camera.position.set(
-            position.x,
-            position.y + this.player.eyeHeight,
-            position.z
-        );
+        this.player.camera.position.set(position.x, position.y + this.player.eyeHeight, position.z);
 
-        this.elevator.controls.setFloor(
-            destination, 'idle'
-        );
+        this.elevator.controls.setFloor(destination, 'idle');
 
-        this.elevator.controls.buttons[
-            `floor${destination}`
-        ]?.userData.setLit?.(false);
+        this.elevator.controls.buttons[`floor${destination}`]?.userData.setLit?.(false);
 
         this.phase = 'opening';
         this.elevator.openDoors();

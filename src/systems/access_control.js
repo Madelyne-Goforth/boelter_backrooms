@@ -14,20 +14,14 @@ export class AccessControl {
     }
 
     grantAccess(group) {
-        this.progression.completePuzzle(
-            `${group}_access`
-        );
+        this.progression.completePuzzle(`${group}_access`);
     }
 
     scan(group) {
         const selected = this.inventory.getSelectedItem();
 
         if (selected?.id !== 'bruincard') {
-            this.dialogue.show(
-                ['I should use my BruinCard.'],
-                'YOU',
-                'INSPECT'
-            );
+            this.dialogue.show(['I should use my BruinCard.'], 'YOU', 'INSPECT');
 
             return false;
         }

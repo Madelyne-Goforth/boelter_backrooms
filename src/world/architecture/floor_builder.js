@@ -10,7 +10,7 @@ import {
     addSurface,
     addPolygonSurface,
     addWallWithOpenings,
-    addBaseboard
+    addBaseboard,
 } from './geometry.js';
 
 export class FloorBuilder {
@@ -31,21 +31,21 @@ export class FloorBuilder {
         this.buildDoors();
         this.buildPlanters();
 
-        console.log("Generated colliders:", this.colliders);
+        console.log('Generated colliders:', this.colliders);
         this.group.traverse((obj) => {
-        if (!obj.isMesh) return;
+            if (!obj.isMesh) return;
 
-        const positions = obj.geometry.attributes.position;
+            const positions = obj.geometry.attributes.position;
 
-        if (positions?.array.some(v => !Number.isFinite(v))) {
-            console.error("Invalid mesh:", {
-                name: obj.name,
-                parent: obj.parent?.name,
-                geometry: obj.geometry.parameters,
-                position: obj.position
-            });
-        }
-    });
+            if (positions?.array.some((v) => !Number.isFinite(v))) {
+                console.error('Invalid mesh:', {
+                    name: obj.name,
+                    parent: obj.parent?.name,
+                    geometry: obj.geometry.parameters,
+                    position: obj.position,
+                });
+            }
+        });
     }
 
     buildSurfaces() {
@@ -53,16 +53,11 @@ export class FloorBuilder {
             const options = {
                 material: materials[surface.material] ?? materials.floor,
                 elevation: surface.elevation ?? 0,
-                thickness: surface.thickness ??
-                    this.defaults.surfaceThickness ?? 0.1
+                thickness: surface.thickness ?? this.defaults.surfaceThickness ?? 0.1,
             };
 
             if (surface.points?.length >= 3) {
-                addPolygonSurface(
-                    this.group,
-                    surface.points,
-                    options
-                );
+                addPolygonSurface(this.group, surface.points, options);
             } else {
                 addSurface(this.group, surface, options);
             }
@@ -76,16 +71,14 @@ export class FloorBuilder {
             const options = {
                 material: materials[wall.material] ?? materials.wall,
                 faceMaterials: Object.fromEntries(
-                    Object.entries(wall.faceMaterials ?? {}).map(
-                        ([face, name]) => [
-                            face,
-                            materials[name] ?? materials[wall.material] ?? materials.wall
-                        ]
-                    )
+                    Object.entries(wall.faceMaterials ?? {}).map(([face, name]) => [
+                        face,
+                        materials[name] ?? materials[wall.material] ?? materials.wall,
+                    ])
                 ),
                 height: wall.height ?? this.defaults.wallHeight ?? 3,
                 thickness: wall.thickness ?? this.defaults.wallThickness ?? 0.2,
-                elevation: wall.elevation ?? 0
+                elevation: wall.elevation ?? 0,
             };
 
             // Generate wall geometry and colliders
@@ -99,13 +92,7 @@ export class FloorBuilder {
                     options
                 );
             } else {
-                addWall(
-                    this.group,
-                    this.colliders,
-                    wall.start,
-                    wall.end,
-                    options
-                );
+                addWall(this.group, this.colliders, wall.start, wall.end, options);
             }
 
             // Label newly generated colliders for debugging
@@ -113,7 +100,7 @@ export class FloorBuilder {
                 this.colliders[i].wallId = wall.id ?? wall.name;
             }
             // DO NOT TOUCH
-            if (wall.id === "atrium_upper_a") {
+            if (wall.id === 'atrium_upper_a') {
                 this.colliders.splice(firstCollider);
             }
         }
@@ -126,7 +113,7 @@ export class FloorBuilder {
                 material: materials[board.material] ?? materials.baseboard,
                 height: board.height ?? 0.15,
                 thickness: board.thickness ?? 0.04,
-                elevation: board.elevation ?? 0
+                elevation: board.elevation ?? 0,
             };
             addBaseboard(this.group, board.start, board.end, options);
         }
@@ -134,11 +121,7 @@ export class FloorBuilder {
 
     buildStairs() {
         for (const stair of this.layout.stairs ?? []) {
-            addStairs(
-                this.group,
-                stair,
-                materials[stair.material] ?? materials.concrete
-            );
+            addStairs(this.group, stair, materials[stair.material] ?? materials.concrete);
         }
     }
 
@@ -152,20 +135,15 @@ export class FloorBuilder {
 
         for (const s of this.layout.surfaces ?? []) {
             if (
-                s.type === "ceiling" ||
-                s.id?.includes("ceiling") ||
-                s.id?.includes("roof") ||
+                s.type === 'ceiling' ||
+                s.id?.includes('ceiling') ||
+                s.id?.includes('roof') ||
                 s.points
-            ) continue;
+            )
+                continue;
 
-            if (
-                x >= s.minX && x <= s.maxX &&
-                z >= s.minZ && z <= s.maxZ
-            ) {
-                elevation = Math.max(
-                    elevation,
-                    s.elevation ?? 0
-                );
+            if (x >= s.minX && x <= s.maxX && z >= s.minZ && z <= s.maxZ) {
+                elevation = Math.max(elevation, s.elevation ?? 0);
             }
         }
 
@@ -188,14 +166,12 @@ export class FloorBuilder {
             let config = { ...door };
 
             if (door.wallId != null) {
-                const wall = this.layout.walls.find(
-                    w => w.id === door.wallId
-                );
+                const wall = this.layout.walls.find((w) => w.id === door.wallId);
 
                 const opening = wall?.openings?.[door.openingIndex];
 
                 if (!wall || !opening) {
-                    console.warn("Missing door opening:", door);
+                    console.warn('Missing door opening:', door);
                     continue;
                 }
 
@@ -205,29 +181,21 @@ export class FloorBuilder {
 
                 if (length < 1e-8) continue;
 
-                const pointAt = d => [
-                    wall.start[0] + dx * d / length,
-                    wall.start[1] + dz * d / length
+                const pointAt = (d) => [
+                    wall.start[0] + (dx * d) / length,
+                    wall.start[1] + (dz * d) / length,
                 ];
 
                 config.start = pointAt(opening.offset);
-                config.end = pointAt(
-                    opening.offset + opening.width
-                );
+                config.end = pointAt(opening.offset + opening.width);
 
                 config.height = opening.height;
                 config.elevation = wall.elevation ?? 0;
             }
 
-            const factory = config.type === 'elevator'
-                ? addElevatorLanding
-                : addDoor;
+            const factory = config.type === 'elevator' ? addElevatorLanding : addDoor;
 
-            const object = factory(
-                this.group,
-                this.colliders,
-                config
-            );
+            const object = factory(this.group, this.colliders, config);
 
             if (object) this.doors.push(object);
         }
@@ -235,11 +203,7 @@ export class FloorBuilder {
 
     buildPlanters() {
         for (const planter of this.layout.planters ?? []) {
-            addPlanter(
-                this.group,
-                this.colliders,
-                planter
-            );
+            addPlanter(this.group, this.colliders, planter);
         }
     }
 

@@ -97,5 +97,5 @@ export const behaviors = {
 
     eat(sq, { delta }) {
         sq.faceTarget(sq.lureTarget, delta);
-    }
+    },
 };

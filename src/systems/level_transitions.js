@@ -1,40 +1,25 @@
 import * as THREE from 'three';
 
 export class LevelTransitions {
-    constructor({
-        scene,
-        player,
-        floorManager,
-        progression,
-        floor4,
-        floor5,
-        warped
-    }) {
+    constructor({ scene, player, floorManager, progression, floor4, floor5, warped }) {
         Object.assign(this, {
             scene,
             player,
             floorManager,
-            progression
+            progression,
         });
 
         this.markers = [];
 
         // Temporary interaction at the southeast stair landing.
-        this.addMarker(
-            floor4.group,
-            [-7.15, 1.2, -2.6],
-            'Enter upper stairwell',
-            () => {
-                progression.mazeEntered = true;
-                floorManager.activate('5_warped');
-            }
-        );
+        this.addMarker(floor4.group, [-7.15, 1.2, -2.6], 'Enter upper stairwell', () => {
+            progression.mazeEntered = true;
+            floorManager.activate('5_warped');
+        });
 
         const exit = warped.metadata.exit;
 
-        const point = Array.isArray(exit)
-            ? exit
-            : exit?.position;
+        const point = Array.isArray(exit) ? exit : exit?.position;
 
         if (Array.isArray(point) && point.length === 3) {
             this.addMarker(
@@ -50,36 +35,31 @@ export class LevelTransitions {
             console.warn('Warped maze exit coordinates missing');
         }
 
-        this.addMarker(
-            floor5.group,
-            [-7.15, 1.2, -2.6],
-            'Find the exit',
-            () => {
-                if (!progression.mazeCompleted) return;
+        this.addMarker(floor5.group, [-7.15, 1.2, -2.6], 'Find the exit', () => {
+            if (!progression.mazeCompleted) return;
 
-                // Exterior implementation deliberately deferred.
-                progression.escaped = true;
+            // Exterior implementation deliberately deferred.
+            progression.escaped = true;
 
-                const message = document.createElement('div');
+            const message = document.createElement('div');
 
-                Object.assign(message.style, {
-                    position: 'fixed',
-                    inset: '0',
-                    background: '#080b10',
-                    color: '#eee',
-                    display: 'grid',
-                    placeItems: 'center',
-                    font: '24px monospace',
-                    zIndex: '1000'
-                });
+            Object.assign(message.style, {
+                position: 'fixed',
+                inset: '0',
+                background: '#080b10',
+                color: '#eee',
+                display: 'grid',
+                placeItems: 'center',
+                font: '24px monospace',
+                zIndex: '1000',
+            });
 
-                message.textContent = 'You escaped.';
+            message.textContent = 'You escaped.';
 
-                document.body.appendChild(message);
-                document.exitPointerLock?.();
-                player.keys = {};
-            }
-        );
+            document.body.appendChild(message);
+            document.exitPointerLock?.();
+            player.keys = {};
+        });
     }
 
     addMarker(group, position, label, callback) {
@@ -88,7 +68,7 @@ export class LevelTransitions {
             new THREE.MeshStandardMaterial({
                 color: 0x354a45,
                 emissive: 0x345e49,
-                emissiveIntensity: 0.5
+                emissiveIntensity: 0.5,
             })
         );
 
@@ -98,7 +78,7 @@ export class LevelTransitions {
             kind: 'levelTransition',
             label,
             interactable: true,
-            onInteract: callback
+            onInteract: callback,
         };
 
         group.add(marker);
@@ -107,13 +87,12 @@ export class LevelTransitions {
 
     update() {
         const finalMarker = this.markers.find(
-            marker => marker.userData.label === 'Find the exit'
+            (marker) => marker.userData.label === 'Find the exit'
         );
 
         if (finalMarker) {
             finalMarker.visible = this.progression.mazeCompleted;
-            finalMarker.userData.interactable =
-                this.progression.mazeCompleted;
+            finalMarker.userData.interactable = this.progression.mazeCompleted;
         }
     }
 }

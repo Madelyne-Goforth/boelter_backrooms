@@ -20,7 +20,7 @@ export class SeasLab {
             white: this.mat(0xe3e2db),
             cabinet: this.mat(0x818784),
             wall: this.mat(0xbcbdb5),
-            paper: this.mat(0xf1eee3)
+            paper: this.mat(0xf1eee3),
         };
 
         this.build();
@@ -29,17 +29,13 @@ export class SeasLab {
 
     mat(color) {
         return new THREE.MeshStandardMaterial({
-            color, roughness: 0.8
+            color,
+            roughness: 0.8,
         });
     }
 
-    box(x, y, z, w, h, d, material,
-        solid = false, parent = this.group) {
-
-        const mesh = new THREE.Mesh(
-            new THREE.BoxGeometry(w, h, d),
-            material
-        );
+    box(x, y, z, w, h, d, material, solid = false, parent = this.group) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
 
         mesh.position.set(x, y, z);
         parent.add(mesh);
@@ -47,15 +43,11 @@ export class SeasLab {
         if (solid) {
             this.floor.colliders.push({
                 box: new THREE.Box3(
-                    new THREE.Vector3(
-                        x-w/2, y-h/2, z-d/2
-                    ),
-                    new THREE.Vector3(
-                        x+w/2, y+h/2, z+d/2
-                    )
+                    new THREE.Vector3(x - w / 2, y - h / 2, z - d / 2),
+                    new THREE.Vector3(x + w / 2, y + h / 2, z + d / 2)
                 ),
                 solid: true,
-                owner: this.floor.group
+                owner: this.floor.group,
             });
         }
 
@@ -63,26 +55,21 @@ export class SeasLab {
     }
 
     desk(x, z, w = 2.5, d = 0.8) {
-        this.box(
-            x, 0.76, z, w, 0.06, d, this.m.desk
-        );
+        this.box(x, 0.76, z, w, 0.06, d, this.m.desk);
 
-        for (const dx of [-w/2+0.07, w/2-0.07]) {
-            for (const dz of [-d/2+0.07, d/2-0.07]) {
-                this.box(
-                    x+dx, 0.36, z+dz,
-                    0.055, 0.72, 0.055, this.m.metal
-                );
+        for (const dx of [-w / 2 + 0.07, w / 2 - 0.07]) {
+            for (const dz of [-d / 2 + 0.07, d / 2 - 0.07]) {
+                this.box(x + dx, 0.36, z + dz, 0.055, 0.72, 0.055, this.m.metal);
             }
         }
 
         this.floor.colliders.push({
             box: new THREE.Box3(
-                new THREE.Vector3(x-w/2, 0, z-d/2),
-                new THREE.Vector3(x+w/2, 0.79, z+d/2)
+                new THREE.Vector3(x - w / 2, 0, z - d / 2),
+                new THREE.Vector3(x + w / 2, 0.79, z + d / 2)
             ),
             solid: true,
-            owner: this.floor.group
+            owner: this.floor.group,
         });
     }
 
@@ -112,10 +99,13 @@ export class SeasLab {
         ctx.font = '19px Arial';
 
         ctx.fillText(
-            mode === 'student' ? 'Student username' :
-            mode === 'staff' ? 'Staff username' :
-            'Administrator',
-            320, 204
+            mode === 'student'
+                ? 'Student username'
+                : mode === 'staff'
+                  ? 'Staff username'
+                  : 'Administrator',
+            320,
+            204
         );
 
         ctx.fillText('Password', 320, 261);
@@ -130,13 +120,10 @@ export class SeasLab {
         return new THREE.MeshBasicMaterial({ map: texture });
     }
 
-    computer(x, y, z, parent = this.group,
-        mode = 'admin', yaw = 0) {
-
+    computer(x, y, z, parent = this.group, mode = 'admin', yaw = 0) {
         const pc = new THREE.Group();
 
-        const part = (x, y, z, w, h, d, mat) =>
-            this.box(x, y, z, w, h, d, mat, false, pc);
+        const part = (x, y, z, w, h, d, mat) => this.box(x, y, z, w, h, d, mat, false, pc);
 
         // Dell-style monitor and stand.
         part(0, 0.35, 0.14, 0.57, 0.36, 0.055, this.m.black);
@@ -158,9 +145,13 @@ export class SeasLab {
         for (let row = 0; row < 4; row++) {
             for (let col = 0; col < 12; col++) {
                 part(
-                    -0.18+col*0.032, 0.043,
-                    -0.24+row*0.032,
-                    0.026, 0.008, 0.026, this.m.gray
+                    -0.18 + col * 0.032,
+                    0.043,
+                    -0.24 + row * 0.032,
+                    0.026,
+                    0.008,
+                    0.026,
+                    this.m.gray
                 );
             }
         }
@@ -171,22 +162,23 @@ export class SeasLab {
         part(0.43, 0.19, 0.12, 0.17, 0.38, 0.32, this.m.black);
 
         for (let i = 0; i < 6; i++) {
-            part(
-                0.43, 0.07+i*0.025, -0.043,
-                0.12, 0.008, 0.004, this.m.gray
-            );
+            part(0.43, 0.07 + i * 0.025, -0.043, 0.12, 0.008, 0.004, this.m.gray);
         }
 
         part(
-            0.43, 0.33, -0.043,
-            0.014, 0.014, 0.005,
+            0.43,
+            0.33,
+            -0.043,
+            0.014,
+            0.014,
+            0.005,
             new THREE.MeshBasicMaterial({ color: 0x79bbdd })
         );
 
         pc.position.set(x, y, z);
         pc.rotation.y = yaw;
 
-        pc.traverse(obj => {
+        pc.traverse((obj) => {
             if (!obj.isMesh) return;
 
             obj.userData = {
@@ -194,7 +186,7 @@ export class SeasLab {
                 kind: 'workstation',
                 id: 'campus_' + mode + '_computer',
                 label: 'Use computer',
-                onInteract: () => this.workstation.open(mode)
+                onInteract: () => this.workstation.open(mode),
             };
         });
 
@@ -203,11 +195,15 @@ export class SeasLab {
     }
 
     chair(x, z, yaw = 0) {
-        this.chairs.push(new RollingChair({
-            floor: this.floor,
-            player: this.player,
-            x, z, yaw
-        }));
+        this.chairs.push(
+            new RollingChair({
+                floor: this.floor,
+                player: this.player,
+                x,
+                z,
+                yaw,
+            })
+        );
     }
 
     build() {
@@ -225,16 +221,9 @@ export class SeasLab {
                 this.desk(x, z, 2.4);
 
                 for (const dx of [-0.6, 0.6]) {
-                    this.computer(
-                        x+dx, 0.79, z,
-                        this.group, 'student', yaw
-                    );
+                    this.computer(x + dx, 0.79, z, this.group, 'student', yaw);
 
-                    this.chair(
-                        x+dx,
-                        z+(north ? 0.95 : -0.95),
-                        yaw
-                    );
+                    this.chair(x + dx, z + (north ? 0.95 : -0.95), yaw);
                 }
             }
         }
@@ -242,100 +231,65 @@ export class SeasLab {
         // Permanent supervisor desk.
         this.desk(-2.25, -31.05, 2.5, 1.05);
 
-        this.computer(
-            -2.4, 0.79, -31.05,
-            this.group, 'staff'
-        );
+        this.computer(-2.4, 0.79, -31.05, this.group, 'staff');
 
         this.chair(-2.25, -32.25);
 
         // Filing drawers.
-        this.box(
-            -3.05, 0.36, -31.05,
-            0.55, 0.72, 0.65, this.m.cabinet
-        );
+        this.box(-3.05, 0.36, -31.05, 0.55, 0.72, 0.65, this.m.cabinet);
 
         for (let i = 0; i < 3; i++) {
-            this.box(
-                -3.05, 0.14+i*0.22, -31.39,
-                0.49, 0.19, 0.035, this.m.gray
-            );
+            this.box(-3.05, 0.14 + i * 0.22, -31.39, 0.49, 0.19, 0.035, this.m.gray);
 
-            this.box(
-                -3.05, 0.16+i*0.22, -31.42,
-                0.13, 0.025, 0.035, this.m.black
-            );
+            this.box(-3.05, 0.16 + i * 0.22, -31.42, 0.13, 0.025, 0.035, this.m.black);
         }
 
         // Abandoned paperwork.
-        this.box(
-            -1.35, 0.8, -31.25,
-            0.25, 0.015, 0.3, this.m.paper
-        );
+        this.box(-1.35, 0.8, -31.25, 0.25, 0.015, 0.3, this.m.paper);
 
         // Printer station.
         this.desk(-2.4, -35.15, 2.1);
 
-        this.box(
-            -2.4, 0.98, -35.15,
-            0.58, 0.38, 0.46, this.m.white
-        );
+        this.box(-2.4, 0.98, -35.15, 0.58, 0.38, 0.46, this.m.white);
 
-        this.box(
-            -2.4, 0.96, -34.91,
-            0.43, 0.07, 0.025, this.m.black
-        );
+        this.box(-2.4, 0.96, -34.91, 0.43, 0.07, 0.025, this.m.black);
 
         // Locked equipment cabinet.
-        const locker = this.box(
-            -3.4, 1.05, -33.65,
-            0.65, 2.1, 0.9, this.m.cabinet, true
-        );
+        const locker = this.box(-3.4, 1.05, -33.65, 0.65, 2.1, 0.9, this.m.cabinet, true);
 
         locker.userData = {
             interactable: true,
             id: 'seas_storage_locker',
             label: 'Inspect storage locker',
             onInteract: () => {
-                const {inventory, progression, accessControl} = this.workstation;
+                const { inventory, progression, accessControl } = this.workstation;
                 if (progression.isCompleted('axe_collected')) return;
                 if (!inventory.hasItem('seas_storage_key')) {
                     accessControl.dialogue.show(['Locked. It needs a key.'], 'LOCKER', 'INSPECT');
                     return;
                 }
-                if (inventory.addItem({id:'axe',name:'Axe',type:'tool'})) {
+                if (inventory.addItem({ id: 'axe', name: 'Axe', type: 'tool' })) {
                     inventory.removeItemById('seas_storage_key');
                     progression.completePuzzle('axe_collected');
                     locker.material = this.m.gray;
                     accessControl.dialogue.show(['You found an axe inside.'], 'LOCKER', 'INSPECT');
                 }
-            }
+            },
         };
 
-        this.box(
-            -3.04, 1.05, -33.4,
-            0.07, 0.22, 0.06, this.m.black
-        );
+        this.box(-3.04, 1.05, -33.4, 0.07, 0.22, 0.06, this.m.black);
 
         // Fluorescent fixtures.
         const diffuser = new THREE.MeshBasicMaterial({
-            color: 0xe1e8e7
+            color: 0xe1e8e7,
         });
 
         for (const x of [-2, 2, 6, 10, 14]) {
-            this.box(
-                x, 3.77, -33,
-                2.1, 0.1, 0.32, this.m.metal
-            );
+            this.box(x, 3.77, -33, 2.1, 0.1, 0.32, this.m.metal);
 
-            this.box(
-                x, 3.69, -33,
-                2, 0.045, 0.26, diffuser
-            );
+            this.box(x, 3.69, -33, 2, 0.045, 0.26, diffuser);
 
-            const light = new THREE.PointLight(
-                0xe3edff, 13, 8, 2
-            );
+            const light = new THREE.PointLight(0xe3edff, 13, 8, 2);
 
             light.position.set(x, 3.4, -33);
             this.group.add(light);
