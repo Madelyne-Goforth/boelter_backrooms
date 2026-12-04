@@ -2,17 +2,21 @@ import * as THREE from 'three';
 import { addRoofChair } from '../roof_chair.js';
 import { makeInteractable } from '../interactable.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
+import { addStairs, getStairElevation } from '../architecture/stairs.js';
 
 export class RoofLevel {
-  constructor({ dialogue, elevator, player, doorModel, inventory }) {
+  constructor({ dialogue, elevator, player, doorModel, inventory, onStairsExit }) {
     this.doorModel = doorModel;
     this.dialogue = dialogue;
     this.arrivalElevator = elevator;
     this.player = player;
+    this.inventory = inventory;
+    this.onStairsExit = onStairsExit;
     this.group = new THREE.Group();
     this.group.visible = false;
     this.colliders = [];
     this.entryDoorState = 'closed';
+    this.entryDoorUnlocked = false;
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(160, 160),
@@ -94,6 +98,48 @@ export class RoofLevel {
     this.group.add(officeChair);
     this.colliders.push({
       box: new THREE.Box3().setFromObject(officeChair),
+      solid: true
+    });
+
+    const deskX = -5.10;
+    const deskZ = 0.92;
+
+    const deskWood = new THREE.MeshStandardMaterial({
+      color: 0x8b6547,
+      roughness: 0.72
+    });
+
+    const deskMetal = new THREE.MeshStandardMaterial({
+      color: 0x3b4146,
+      roughness: 0.5,
+      metalness: 0.4
+    });
+
+    this.addBox([0.66, 0.06, 1.30], [deskX, 0.77, deskZ], deskWood, true);
+
+    for (const xOffset of [-0.27, 0.27]) {
+      for (const zOffset of [-0.57, 0.57]) {
+        this.addBox(
+          [0.06, 0.74, 0.06],
+          [deskX + xOffset, 0.37, deskZ + zOffset],
+          deskMetal,
+          true
+        );
+      }
+    }
+
+    const deskChair = officeChair.clone(true);
+    deskChair.position.set(-6.00, 0, deskZ);
+
+    const doorYaw = Math.atan2(
+      -2.25 - deskChair.position.x,
+      1.65 - deskChair.position.z
+    );
+    deskChair.rotation.set(0, doorYaw, 0);
+
+    this.group.add(deskChair);
+    this.colliders.push({
+      box: new THREE.Box3().setFromObject(deskChair),
       solid: true
     });
 
@@ -264,6 +310,28 @@ export class RoofLevel {
     officeLight.position.set(officeX, height - 0.5, officeZ);
     this.group.add(officeLight);
 
+    const exerciseMap = new THREE.TextureLoader().load(
+      import.meta.env.BASE_URL + 'textures/exercise.jpg'
+    );
+    exerciseMap.colorSpace = THREE.SRGBColorSpace;
+
+    const boardX = -5.89;
+    const boardY = 1.35;
+
+    this.addBox(
+      [1.14, 0.80, 0.036],
+      [boardX, boardY, officeFront - 0.10],
+      new THREE.MeshStandardMaterial({ color: 0x70777d, roughness: 0.45 })
+    );
+
+    const boardFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.08, 0.74),
+      new THREE.MeshStandardMaterial({ map: exerciseMap, roughness: 0.8 })
+    );
+    boardFace.position.set(boardX, boardY, officeFront - 0.12);
+    boardFace.rotation.y = Math.PI;
+    this.group.add(boardFace);
+
     wallAcross(restroomWall, outerRight, back);
     wallAcross(restroomWall, outerRight, middle);
     wallAlong(back, middle, outerRight);
@@ -387,6 +455,7 @@ export class RoofLevel {
       player.position.set(landing.x, climb.floorY, landing.z);
       player.groundY = climb.floorY;
       player.eyeHeight = landing.y - climb.floorY;
+      player.posture = 'standing';
       this.climbingWindow = false;
     }
   }
@@ -685,10 +754,13 @@ export class RoofLevel {
     for (const side of [-1, 1]) {
       const wallX = side * (hallHalfWidth + 0.08);
       const fillerX = side * (halfDoor + sideWidth / 2);
-      this.addBox([0.16, 2.8, length], [wallX, 1.4, centerZ], entrywayMaterial, true);
+      if (side === -1) {
+        this.addBox([0.16, 2.8, length], [wallX, 1.4, centerZ], entrywayMaterial, true);
+      }
       this.addBox([sideWidth, 2.8, 0.16], [fillerX, 1.4, doorZ], entrywayMaterial, true);
       this.addBox([0.06, 2.16, 0.2], [side * 0.53, 1.08, doorZ], trim);
     }
+    this.addExitStairs(doorZ, cabFrontZ, hallHalfWidth, entrywayMaterial);
 
     this.addBox([1, 0.7, 0.16], [0, 2.45, doorZ], entrywayMaterial);
     this.addBox([1.12, 0.06, 0.2], [0, 2.13, doorZ], trim);
@@ -714,22 +786,91 @@ export class RoofLevel {
     });
   }
 
+  addExitStairs(doorZ, cabFrontZ, hallHalfWidth, material) {
+    const centerZ = (doorZ + cabFrontZ) / 2;
+    const halfWidth = 0.8;
+    const startX = hallHalfWidth;
+    const endX = startX + 2.4;
+    const backX = endX + 0.9;
+    const landingY = -0.96;
+    const stairWidth = halfWidth * 2;
+    const wallX = hallHalfWidth + 0.08;
+
+    for (const [from, to] of [[doorZ, centerZ - halfWidth], [centerZ + halfWidth, cabFrontZ]]) {
+      this.addBox([0.16, 2.8, to - from], [wallX, 1.4, (from + to) / 2], material, true);
+    }
+
+    const length = backX - startX;
+    const centerX = (startX + backX) / 2;
+    const wallHeight = 2.8 - landingY;
+    const wallY = (2.8 + landingY) / 2;
+
+    for (const side of [-1, 1]) {
+      const z = centerZ + side * (halfWidth + 0.08);
+      this.addBox([length, wallHeight, 0.16], [centerX, wallY, z], material, true);
+    }
+
+    this.addBox([0.16, wallHeight, stairWidth + 0.32], [backX, wallY, centerZ], material, true);
+    this.addBox([length, 0.16, stairWidth + 0.32], [centerX, 2.85, centerZ], material);
+    this.addBox([backX - endX, 0.2, stairWidth], [(endX + backX) / 2, landingY - 0.1, centerZ], material);
+
+    this.exitStairs = {
+      id: 'roof-exit-stairs',
+      start: [startX, centerZ],
+      end: [endX, centerZ],
+      width: stairWidth,
+      startElevation: 0,
+      endElevation: landingY,
+      steps: 6
+    };
+    addStairs(this.group, this.exitStairs, material);
+
+    const light = new THREE.PointLight(0xe9d7b8, 10, 5);
+    light.position.set(endX, 2.25, centerZ);
+    this.group.add(light);
+  }
+
+  updateExitStairs() {
+    const { x, z } = this.player.position;
+    const stairs = this.exitStairs;
+    const onLanding = x >= stairs.end[0] && Math.abs(z - stairs.end[1]) < stairs.width / 2;
+    const elevation = onLanding ? stairs.endElevation : getStairElevation(stairs, x, z);
+
+    if (elevation !== null || this.player.groundY < 0) {
+      this.player.groundY = elevation ?? 0;
+      this.player.position.y = this.player.groundY;
+      this.player.camera.position.y = this.player.groundY + this.player.eyeHeight;
+    }
+
+    if (onLanding && this.entryDoorUnlocked && x >= stairs.end[0] + 0.3) {
+      this.onStairsExit();
+    }
+  }
+
   start() {
       this.group.visible = true;
   }
 
   useEntryDoor() {
-    if (this.entryDoorState === 'closed') {
-      this.entryDoorState = 'opening';
-      this.entryDoor.userData.label = 'Opening roof door';
-    } else if (this.entryDoorState === 'locked') {
+  if (this.entryDoorState === 'locked') {
+    if (!this.inventory.hasItem('roof-key')) {
       this.dialogue.show(
         ['The door locked behind me. I need to find a key.'],
         'ROOF',
         'INSPECT'
       );
+      return;
     }
+
+    this.entryDoorUnlocked = true;
+    this.inventory.removeItemById('roof-key');
+  } else if (this.entryDoorState !== 'closed') {
+    return;
   }
+
+  this.entryDoorState = 'opening';
+  this.entryDoor.userData.label = 'Opening roof door';
+}
 
   update(delta) {
     this.updateWindowClimb(delta);
@@ -770,7 +911,7 @@ export class RoofLevel {
     const clearOfDoor = this.player.position.z <
       this.entryDoorZ - this.player.radius - 0.15;
 
-    if (this.entryDoorState === 'open' && clearOfDoor) {
+    if (this.entryDoorState === 'open' && clearOfDoor && !this.entryDoorUnlocked) {
       this.entryDoorState = 'closing';
       this.entryDoorway.solid = true;
       this.entryDoor.userData.label = 'Roof door is closing';
@@ -786,6 +927,8 @@ export class RoofLevel {
         this.entryDoor.userData.label = 'Try locked roof door';
       }
     }
+
+    this.updateExitStairs();
   }
 
   addCollider(minX, maxX, minZ, maxZ) {

@@ -35,7 +35,7 @@ const DEV_MODE = true;
 const DEV_PREVIEW_FLOOR = 5;
 
 const DEV_SKIP_TO_FLOOR2 = false;
-const DEV_SKIP_TO_ROOF = false;
+const DEV_SKIP_TO_ROOF = true;
 
 
 
@@ -191,7 +191,18 @@ const roof = new RoofLevel({
   elevator,
   player,
   doorModel: floor.lab.pivot,
-  inventory
+  inventory,
+  onStairsExit: () => {
+    if (!floorManager.activate(5)) return;
+
+    const stairDoor = floor5.doors.find(door => door.id === 'se_stair_door');
+    stairDoor?.openFromStairwell();
+
+    player.position.set(-5.5, 0, 1.6);
+    player.yaw = Math.PI;
+    camera.rotation.set(0, Math.PI, 0);
+    camera.position.set(player.position.x, player.groundY + player.eyeHeight, player.position.z);
+  }
 });
 scene.add(roof.group);
 
@@ -506,6 +517,8 @@ floorManager.register(9, {
   group: roof.group,
 
   activate() {
+    elevatorWorkings.shaft.visible = false;
+    elevatorWorkings.escapeLanding.visible = false;
     roof.group.visible = true;
     roof.start();
 

@@ -254,8 +254,10 @@ export function addWall(
     // same collision geometry as before
     geometry.computeBoundingBox();
 
-    const box = geometry.boundingBox.clone()
-        .applyMatrix4(mesh.matrix);
+    const box = geometry.boundingBox.clone().applyMatrix4(mesh.matrix);
+    box.min.y = elevation;
+    box.max.y = elevation + height;
+    
 
     const collider = {
         box,

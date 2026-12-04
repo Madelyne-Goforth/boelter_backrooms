@@ -186,6 +186,11 @@ export function addDoor(group, colliders, door) {
             if (glass) open = !open;
         },
 
+        openFromStairwell() {
+            open = true;
+            this.update(1);
+        },
+
         update(delta) {
             const target = open ? Math.PI / 2 : 0;
 
