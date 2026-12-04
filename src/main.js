@@ -543,6 +543,18 @@ floorManager.register(9, {
 
 // start with og elevator sequence
 if (DEV_MODE) {
+    // Hide the original elevator sequence.
+    elevatorWorkings.shaft.visible = false;
+    elevatorWorkings.escapeLanding.visible = false;
+    elevatorLevel.objects.visible = false;
+
+  if (elevatorWorkings.hint) {
+      elevatorWorkings.hint.textContent =
+          `Floor ${DEV_PREVIEW_FLOOR}; explore the building.`;
+
+      elevatorWorkings.hint.hidden = false;
+  }
+
     floorManager.activate(DEV_PREVIEW_FLOOR);
 } else {
     floorManager.activate(2);

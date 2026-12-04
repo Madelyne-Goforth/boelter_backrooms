@@ -98,7 +98,7 @@ export function addElevatorLanding(group, colliders, door) {
         0.065,
         -leafWidth / 2,
         doorHeight / 2,
-        -0.07 * hallSide,
+        -0.18 * hallSide,
         steel
     );
 
@@ -108,18 +108,18 @@ export function addElevatorLanding(group, colliders, door) {
         0.065,
         leafWidth / 2,
         doorHeight / 2,
-        -0.07 * hallSide,
+        -0.18 * hallSide,
         steel
     );
 
-    // Threshold and tracks
+    // Threshold bridging the recessed cab and hallway
     box(
         openingWidth,
         0.025,
-        0.32,
+        0.75,
         0,
         0.0125,
-        0,
+        -0.25 * hallSide,
         frame
     );
 
