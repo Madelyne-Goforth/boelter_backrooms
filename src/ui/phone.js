@@ -41,19 +41,14 @@ export class Phone {
     // Cached emails for the story
     this.emails = [
       {
-        sender: 'BruinLearn',
-        subject: 'Upcoming Assignment',
-        body: 'Reminder: your Computer Graphics project is due soon.'
+        sender: 'CS174A Course Staff',
+        subject: 'CS174A — Final Demo Reminder',
+        body: 'Hi everyone! A reminder that our final project demos will take place in our usual classroom, Boelter Hall 5249. Please have your projects ready to present. See you there!'
       },
       {
         sender: 'UCLA Facilities',
         subject: 'Elevator Maintenance',
         body: 'Some elevator services may be unavailable during evening maintenance.'
-      },
-      {
-        sender: 'Unknown Sender',
-        subject: 'Regarding Your Current Location',
-        body: 'Do not trust the floor indicator.'
       }
     ];
 

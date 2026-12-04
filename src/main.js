@@ -308,6 +308,8 @@ const phone = new Phone(
 );
 
 
+squirrelPuzzle.phone = phone;
+
 // lighting
 const ambientLight = new THREE.AmbientLight(
   0xffffff,

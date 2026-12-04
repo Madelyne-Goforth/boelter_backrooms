@@ -75,6 +75,66 @@ export class Floor2 {
 this.squirrel.group.rotation.y = Math.PI / 2;
 this.group.add(this.squirrel.group);
 
+// Localized darkness enclosure behind courtyard overlook.
+const overlookDarkness = new THREE.Group();
+overlookDarkness.name = 'courtyard_overlook_darkness';
+
+const darknessMaterial = new THREE.MeshBasicMaterial({
+    color: 0x000000,
+    side: THREE.DoubleSide,
+    fog: false
+});
+
+const addDarkPanel = (width, height, position, rotation) => {
+    const panel = new THREE.Mesh(
+        new THREE.PlaneGeometry(width, height),
+        darknessMaterial
+    );
+
+    panel.position.set(...position);
+    panel.rotation.set(...rotation);
+
+    overlookDarkness.add(panel);
+};
+
+// Back wall
+addDarkPanel(
+    11, 30,
+    [-39, 2, -16.5],
+    [0, Math.PI / 2, 0]
+);
+
+// North side
+addDarkPanel(
+    5, 30,
+    [-36.5, 2, -22],
+    [0, 0, 0]
+);
+
+// South side
+addDarkPanel(
+    5, 30,
+    [-36.5, 2, -11],
+    [0, 0, 0]
+);
+
+// Ceiling
+addDarkPanel(
+    5, 11,
+    [-36.5, 17, -16.5],
+    [Math.PI / 2, 0, 0]
+);
+
+// Bottom
+addDarkPanel(
+    5, 11,
+    [-36.5, -13, -16.5],
+    [Math.PI / 2, 0, 0]
+);
+
+this.group.add(overlookDarkness);
+
+
 this.colliders = this.builder.colliders;
 for (const collider of this.colliders) {
     collider.owner = this.group;

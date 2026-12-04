@@ -162,12 +162,16 @@ export class ElevatorTravel {
     }
 
     request(floorId) {
-        if (!this.enabled || this.busy) return false;
-        if (!this.isInsideCab()) return false;
+        console.log('[Elevator request]', floorId);
 
-        if (!this.supportedFloors.has(floorId)) {
+        if (!this.enabled || this.busy) return false;
+
+        if (
+            !this.supportedFloors.has(floorId) ||
+            !this.canAccessFloor(floorId)
+        ) {
             this.dialogue.show(
-                ['This floor is currently unavailable.'],
+                ['Nothing happens. The button must be broken.'],
                 'ELEVATOR',
                 'SYSTEM'
             );
@@ -175,21 +179,7 @@ export class ElevatorTravel {
             return false;
         }
 
-        if (
-            !this.supportedFloors.has(floorId) ||
-            !this.canAccessFloor(floorId)
-        ) {
-            this.dialogue.show(
-                [
-                    'Nothing happens.',
-                    'The button must be broken.'
-                ],
-                'ELEVATOR',
-                'INSPECT'
-            );
-
-            return false;
-        }
+        if (!this.isInsideCab()) return false;
 
         if (floorId === this.floorManager.activeId) {
             this.elevator.openDoors();
