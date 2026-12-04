@@ -42,6 +42,8 @@ export class HeldAxe {
         head.position.set(0, 0.24, -0.018);
         head.rotation.y = Math.PI;
         this.root.add(head);
+        handle.position.y += 0.27;
+        head.position.y += 0.27;
         this.root.traverse((object) => {
             if (object.isMesh) {
                 object.renderOrder = 1000;
@@ -77,12 +79,17 @@ export class HeldAxe {
         this.elapsed = Math.min(this.duration, this.elapsed + delta);
         const t = this.elapsed / this.duration;
         const swing = Math.sin(Math.PI * t);
-        this.root.position.set(
-            0.34 - 0.48 * swing,
-            -0.32 + bob + 0.12 * swing,
-            -0.65 - 0.12 * swing
+        const windup = Math.sin(Math.PI * Math.min(t / 0.24, 1)) * (t < 0.24 ? 1 : 0);
+        const strike = t < 0.24 ? 0 : Math.sin((Math.PI * (t - 0.24)) / 0.76);
+        this.root.rotation.set(-0.18 + 0.35 * windup - 1.25 * strike, -0.25, 0.35 + 0.28 * strike);
+        const gripOffset = new THREE.Vector3(0, 0.27, 0).applyEuler(
+            new THREE.Euler(-0.18, -0.25, 0.35)
         );
-        this.root.rotation.set(-0.18 - 0.65 * swing, -0.25 + 0.8 * swing, 0.35 - 1.6 * swing);
+        this.root.position.set(
+            0.34 - gripOffset.x - 0.1 * strike,
+            -0.32 + bob - gripOffset.y + 0.05 * strike,
+            -0.65 - gripOffset.z - 0.12 * strike
+        );
         if (!this.hitSent && t >= 0.42 && t < 1) {
             this.hitSent = true;
             this.ray.setFromCamera(new THREE.Vector2(0, 0), this.camera);

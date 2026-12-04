@@ -174,11 +174,7 @@ const roof = new RoofLevel({
     doorModel: floor.lab.pivot,
     inventory,
     onStairsExit: () => {
-        if (!progression.mazeCompleted) {
-            dialogue.show(['The stairwell is blocked. Use the elevator.'], 'STAIRWELL', 'SYSTEM');
-            return;
-        }
-        floorManager.activate(5);
+        transitions.enter(9);
     },
 });
 scene.add(roof.group);
@@ -413,8 +409,8 @@ function registerGeneratedFloor(id, level) {
 
             scene.background.set(0x10141c);
             scene.environment = elevatorEnvironment;
-            scene.environmentIntensity = 1;
-            ambientLight.intensity = 1.5;
+            scene.environmentIntensity = id === '5_warped' ? 0.12 : 1;
+            ambientLight.intensity = id === '5_warped' ? 0.18 : 1.5;
 
             player.keys = {};
 
@@ -538,6 +534,13 @@ elevatorTravel.onBeforeTravel = (destination) => {
 };
 
 const transitions = new LevelTransitions({
+    dialogue,
+    accessControl,
+    elevatorTravel,
+    elevator,
+    ambientLight,
+    floor2: floor,
+    roof,
     scene,
     player,
     floorManager,

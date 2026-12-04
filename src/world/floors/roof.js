@@ -276,31 +276,39 @@ export class RoofLevel {
                 else this.dialogue.show(['Use the BruinCard reader.'], 'DOOR', 'SYSTEM');
             },
         });
-        const reader = this.addBox(
-            [0.05, 0.16, 0.1],
-            [officeWall + 0.13, 1.15, 2.35],
-            new THREE.MeshStandardMaterial({ color: 0x25282b })
+        const reader = new THREE.Group();
+        reader.position.set(officeWall + 0.13, 1.15, 2.35);
+        reader.rotation.y = Math.PI / 2;
+        const housing = new THREE.Mesh(
+            new THREE.BoxGeometry(0.085, 0.15, 0.035),
+            new THREE.MeshStandardMaterial({ color: 0x090909, roughness: 0.65 })
         );
-        const ledMaterial = new THREE.MeshBasicMaterial({ color: 0x777777 });
-        const led = this.addBox(
-            [0.012, 0.025, 0.04],
-            [officeWall + 0.162, 1.19, 2.35],
-            ledMaterial
+        const led = new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.012, 0.005),
+            new THREE.MeshStandardMaterial({ color: 0x444444, emissive: 0x000000 })
         );
+        led.position.set(0.026, 0.052, 0.02);
+        reader.add(housing, led);
+        this.group.add(reader);
+        frontOffice.readerLight = led;
+        frontOffice.readerUntil = 0;
         const scanOffice = () => {
             if (this.player.position.x < officeWall) return;
             const accepted = this.accessControl?.scan('professor_office') ?? false;
-            ledMaterial.color.setHex(accepted ? 0x33ff66 : 0xff3333);
-            setTimeout(() => ledMaterial.color.setHex(0x777777), 700);
+            const color = accepted ? 0x33ff66 : 0xff3333;
+            led.material.color.setHex(color);
+            led.material.emissive.setHex(color);
+            frontOffice.readerUntil = performance.now() + 1200;
             if (accepted) openOffice();
         };
-        for (const mesh of [reader, led])
+        for (const mesh of [housing, led]) {
             makeInteractable(mesh, {
                 kind: 'cardReader',
                 id: 'roof-office-reader',
                 label: 'Scan BruinCard',
                 onInteract: scanOffice,
             });
+        }
 
         const windowLeft = -5.25;
         const windowRight = -3.75;
@@ -917,6 +925,17 @@ export class RoofLevel {
         const rotationStep = 3 * delta;
 
         const office = this.officeDoor;
+        if (office?.readerLight) {
+            const material = office.readerLight.material;
+            const remaining = office.readerUntil - performance.now();
+            if (remaining > 0) {
+                material.emissiveIntensity = Math.floor(remaining / 125) % 2 ? 2.5 : 0.1;
+            } else {
+                material.color.setHex(0x444444);
+                material.emissive.setHex(0x000000);
+                material.emissiveIntensity = 0;
+            }
+        }
         if (office?.opening) {
             office.door.rotation.y = Math.max(
                 office.targetAngle,

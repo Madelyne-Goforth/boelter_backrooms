@@ -265,7 +265,7 @@ export class Phone {
             if (this.duoRequest !== request) return;
             this.duoRequest = null;
             request.respond(approved && Date.now() < request.expires);
-            this.close();
+            this.showDuo();
         };
         this.body.querySelector('#duo-approve')?.addEventListener('click', () => respond(true));
         this.body.querySelector('#duo-deny')?.addEventListener('click', () => respond(false));

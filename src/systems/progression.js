@@ -23,7 +23,7 @@ export class Progression {
 
     canAccessFloor(id) {
         if (id === 5) {
-            return !this.leftStartingFloor;
+            return !this.leftStartingFloor || this.mazeCompleted;
         }
 
         return [2, 4, 9].includes(id);

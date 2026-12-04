@@ -314,7 +314,7 @@ export class Workstation {
                 border:1px solid #ddd
             ">
                 <small>INTERNAL MEMORANDUM</small>
-                <h3>Storage locker — spare key</h3>
+                <h3>Storage Locker Spare Key</h3>
                 <p>${this.maintenanceNote}</p>
                 <p>— Laboratory staff</p>
             </div>
@@ -326,7 +326,7 @@ export class Workstation {
         );
 
         this.bind('save', () => {
-            const title = 'Storage locker — spare key';
+            const title = 'Storage Locker Spare Key';
 
             if (!this.phone.notes.some((n) => n.title === title)) {
                 this.phone.notes.push({
@@ -342,16 +342,32 @@ export class Workstation {
     }
 
     openDuoPhone() {
-        if (!this.isOpen || this.phone.isOpen) return;
-        this.overlay.style.display = 'none';
-        this.phone.resumeWorkstation = () => {
-            if (this.isOpen) this.overlay.style.display = 'flex';
-        };
+        if (!this.isOpen) return;
+        const container = this.phone.container;
+        if (!this.phone.resumeWorkstation) {
+            const previous = container.getAttribute('style');
+            const panelStyle = this.panel.getAttribute('style');
+            this.phone.resumeWorkstation = () => {
+                if (previous === null) container.removeAttribute('style');
+                else container.setAttribute('style', previous);
+                if (panelStyle === null) this.panel.removeAttribute('style');
+                else this.panel.setAttribute('style', panelStyle);
+            };
+        }
         this.phone.open();
+        Object.assign(container.style, {
+            zIndex: '10001',
+            position: 'fixed',
+            right: '12px',
+            left: 'auto',
+            transform: 'none',
+        });
+        Object.assign(this.panel.style, { width: 'min(760px, 58vw)', marginRight: '36vw' });
         this.phone.openApp('duo');
     }
 
     close() {
+        if (this.phone.resumeWorkstation) this.phone.close();
         this.phone.duoRequest = null;
         window.removeEventListener('keydown', this.keyHandler, true);
 
