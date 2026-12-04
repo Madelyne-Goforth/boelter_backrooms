@@ -185,6 +185,12 @@ const elevatorLevel = new ElevatorLevel({
   onEscape: () => lockerLevel.start()
 });
 
+roof.addRestroomKey(
+  elevatorLevel.ceilingKey,
+  elevatorLevel.keyIcon,
+  inventory
+);
+
 // Camera-mounted flashlight
 const flashlight = new THREE.SpotLight(
   0xffffff,

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { addRoofChair } from './roof_chair.js';
 import { makeInteractable } from './interactable.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 export class RoofLevel {
   constructor({ dialogue, elevator, player, doorModel, inventory }) {
@@ -22,7 +23,19 @@ export class RoofLevel {
     ground.position.set(0, -8, 5);
     this.group.add(ground);
 
-    const concrete = new THREE.MeshStandardMaterial({
+    const wallMap = new THREE.TextureLoader().load(
+      import.meta.env.BASE_URL + 'textures/wallpaint.jpg'
+    );
+    wallMap.colorSpace = THREE.SRGBColorSpace;
+    wallMap.wrapS = THREE.MirroredRepeatWrapping;
+    wallMap.wrapT = THREE.MirroredRepeatWrapping;
+
+    this.wallPaint = new THREE.MeshStandardMaterial({
+      map: wallMap,
+      roughness: 0.95
+    });
+
+    const entrywayMaterial = new THREE.MeshStandardMaterial({
       color: 0x42454d,
       roughness: 0.95
     });
@@ -32,21 +45,34 @@ export class RoofLevel {
     const halfDoor = elevator.doorWidth / 2;
     const wallWidth = 7 - halfDoor;
 
-    this.addBox([14, 0.2, 12], [0, -0.1, 0], concrete);
+    const concreteMap = new THREE.TextureLoader().load(
+      import.meta.env.BASE_URL + 'textures/concrete.jpg'
+    );
+    concreteMap.colorSpace = THREE.SRGBColorSpace;
+    concreteMap.wrapS = THREE.RepeatWrapping;
+    concreteMap.wrapT = THREE.RepeatWrapping;
+    concreteMap.repeat.set(3.5, 3);
+
+    const roofFloorMaterial = new THREE.MeshStandardMaterial({
+      map: concreteMap,
+      roughness: 0.95
+    });
+
+    this.addBox([14, 0.2, 12], [0, -0.1, 0], roofFloorMaterial);
 
     for (const x of [-6.9, 6.9]) {
-      this.addBox([0.2, 1.2, 12], [x, 0.6, 0], concrete, true);
+      this.addBox([0.2, 1.2, 12], [x, 0.6, 0], entrywayMaterial, true);
     }
 
-    this.addBox([14, 1.2, 0.2], [0, 0.6, -5.9], concrete, true);
+    this.addBox([14, 1.2, 0.2], [0, 0.6, -5.9], entrywayMaterial, true);
 
     for (const side of [-1, 1]) {
       const x = side * (halfDoor + wallWidth / 2);
-      this.addBox([wallWidth, 1.2, 0.2], [x, 0.6, roofDoorZ], concrete, true);
+      this.addBox([wallWidth, 1.2, 0.2], [x, 0.6, roofDoorZ], entrywayMaterial, true);
     }
 
     this.addArrivalElevator(cabFrontZ);
-    this.addEntryway(roofDoorZ, cabFrontZ, concrete);
+    this.addEntryway(roofDoorZ, cabFrontZ, entrywayMaterial);
     this.addRoofLayout();
 
     this.chair = addRoofChair({
@@ -55,6 +81,20 @@ export class RoofLevel {
       player: this.player,
       inventory,
       dialogue
+    });
+
+    const officeChair = this.chair.clone(true);
+    officeChair.position.set(-4.5, 0, 2.97);
+    officeChair.rotation.y = Math.PI;
+
+    officeChair.traverse(object => {
+      object.userData = {};
+    });
+
+    this.group.add(officeChair);
+    this.colliders.push({
+      box: new THREE.Box3().setFromObject(officeChair),
+      solid: true
     });
 
     const chairLight = new THREE.PointLight(0xc9d5e9, 12, 5);
@@ -89,20 +129,32 @@ export class RoofLevel {
     const officeFront = 3.4;
     const meshFront = 5.55;
 
+    const exteriorMaterial = face =>
+      Array.from({ length: 6 }, (_, i) => i === face ? this.wallPaint : wall);
+
     const wallAcross = (x1, x2, z, bottom = 0, top = height) => {
-      this.addBox(
+      let material = wall;
+      if (z === back) {
+        material = exteriorMaterial(5);
+      } else if (z === officeFront || (z === middle && x1 === restroomWall)) {
+        material = exteriorMaterial(4);
+      }
+
+    this.addBox(
         [x2 - x1, top - bottom, thickness],
         [(x1 + x2) / 2, (bottom + top) / 2, z],
-        wall,
+        material,
         bottom === 0
       );
     };
 
     const wallAlong = (z1, z2, x, bottom = 0) => {
+      const face = x === outerLeft || x === restroomWall ? 1 : 0;
+
       this.addBox(
         [thickness, height - bottom, z2 - z1],
         [x, (height + bottom) / 2, (z1 + z2) / 2],
-        wall,
+        exteriorMaterial(face),
         bottom === 0
       );
     };
@@ -192,6 +244,26 @@ export class RoofLevel {
 
     roomRoof(outerLeft, officeWall, back, officeFront);
 
+    const officeX = (outerLeft + officeWall) / 2;
+    const officeZ = (middle + officeFront) / 2;
+    const officePanel = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0xe8f4ff,
+      emissiveIntensity: 1.5
+    });
+
+    for (const offset of [-1.6, 1.6]) {
+      this.addBox(
+        [0.3, 0.05, 1.4],
+        [officeX + offset, height - 0.025, officeZ],
+        officePanel
+      );
+    }
+
+    const officeLight = new THREE.PointLight(0xe6f2ff, 10, 4.5, 1.5);
+    officeLight.position.set(officeX, height - 0.5, officeZ);
+    this.group.add(officeLight);
+
     wallAcross(restroomWall, outerRight, back);
     wallAcross(restroomWall, outerRight, middle);
     wallAlong(back, middle, outerRight);
@@ -204,13 +276,46 @@ export class RoofLevel {
         this.restroomDoor.opening = true;
       }
     });
-    roomRoof(restroomWall, outerRight, back, middle);
+
+    const restroomX = (restroomWall + outerRight) / 2;
+    const restroomZ = (back + middle) / 2;
+
+    const restroomPanel = officePanel.clone();
+    restroomPanel.emissiveIntensity = officePanel.emissiveIntensity * 0.35;
+
+    for (const offset of [-1.6, 1.6]) {
+      this.addBox(
+        [0.3, 0.05, 1.4],
+        [restroomX + offset, height - 0.025, restroomZ],
+        restroomPanel
+      );
+    }
+
+    const restroomLight = officeLight.clone();
+    restroomLight.intensity = officeLight.intensity * 0.25;
+    restroomLight.position.set(restroomX, height - 0.5, restroomZ);
+    this.group.add(restroomLight);
+
+    this.addRestroomInterior({
+      right: outerRight - thickness / 2,
+      back: back + thickness / 2,
+      front: middle - thickness / 2
+    });
+
+    this.addRestroomTiles({
+      left: restroomWall + thickness / 2,
+      right: outerRight - thickness / 2,
+      back: back + thickness / 2,
+      front: middle - thickness / 2,
+      height,
+      doorBack: -3.3,
+      doorFront: -2.3,
+      doorHeight: 2.1
+    });
 
     this.addRoofMesh([
       [restroomWall, middle],
-      [restroomWall, meshFront],
-      [outerRight, meshFront],
-      [outerRight, middle]
+      [restroomWall, meshFront]
     ]);
   }
 
@@ -236,7 +341,7 @@ export class RoofLevel {
 
     const floorY = this.group.position.y;
     const startSide = goingInside ? 1 : -1;
-    const landingZ = windowZ + (goingInside ? -0.8 : 1.9);
+    const landingZ = windowZ + (goingInside ? -1.25 : 1.9);
 
     this.climbingWindow = {
       elapsed: 0,
@@ -284,6 +389,198 @@ export class RoofLevel {
       player.eyeHeight = landing.y - climb.floorY;
       this.climbingWindow = false;
     }
+  }
+
+  addRestroomKey(keyModel, keyIcon, inventory) {
+    const key = keyModel.clone(true);
+    key.position.set(2.39, 1.72, -1.94);
+    key.rotation.set(0, Math.PI / 2, -Math.PI / 2, 'YXZ');
+    key.visible = true;
+
+    this.addBox(
+      [0.085, 0.04, 0.04],
+      [2.365, 1.72, -1.94],
+      new THREE.MeshStandardMaterial({ color: 0x383a3b, roughness: 0.8 })
+    );
+
+    const hitbox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.20, 0.13),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    hitbox.position.set(0.115, 0, 0.015);
+    key.add(hitbox);
+
+    makeInteractable(key, {
+      kind: 'roofKey',
+      id: 'roof-key',
+      label: 'Pick up roof key',
+      onInteract: () => {
+        const added = inventory.addItem({
+          id: 'roof-key',
+          name: 'Roof Key',
+          type: 'key',
+          icon: keyIcon
+        });
+
+        if (!added) {
+          this.dialogue.show(['My hotbar is full.'], 'ROOF', 'INSPECT');
+          return;
+        }
+
+        key.removeFromParent();
+      }
+    });
+
+    this.group.add(key);
+  }
+
+  addRestroomInterior({ right, back, front }) {
+    const partition = new THREE.MeshStandardMaterial({
+      color: 0x495b5d, roughness: 0.85
+    });
+    const stallDoor = new THREE.MeshStandardMaterial({
+      color: 0x607477, roughness: 0.8
+    });
+    const metal = new THREE.MeshStandardMaterial({
+      color: 0x90979a, metalness: 0.55, roughness: 0.4
+    });
+
+    const stallFront = 4.1;
+    const stallSide = -3.55;
+    const stallHeight = 2.15;
+    const stallDoorZ = (back + stallSide) / 2;
+    const halfDoor = 0.43;
+
+    const addStallFront = (z1, z2) => {
+      this.addBox(
+        [0.1, stallHeight, z2 - z1],
+        [stallFront, stallHeight / 2, (z1 + z2) / 2],
+        partition,
+        true
+      );
+    };
+
+    addStallFront(back, stallDoorZ - halfDoor);
+    addStallFront(stallDoorZ + halfDoor, stallSide);
+
+    this.addBox(
+      [right - stallFront, stallHeight, 0.1],
+      [(stallFront + right) / 2, stallHeight / 2, stallSide],
+      partition,
+      true
+    );
+
+    this.addBox([0.08, 1.9, 0.86], [stallFront, 1.12, stallDoorZ], stallDoor, true);
+    this.addBox([0.1, 0.055, 0.15], [stallFront - 0.065, 1.06, stallDoorZ + 0.28], metal);
+
+    const basinX = right - 0.40;
+    const basinZ = front - 1.27;
+    const basin = new THREE.MeshStandardMaterial({ color: 0xb8b6a8, roughness: 0.8 });
+    const cover = new THREE.MeshStandardMaterial({ color: 0x121417, roughness: 0.91 });
+
+    this.addBox([0.52, 0.8, 1.08], [basinX, 0.4, basinZ], basin);
+    this.addBox([0.74, 0.42, 1.44], [basinX, 0.95, basinZ], cover, true);
+
+    const noticeMap = new THREE.TextureLoader().load(
+      import.meta.env.BASE_URL + 'textures/out_of_order.png'
+    );
+    noticeMap.colorSpace = THREE.SRGBColorSpace;
+
+    const notice = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.56, 0.39),
+      new THREE.MeshBasicMaterial({ map: noticeMap })
+    );
+    notice.position.set(basinX - 0.372, 0.95, basinZ);
+    notice.rotation.y = -Math.PI / 2;
+    this.group.add(notice);
+
+    this.addBox([0.024, 1.16, 1.21], [right - 0.018, 1.75, basinZ], metal);
+
+    const mirror = new Reflector(new THREE.PlaneGeometry(1.12, 1.07), {
+      color: 0xbfc8cc,
+      textureWidth: 512,
+      textureHeight: 512
+    });
+    mirror.position.set(right - 0.04, 1.75, basinZ);
+    mirror.rotation.y = -Math.PI / 2;
+    this.group.add(mirror);
+  }
+
+  addRestroomTiles({ left, right, back, front, height, doorBack, doorFront, doorHeight }) {
+    const map = new THREE.TextureLoader().load(
+      import.meta.env.BASE_URL + 'textures/tile.jpg'
+    );
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.wrapS = THREE.RepeatWrapping;
+    map.wrapT = THREE.RepeatWrapping;
+
+    const material = new THREE.MeshStandardMaterial({ map, roughness: 0.85 });
+    const tileSize = 0.20;
+
+    material.onBeforeCompile = shader => {
+      shader.uniforms.uTileScale = { value: 1 / tileSize };
+
+      const tiledMap = THREE.ShaderChunk.map_fragment.replace(
+        'texture2D( map, vMapUv )',
+        'texture2D( map, vMapUv * uTileScale )'
+      );
+
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <map_pars_fragment>',
+          '#include <map_pars_fragment>\nuniform float uTileScale;'
+        )
+        .replace('#include <map_fragment>', tiledMap);
+    };
+
+    const inset = 0.002;
+    const quarterTurn = Math.PI / 2;
+    const width = right - left;
+    const depth = front - back;
+    const centerX = (left + right) / 2;
+    const centerZ = (back + front) / 2;
+
+    const addSurface = (
+      surfaceWidth, surfaceHeight, position,
+      rotationX = 0, rotationY = 0, uOffset = 0, vOffset = 0
+    ) => {
+      const geometry = new THREE.PlaneGeometry(surfaceWidth, surfaceHeight);
+      const uv = geometry.attributes.uv;
+
+      for (let i = 0; i < uv.count; i++) {
+        uv.setXY(
+          i,
+          uv.getX(i) * surfaceWidth + uOffset,
+          uv.getY(i) * surfaceHeight + vOffset
+        );
+      }
+
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(...position);
+      mesh.rotation.set(rotationX, rotationY, 0);
+      this.group.add(mesh);
+    };
+
+    addSurface(width, depth, [centerX, inset, centerZ], -quarterTurn);
+    addSurface(width, depth, [centerX, height - inset, centerZ], quarterTurn);
+    addSurface(width, height, [centerX, height / 2, back + inset]);
+    addSurface(width, height, [centerX, height / 2, front - inset], 0, Math.PI);
+    addSurface(depth, height, [right - inset, height / 2, centerZ], 0, -quarterTurn);
+
+    const addDoorWallSection = (z1, z2, bottom) => {
+      addSurface(
+        z2 - z1,
+        height - bottom,
+        [left + inset, (height + bottom) / 2, (z1 + z2) / 2],
+        0, quarterTurn,
+        front - z2,
+        bottom
+      );
+    };
+
+    addDoorWallSection(back, doorBack, 0);
+    addDoorWallSection(doorFront, front, 0);
+    addDoorWallSection(doorBack, doorFront, doorHeight);
   }
 
   addRoofMesh(corners) {
@@ -372,7 +669,7 @@ export class RoofLevel {
     );
   }
 
-  addEntryway(doorZ, cabFrontZ, concrete) {
+  addEntryway(doorZ, cabFrontZ, entrywayMaterial) {
     this.entryDoorZ = doorZ;
     const hallHalfWidth = this.arrivalElevator.doorWidth / 2;
     const halfDoor = 0.5;
@@ -382,18 +679,18 @@ export class RoofLevel {
     const width = 2 * hallHalfWidth + 0.32;
     const trim = new THREE.MeshStandardMaterial({ color: 0xdad6c8, roughness: 0.7 });
 
-    this.addBox([width, 0.2, length], [0, -0.1, centerZ], concrete);
-    this.addBox([width, 0.16, length], [0, 2.85, centerZ], concrete);
+    this.addBox([width, 0.2, length], [0, -0.1, centerZ], entrywayMaterial);
+    this.addBox([width, 0.16, length], [0, 2.85, centerZ], entrywayMaterial);
 
     for (const side of [-1, 1]) {
       const wallX = side * (hallHalfWidth + 0.08);
       const fillerX = side * (halfDoor + sideWidth / 2);
-      this.addBox([0.16, 2.8, length], [wallX, 1.4, centerZ], concrete, true);
-      this.addBox([sideWidth, 2.8, 0.16], [fillerX, 1.4, doorZ], concrete, true);
+      this.addBox([0.16, 2.8, length], [wallX, 1.4, centerZ], entrywayMaterial, true);
+      this.addBox([sideWidth, 2.8, 0.16], [fillerX, 1.4, doorZ], entrywayMaterial, true);
       this.addBox([0.06, 2.16, 0.2], [side * 0.53, 1.08, doorZ], trim);
     }
 
-    this.addBox([1, 0.7, 0.16], [0, 2.45, doorZ], concrete);
+    this.addBox([1, 0.7, 0.16], [0, 2.45, doorZ], entrywayMaterial);
     this.addBox([1.12, 0.06, 0.2], [0, 2.13, doorZ], trim);
     this.entryDoorway = this.addCollider(-halfDoor, halfDoor, doorZ - 0.07, doorZ + 0.07);
 
@@ -522,6 +819,18 @@ export class RoofLevel {
 
   addBox(size, position, material, solid = false) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+    if (Array.isArray(material) && material.includes(this.wallPaint)) {
+      const { position: vertices, normal: normals, uv } = mesh.geometry.attributes;
+
+      for (let i = 0; i < uv.count; i++) {
+        const x = vertices.getX(i) + position[0];
+        const y = vertices.getY(i) + position[1];
+        const z = vertices.getZ(i) + position[2];
+        const u = Math.abs(normals.getX(i)) > 0.5 ? z : x;
+        const v = Math.abs(normals.getY(i)) > 0.5 ? z : y;
+        uv.setXY(i, u / 3, v / 2.25);
+      }
+    }
     mesh.position.set(...position);
     this.group.add(mesh);
 
