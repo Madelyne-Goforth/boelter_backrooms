@@ -97,6 +97,7 @@ export class Phone {
     }
 
     updateTime() {
+        this.updateDuo();
         if (!this.gameClock) return;
 
         const date = this.gameClock.getDate();
@@ -198,7 +199,9 @@ export class Phone {
     openApp(id) {
         this.currentApp = id;
 
-        if (id === 'messages') {
+        if (id === 'duo') {
+            this.showDuo();
+        } else if (id === 'messages') {
             this.showMessages();
         } else if (id === 'notes') {
             this.showNotes();
@@ -241,6 +244,47 @@ export class Phone {
       `
             );
         }
+    }
+
+    duoCode() {
+        const interval = Math.floor(Date.now() / 30000);
+        return String((Math.imul(interval, 2654435761) >>> 0) % 1000000).padStart(6, '0');
+    }
+
+    showDuo() {
+        const request = this.duoRequest;
+        this.showScreen(
+            'Duo Mobile',
+            `<h2 style="color:#438a35">duo</h2><h3>UCLA</h3>
+            <div id="duo-live-code" style="font-size:30px;letter-spacing:4px">${this.duoCode()}</div>
+            <p id="duo-countdown"></p>
+            ${request && request.expires > Date.now() ? '<div class="phone-list-item"><strong>Campus login request</strong><p>SEAS workstation</p><button id="duo-approve">Approve</button> <button id="duo-deny">Deny</button></div>' : '<p>No pending requests.</p>'}
+            <button id="duo-return">Return to computer / close phone</button>`
+        );
+        const respond = (approved) => {
+            if (this.duoRequest !== request) return;
+            this.duoRequest = null;
+            request.respond(approved && Date.now() < request.expires);
+            this.close();
+        };
+        this.body.querySelector('#duo-approve')?.addEventListener('click', () => respond(true));
+        this.body.querySelector('#duo-deny')?.addEventListener('click', () => respond(false));
+        this.body.querySelector('#duo-return').addEventListener('click', () => this.close());
+        this.updateDuo();
+    }
+
+    updateDuo() {
+        if (this.duoRequest && Date.now() >= this.duoRequest.expires) {
+            const request = this.duoRequest;
+            this.duoRequest = null;
+            request.respond(false);
+            if (this.isOpen && this.currentApp === 'duo') this.showDuo();
+        }
+        const code = this.body.querySelector('#duo-live-code');
+        const countdown = this.body.querySelector('#duo-countdown');
+        if (code) code.textContent = this.duoCode();
+        if (countdown)
+            countdown.textContent = `Refreshes in ${30 - (Math.floor(Date.now() / 1000) % 30)}s`;
     }
 
     // Messages
@@ -693,6 +737,9 @@ export class Phone {
 
         this.isOpen = false;
         this.container.classList.remove('visible');
+        const resume = this.resumeWorkstation;
+        this.resumeWorkstation = null;
+        resume?.();
 
         if (this.onClose) {
             this.onClose();

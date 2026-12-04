@@ -261,12 +261,46 @@ export class RoofLevel {
             [meshEdge, backBoundary],
         ]);
         const frontOffice = doorWall(middle, officeFront, officeWall, 1.65);
+        this.officeDoor = frontOffice;
+        const openOffice = () => {
+            if (frontOffice.opening || frontOffice.opened) return;
+            frontOffice.opening = true;
+            frontOffice.targetAngle = frontOffice.door.rotation.y - Math.PI / 2;
+        };
         makeInteractable(frontOffice.door, {
             kind: 'door',
             id: 'roof-office-door',
-            label: 'Try door',
-            onInteract: () => this.dialogue.show(['Office: locked.'], 'DOOR', 'SYSTEM'),
+            label: 'Open office door',
+            onInteract: () => {
+                if (this.player.position.x < officeWall) openOffice();
+                else this.dialogue.show(['Use the BruinCard reader.'], 'DOOR', 'SYSTEM');
+            },
         });
+        const reader = this.addBox(
+            [0.05, 0.16, 0.1],
+            [officeWall + 0.13, 1.15, 2.35],
+            new THREE.MeshStandardMaterial({ color: 0x25282b })
+        );
+        const ledMaterial = new THREE.MeshBasicMaterial({ color: 0x777777 });
+        const led = this.addBox(
+            [0.012, 0.025, 0.04],
+            [officeWall + 0.162, 1.19, 2.35],
+            ledMaterial
+        );
+        const scanOffice = () => {
+            if (this.player.position.x < officeWall) return;
+            const accepted = this.accessControl?.scan('professor_office') ?? false;
+            ledMaterial.color.setHex(accepted ? 0x33ff66 : 0xff3333);
+            setTimeout(() => ledMaterial.color.setHex(0x777777), 700);
+            if (accepted) openOffice();
+        };
+        for (const mesh of [reader, led])
+            makeInteractable(mesh, {
+                kind: 'cardReader',
+                id: 'roof-office-reader',
+                label: 'Scan BruinCard',
+                onInteract: scanOffice,
+            });
 
         const windowLeft = -5.25;
         const windowRight = -3.75;
@@ -882,6 +916,18 @@ export class RoofLevel {
 
         const rotationStep = 3 * delta;
 
+        const office = this.officeDoor;
+        if (office?.opening) {
+            office.door.rotation.y = Math.max(
+                office.targetAngle,
+                office.door.rotation.y - rotationStep
+            );
+            if (office.door.rotation.y === office.targetAngle) {
+                office.opening = false;
+                office.opened = true;
+                office.collider.solid = false;
+            }
+        }
         const restroom = this.restroomDoor;
         if (restroom.opening) {
             const openAngle = -Math.PI;

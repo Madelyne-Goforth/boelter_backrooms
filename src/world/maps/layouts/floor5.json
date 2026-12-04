@@ -2185,7 +2185,7 @@
             "variant": "stairwell",
             "type": "closed",
             "material": "door",
-            "accessGroup": "stairwell",
+            "accessGroup": "stairwell_5",
             "lockedMessage": ["The stairwell door is jammed."],
             "cardReader": true,
             "roomReady": true
@@ -2223,7 +2223,7 @@
             "variant": "stairwell",
             "type": "closed",
             "material": "door",
-            "accessGroup": "stairwell",
+            "accessGroup": "stairwell_5",
             "lockedMessage": ["The stairwell door is jammed."],
             "cardReader": true,
             "roomReady": true
@@ -2235,7 +2235,7 @@
             "variant": "stairwell",
             "type": "closed",
             "material": "door",
-            "accessGroup": "stairwell",
+            "accessGroup": "stairwell_5",
             "lockedMessage": ["The stairwell door is jammed."],
             "cardReader": true,
             "roomReady": true
@@ -2247,7 +2247,7 @@
             "variant": "stairwell",
             "type": "closed",
             "material": "door",
-            "accessGroup": "stairwell",
+            "accessGroup": "stairwell_5",
             "lockedMessage": ["The stairwell door is jammed."],
             "cardReader": true,
             "roomReady": true

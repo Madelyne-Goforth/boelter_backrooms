@@ -12,27 +12,22 @@ export class Workstation {
         this.isOpen = false;
         this.overlay = null;
 
-        this.permissions = [
-            {
-                id: 'stairwell',
-                name: 'Stairwell access',
-                available: () => true,
-            },
-            {
-                id: 'makerspace',
-                name: 'Engineering Makerspace',
-                available: () => progression.isCompleted('makerspace_authorized'),
-            },
-            {
-                id: 'pavilion',
-                name: 'Engineering Pavilion',
-                available: () => progression.isCompleted('pavilion_authorized'),
-            },
+        this.sciencePermissions = [
+            { id: 'seas', name: 'SEAS Computer Lab', available: () => true },
         ];
+        this.roofPermissions = [
+            { id: 'professor_office', name: 'Professor office', available: () => true },
+            ...[2, 4, 5].map((floor) => ({
+                id: `stairwell_${floor}`,
+                name: `Floor ${floor} stairwell access`,
+                available: () => progression.visitedFloors.has(floor),
+            })),
+        ];
+        this.permissions = this.sciencePermissions;
 
         this.maintenanceNote =
             'The spare storage locker key is underneath ' +
-            'one of the large round planters near the ' +
+            'one of the blue storage drums near the ' +
             'courtyard doors. Please return it after use.';
     }
 
@@ -77,6 +72,27 @@ export class Workstation {
         document.body.appendChild(this.overlay);
 
         this.keyHandler = (event) => {
+            if (this.phone.isOpen) {
+                if (
+                    event.type === 'keydown' &&
+                    (event.code === 'Escape' || event.code === 'KeyE')
+                ) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    this.phone.close();
+                }
+                return;
+            }
+            if (
+                event.type === 'keydown' &&
+                event.code === 'KeyE' &&
+                !event.target.closest?.('input, textarea')
+            ) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                this.openDuoPhone();
+                return;
+            }
             if (!event.target.closest?.('input, textarea, button, form'))
                 event.stopImmediatePropagation();
 
@@ -90,7 +106,9 @@ export class Workstation {
 
         window.addEventListener('keyup', this.keyHandler, true);
 
-        if (mode === 'admin') this.login();
+        this.profile = mode === 'roof-admin' ? 'roof' : 'science';
+        this.permissions = this.profile === 'roof' ? this.roofPermissions : this.sciencePermissions;
+        if (mode === 'admin' || mode === 'roof-admin') this.login();
         else {
             this.campusOS ??= new CampusOS(this);
             this.campusOS.login();
@@ -112,7 +130,7 @@ export class Workstation {
                         UCLA Engineering
                     </strong>
                     <div style="font-size:12px;margin-top:5px">
-                        SEAS ADMINISTRATION PORTAL
+                        ${this.profile === 'roof' ? 'FACULTY ADMINISTRATION PORTAL' : 'SEAS ADMINISTRATION PORTAL'}
                     </div>
                 </div>
                 <button data-action="close">×</button>
@@ -217,6 +235,7 @@ export class Workstation {
 
     access() {
         const rows = this.permissions
+            .filter((permission) => permission.available())
             .map((permission) => {
                 const granted = this.accessControl.hasAccess(permission.id);
 
@@ -322,7 +341,18 @@ export class Workstation {
         this.bind('back', () => this.home());
     }
 
+    openDuoPhone() {
+        if (!this.isOpen || this.phone.isOpen) return;
+        this.overlay.style.display = 'none';
+        this.phone.resumeWorkstation = () => {
+            if (this.isOpen) this.overlay.style.display = 'flex';
+        };
+        this.phone.open();
+        this.phone.openApp('duo');
+    }
+
     close() {
+        this.phone.duoRequest = null;
         window.removeEventListener('keydown', this.keyHandler, true);
 
         window.removeEventListener('keyup', this.keyHandler, true);

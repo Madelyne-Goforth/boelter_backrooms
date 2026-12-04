@@ -301,6 +301,8 @@ const seasLab = new SeasLab({
 });
 
 seasLab.computer(floor.lab.doorX - 1.8, 0.91, floor.lab.zIn + 5.2, floor.lab.group);
+roof.accessControl = accessControl;
+seasLab.computer(-5.1, 0.8, 0.8, roof.group, 'roof-admin', Math.PI / 2);
 
 // lighting
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);

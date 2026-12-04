@@ -6,7 +6,7 @@ export class AccessControl {
     }
 
     hasAccess(group) {
-        if (group === 'student' || group === 'seas') {
+        if (group === 'student') {
             return true;
         }
 

@@ -77,7 +77,10 @@ export class CampusOS {
             () => this.editor(),
             () => this.editor(),
         ].forEach((fn, i) => this.bind('app' + i, fn));
-        this.bind('logout', () => this.login());
+        this.bind('logout', () => {
+            this.account.authenticated = false;
+            this.login();
+        });
     }
     browser() {
         this.render(
@@ -114,43 +117,84 @@ export class CampusOS {
     }
     duo(site) {
         const account = this.account;
+        const phone = this.host.phone;
+        const finish = () => {
+            if (!this.host.isOpen || this.account !== account) return;
+            account.authenticated = true;
+            this.site(site);
+        };
         this.render(
             'Campus single sign-on',
-            `<p>Confirm your fictional campus credentials.</p><input id="sso-pass" type="password" autocomplete="off"><button data-action="push">Send Duo Push</button><p id="duo-status"></p>${this.nav()}`
+            `
+            <p>Confirm your fictional campus credentials.</p>
+            <input id="sso-pass" type="password" autocomplete="off">
+            <button data-action="push">Send Duo Push</button>
+            <button data-action="code">Use passcode</button>
+            <p id="duo-status"></p>${this.nav()}`
         );
         this.navigation();
+        const valid = () => {
+            if (this.host.panel.querySelector('#sso-pass').value === account.password) return true;
+            this.host.panel.querySelector('#duo-status').textContent = 'Incorrect password';
+            return false;
+        };
         this.bind('push', () => {
-            if (this.host.panel.querySelector('#sso-pass').value !== account.password) {
-                this.host.panel.querySelector('#duo-status').textContent = 'Incorrect password';
+            if (!valid()) return;
+            this.render(
+                'Duo — Waiting for approval',
+                `<p>Authentication request sent.</p>
+                <p id="duo-status">Waiting for authentication…</p>
+                ${account.lost ? '' : '<button data-action="phone">Open phone</button>'}
+                <button data-action="retry">Cancel / retry</button>`
+            );
+            this.bind('retry', () => {
+                phone.duoRequest = null;
+                this.duo(site);
+            });
+            if (account.lost) {
+                const panel = this.host.panel.querySelector('#duo-status');
+                setTimeout(() => {
+                    if (panel.isConnected && this.host.isOpen) {
+                        this.chime();
+                        finish();
+                    }
+                }, 3000);
+                return;
+            }
+            const status = this.host.panel.querySelector('#duo-status');
+            phone.duoRequest = {
+                expires: Date.now() + 60000,
+                respond: (approved) => {
+                    if (!status.isConnected) return;
+                    if (approved) finish();
+                    else status.textContent = 'Request denied or expired. Retry.';
+                },
+            };
+            this.bind('phone', () => this.host.openDuoPhone());
+        });
+        this.bind('code', () => {
+            if (!valid()) return;
+            if (account.lost) {
+                this.host.panel.querySelector('#duo-status').textContent =
+                    'Device unavailable. Try push.';
                 return;
             }
             this.render(
-                'Duo — Waiting for approval',
-                `<p>Authentication request sent.</p><p id="duo-status">Waiting for authentication…</p>${account.lost ? '' : '<button data-action="approve">Approve on simulated phone</button>'}${this.nav()}`
+                'Duo — Passcode',
+                `<p>Enter the six-digit code from your phone.</p>
+                <input id="duo-code" inputmode="numeric" maxlength="6" autocomplete="off">
+                <button data-action="verify">Verify</button><button data-action="phone">Open phone</button>
+                <button data-action="retry">Back</button><p id="duo-status"></p>`
             );
-            this.navigation();
-            const approve = () => {
-                if (
-                    !this.host.isOpen ||
-                    this.account !== account ||
-                    !this.host.panel.querySelector('#duo-status')
-                )
-                    return;
-                account.authenticated = true;
-                this.site(site);
-            };
-            if (account.lost)
-                setTimeout(() => {
-                    if (
-                        !this.host.isOpen ||
-                        this.account !== account ||
-                        !this.host.panel.querySelector('#duo-status')
-                    )
-                        return;
-                    this.chime();
-                    approve();
-                }, 3000);
-            else this.bind('approve', approve);
+            this.bind('phone', () => this.host.openDuoPhone());
+            this.bind('retry', () => this.duo(site));
+            this.bind('verify', () => {
+                if (this.host.panel.querySelector('#duo-code').value.trim() === phone.duoCode())
+                    finish();
+                else
+                    this.host.panel.querySelector('#duo-status').textContent =
+                        'Invalid or expired passcode.';
+            });
         });
     }
     chime() {
