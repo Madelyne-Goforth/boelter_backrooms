@@ -75,6 +75,7 @@ export class ElevatorTravel {
 
     enable(floorId, level) {
         this.enabled = true;
+        this.colliders = this.createColliders();
 
         const config = CAB_POSITIONS[floorId];
 
@@ -174,11 +175,17 @@ export class ElevatorTravel {
             return false;
         }
 
-        if (!this.canAccessFloor(floorId)) {
+        if (
+            !this.supportedFloors.has(floorId) ||
+            !this.canAccessFloor(floorId)
+        ) {
             this.dialogue.show(
-                ['Access to this floor is restricted.'],
+                [
+                    'Nothing happens.',
+                    'The button must be broken.'
+                ],
                 'ELEVATOR',
-                'SYSTEM'
+                'INSPECT'
             );
 
             return false;
@@ -186,6 +193,10 @@ export class ElevatorTravel {
 
         if (floorId === this.floorManager.activeId) {
             this.elevator.openDoors();
+            return true;
+        }
+
+        if (this.onBeforeTravel?.(floorId)) {
             return true;
         }
 
@@ -285,6 +296,12 @@ export class ElevatorTravel {
             this.player.yaw - cab.rotation.y;
 
         const pitch = this.player.pitch;
+
+        const progression = this.floorManager.progression;
+
+        if (this.floorManager.activeId === 5 && destination !== 5) {
+            if (progression) progression.leftStartingFloor = true;
+        }
 
         this.floorManager.activate(destination);
 

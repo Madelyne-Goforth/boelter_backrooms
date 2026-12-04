@@ -473,7 +473,9 @@ export class RoofLevel {
     const clearOfDoor = this.player.position.z <
       this.entryDoorZ - this.player.radius - 0.15;
 
-    if (this.entryDoorState === 'open' && clearOfDoor) {
+    // Re-enable when the roof key puzzle is complete.
+    if (this.lockEntranceEnabled &&
+        this.entryDoorState === 'open' && clearOfDoor) {
       this.entryDoorState = 'closing';
       this.entryDoorway.solid = true;
       this.entryDoor.userData.label = 'Roof door is closing';

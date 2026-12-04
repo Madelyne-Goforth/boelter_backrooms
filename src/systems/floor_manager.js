@@ -1,46 +1,53 @@
-
 export class FloorManager {
-  constructor() {
-    this.floors = new Map();
-    this.activeId = null;
-  }
-
-  // register floors
-  register(id, floor) {
-    this.floors.set(id, floor);
-  }
-
-  get active() {
-    return this.floors.get(this.activeId);
-  }
-
-  get(id) {
-    return this.floors.get(id);
-  }
-
-  // switch active floor
-  activate(id) {
-    const next = this.floors.get(id);
-
-    if (!next) {
-      console.warn(`floor ${id} doesnt exist`);
-      return false;
+    constructor(progression = null) {
+        this.progression = progression;
+        this.floors = new Map();
+        this.activeId = null;
     }
 
-    if (this.activeId === id) {
-      return true;
+    register(id, floor) {
+        this.floors.set(id, floor);
     }
 
-    this.active?.deactivate?.();
+    get active() {
+        return this.floors.get(this.activeId);
+    }
 
-    this.activeId = id;
-    next.activate?.();
+    get(id) {
+        return this.floors.get(id);
+    }
 
-    return true;
-  }
+    activate(id, context = {}) {
+        const next = this.floors.get(id);
 
-  // only update the active floor
-  update(delta) {
-    this.active?.update?.(delta);
-  }
+        if (!next) {
+            console.warn(`Unknown floor: ${id}`);
+            return false;
+        }
+
+        if (this.activeId === id) return true;
+
+        const previousId = this.activeId;
+
+        this.active?.deactivate?.({
+            destination: id
+        });
+
+        this.activeId = id;
+
+        const state =
+            this.progression?.visitFloor(id);
+
+        next.activate?.({
+            from: previousId,
+            state,
+            ...context
+        });
+
+        return true;
+    }
+
+    update(delta) {
+        this.active?.update?.(delta);
+    }
 }

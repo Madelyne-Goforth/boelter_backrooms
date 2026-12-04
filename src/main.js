@@ -15,6 +15,9 @@ import { Player } from './player/player.js';
 import { Inventory } from './systems/inventory.js';
 import { Interaction } from './systems/interactions.js';
 import { FloorManager } from './systems/floor_manager.js';
+import { Progression } from './systems/progression.js';
+import { ElevatorEmergency } from './systems/elevator_emergency.js';
+import { LevelTransitions } from './systems/level_transitions.js';
 
 import { Hotbar } from './ui/hotbar.js';
 import { Dialogue } from './ui/dialogue.js';
@@ -156,9 +159,8 @@ const dialogue = new Dialogue({
 
 
 // floor management
-const floorManager = new FloorManager();
-
-let roofUnlocked = DEV_MODE;
+const progression = new Progression();
+const floorManager = new FloorManager(progression);
 
 
 // traveling elevator syste,
@@ -167,7 +169,7 @@ const elevatorTravel = new ElevatorTravel({
     player,
     floorManager,
     dialogue,
-    canAccessFloor: id => id !== 9 || roofUnlocked
+    canAccessFloor: id => progression.canAccessFloor(id)
 });
 
 
@@ -179,8 +181,7 @@ const floor = new Floor2({
   inventory,
 
   onLabEscape: () => {
-    roofUnlocked = true;
-    elevator.controls.buttons.floor9.userData.setLit(true);
+    progression.completePuzzle('lab');
   }
 });
 
@@ -328,11 +329,7 @@ const elevatorWorkings = new ElevatorWorkings({
   ambientLight,
 
   onEscaped: () => {
-    const floorY = floor.reveal();
-
-    // lower lockers with the hall
-    lockerLevel.objects.position.y = floorY;
-    lockerLevel.start();
+    emergency.release();
   }
 });
 
@@ -356,10 +353,6 @@ floorManager.register(2, {
     group: floor.group,
 
     activate() {
-        // Preserve the original game opening.
-        if (!DEV_MODE && !floor.exitedElevator) {
-            return;
-        }
 
         // Normal elevator arrival.
         floor.revealed = true;
@@ -404,11 +397,8 @@ floorManager.register(2, {
     },
 
   update(delta) {
-    elevator.update(delta);
-    elevatorLevel.update(delta);
     floor.update(delta);
     lockerLevel.update(delta);
-    elevatorWorkings.update(delta);
   },
 
     deactivate() {
@@ -541,25 +531,68 @@ floorManager.register(9, {
 });
 
 
-// start with og elevator sequence
-if (DEV_MODE) {
-    // Hide the original elevator sequence.
-    elevatorWorkings.shaft.visible = false;
-    elevatorWorkings.escapeLanding.visible = false;
-    elevatorLevel.objects.visible = false;
 
-  if (elevatorWorkings.hint) {
-      elevatorWorkings.hint.textContent =
-          `Floor ${DEV_PREVIEW_FLOOR}; explore the building.`;
+// Integrated progression
+const emergency = new ElevatorEmergency({
+    progression,
+    floorManager,
+    elevatorTravel,
+    elevatorWorkings,
+    elevatorLevel,
+    elevator,
+    player,
+    scene,
+    ambientLight,
+    environment: elevatorEnvironment
+});
 
-      elevatorWorkings.hint.hidden = false;
-  }
+elevatorTravel.onBeforeTravel = destination => {
+    if (DEV_MODE) return false;
 
-    floorManager.activate(DEV_PREVIEW_FLOOR);
-} else {
-    floorManager.activate(2);
-}
+    if (
+        progression.shouldMalfunction(
+            floorManager.activeId,
+            destination
+        )
+    ) {
+        return emergency.start(destination);
+    }
 
+    return false;
+};
+
+const transitions = new LevelTransitions({
+    scene,
+    player,
+    floorManager,
+    progression,
+    floor4,
+    floor5,
+    warped: floor5Warped
+});
+
+elevatorWorkings.shaft.visible = false;
+elevatorWorkings.escapeLanding.visible = false;
+elevatorLevel.objects.visible = false;
+lockerLevel.objects.visible = false;
+
+floorManager.activate(
+    DEV_MODE ? DEV_PREVIEW_FLOOR : progression.startingFloor
+);
+
+elevatorWorkings.showHint(
+    `Floor ${floorManager.activeId}; explore the building.`
+);
+
+// Debug access for integration testing
+window.gameDebug = {
+    progression,
+    floorManager,
+    elevatorTravel,
+    emergency,
+    transitions,
+    player
+};
 
 // check whether player is typing
 function isTyping(event) {
@@ -676,12 +709,14 @@ const interaction = new Interaction(
 
     // initial elevator items
     if (data.kind === 'elevatorPuzzle') {
+      if (!emergency.active) return;
       elevatorLevel.interact(data);
       return;
     }
 
     // firefighter access panel
     if (data.kind === 'firePanel') {
+      if (!emergency.active) return;
       if (elevatorLevel.panelUnlocked) {
         elevatorWorkings.openWiring();
         return;
@@ -742,20 +777,6 @@ const interaction = new Interaction(
           return;
       }
 
-      // roof access
-      // temporary teleport until actual travel is done
-      if (data.action === 'floor' && data.floor === 9) {
-        if (roofUnlocked) {
-          floorManager.activate(9);
-        } else {
-          dialogue.show([
-            'Roof access is locked. Finish the lab puzzle first.'
-          ], 'ELEVATOR', 'SYSTEM');
-        }
-
-        return;
-      }
-
       // hidden button
       if (data.action === 'secretFloor') {
         if (elevatorLevel.panelUnlocked) {
@@ -765,7 +786,7 @@ const interaction = new Interaction(
         return;
       }
 
-      if (elevatorWorkings.handleButton(data)) {
+      if (emergency.active && elevatorWorkings.handleButton(data)) {
         return;
       }
 
@@ -844,7 +865,16 @@ function animate() {
 
   // player mvmt
 if (!uiOpen) {
-        if (!elevatorTravel.busy) {
+        if (
+            !elevatorTravel.busy &&
+            !progression.escaped &&
+            !(
+                emergency.active &&
+                ['closing', 'descending'].includes(
+                    elevatorWorkings.phase
+                )
+            )
+        ) {
             player.updateMovement(delta);
         } else {
             player.keys = {};
@@ -858,7 +888,11 @@ if (!uiOpen) {
   // update active floor only
   floorManager.update(delta);
   elevatorTravel.update(delta);
-  squirrelPuzzle.update(delta);
+  if (floorManager.activeId === 2) {
+      squirrelPuzzle.update(delta);
+  }
+
+  transitions.update();
 
   // interaction detection
   let target = null;

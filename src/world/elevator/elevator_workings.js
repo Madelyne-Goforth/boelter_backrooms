@@ -234,13 +234,20 @@ export class ElevatorWorkings {
     this.say(['The ceiling lights buzz back to life.', 'The elevator is still stuck.']);
   }
 
-  startDescent() {
+  startDescent(destination = 2) {
     if (this.phase !== 'ready') return;
     this.phase = 'closing';
     this.elevatorLevel.phase = 'closing';
     this.elevator.closeDoors();
-    this.elevator.controls?.buttons?.floor2?.userData?.setLit?.(true);
-    this.say(['Floor 2 selected.', 'The elevator begins its descent.']);
+    this.destination = destination;
+    this.elevator.controls?.buttons?.[
+      `floor${destination}`
+    ]?.userData?.setLit?.(true);
+
+    this.say([
+      `Floor ${destination} selected.`,
+      'The elevator begins moving.'
+    ]);
   }
 
   moveCab(dy) {
@@ -253,7 +260,10 @@ export class ElevatorWorkings {
     if (this.phase === 'stuck') return;
     this.phase = 'stuck';
     this.elevatorLevel.phase = 'stuck';
-    this.floor = 3;
+    this.floor = this.destination === 9
+      ? 9
+      : this.destination === 4 ? 4 : 3;
+
     if (this.elevatorLevel.objects) this.elevatorLevel.objects.visible = true;
     if (this.ambientLight) {
       this.savedAmbientIntensity ??= this.ambientLight.intensity;
@@ -272,7 +282,7 @@ export class ElevatorWorkings {
       obj.intensity = 0;
     });
 
-    this.elevator.controls?.setFloor?.(3, 'idle');
+    this.elevator.controls?.setFloor?.(this.floor, 'idle');
     this.graffiti?.show?.();
     this.showHint('POWER FAILURE: select your phone (1), press E, and turn on the flashlight. Find the service panel.');
     this.say(['The elevator jolts violently.', 'The lights flicker out.', 'Something is wrong.']);
@@ -295,11 +305,17 @@ export class ElevatorWorkings {
       if (data.action === 'doorOpen') {
         this.phase = 'escaped';
         this.elevatorLevel.phase = 'escaped';
+        if (this.destination === 9) {
+          this.elevator.openDoors();
+          this.onEscaped?.();
+          return true;
+        }
+
         this.showEscapeLanding();
         this.elevator.openDoors();
         this.player.setElevatorExit?.(true);
         this.onEscaped?.();                      
-        this.showHint('EMERGENCY DOOR RELEASE: press Z to crawl through the gap. Floor 2 is below; watch the drop.');
+        this.showHint(`EMERGENCY DOOR RELEASE: press Z to crawl through the gap onto Floor ${this.destination}.`);
         this.say([
           'The emergency locks release.',
           'The elevator does not move.',
@@ -389,7 +405,7 @@ export class ElevatorWorkings {
     if (this.phase === 'descending') {
       const step = Math.min(delta, Math.max(0, 2.4 - this.travelTime));
       this.travelTime += step;
-      this.moveCab(-step * 1.65);
+      this.moveCab(step * 1.65 * (this.destination === 9 ? 1 : -1));
       if (this.travelTime >= 2.4) this.malfunction();
     }
   }
