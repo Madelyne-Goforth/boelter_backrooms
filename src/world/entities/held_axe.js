@@ -40,7 +40,7 @@ export class HeldAxe {
             steel
         );
         head.position.set(0, 0.24, -0.018);
-        head.rotation.y = Math.PI;
+        head.rotation.y = Math.PI / 2;
         this.root.add(head);
         handle.position.y += 0.27;
         head.position.y += 0.27;

@@ -71,6 +71,18 @@ export class LevelTransitions {
         }
     }
     authorized(id) {
+        if (id === 4) {
+            if (!this.accessControl.hasAccess('stairwell_4')) {
+                this.dialogue.show(
+                    ['The fourth floor is locked.',
+                     'There might be an access terminal upstairs.'],
+                    'DOOR', 'SYSTEM'
+                );
+                return false;
+            }
+            return this.accessControl.scan('stairwell_4');
+        }
+
         if (this.accessControl.scan(`stairwell_${id}`)) return true;
         if (this.accessControl.scan('stairwell')) return true;
         this.dialogue.show(['Stairwell access denied.'], 'DOOR', 'SYSTEM');
@@ -313,6 +325,18 @@ export class LevelTransitions {
         this.player.camera.position.set(x, y + this.player.eyeHeight, z);
     }
     leave(floor) {
+        if (
+            floor === 4 &&
+            !this.accessControl.hasAccess('stairwell_4')
+        ) {
+            this.dialogue.show(
+                ['The fourth floor is locked.',
+                 'I need to obtain access first.'],
+                'DOOR', 'SYSTEM'
+            );
+            return;
+        }
+
         if (![2, 4, 5, 9].includes(floor) || (floor === 9 && !this.roofAccess)) {
             this.dialogue.show(['Locked.'], 'DOOR', 'SYSTEM');
             return;
