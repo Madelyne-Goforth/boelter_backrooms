@@ -23,7 +23,7 @@ function withNightDoors(source) {
     const wall = (id) => layout.walls.find((w) => w.id === id);
 
     const cx = -29;
-    const half = 2.8; // 2.4m wide: two 1.2m glass doors meeting in the middle
+    const half = 1.2; // 2.4m wide: two 1.2m glass doors meeting in the middle
 
     const addOpening = (wallId) => {
         const w = wall(wallId);
@@ -31,7 +31,7 @@ function withNightDoors(source) {
         w.openings.push({
             offset: +(cx - half - w.start[0]).toFixed(3),
             width: half * 2,
-            height: 2.6
+            height: 2.2
         });
         return w.openings.length - 1;
     };

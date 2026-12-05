@@ -107,6 +107,10 @@ export function addRoofChair({ group, colliders, player, inventory, dialogue }) 
     solid: true
   };
   colliders.push(collider);
+  let currentColliders = colliders;
+  chair.placementTargets = [
+    { group, colliders }
+  ];
 
   const item = {
     id: 'roof-chair',
@@ -116,7 +120,15 @@ export function addRoofChair({ group, colliders, player, inventory, dialogue }) 
   };
 
   function putDownChair(event) {
-    if (event.code !== 'KeyF' || event.repeat || dialogue.active || !group.visible) return;
+    if (event.code !== 'KeyF' || event.repeat || dialogue.active) return;
+
+    if (!document.pointerLockElement) return;
+
+    const target = chair.placementTargets.find(
+      target => target.group.visible
+    );
+
+    if (!target) return;
     if (inventory.getSelectedItem()?.id !== item.id) return;
 
     const focused = document.activeElement;
@@ -126,18 +138,40 @@ export function addRoofChair({ group, colliders, player, inventory, dialogue }) 
     event.stopImmediatePropagation();
 
     const { position, groundY, yaw } = player;
+
+    target.group.add(chair);
     chair.position.set(
       position.x - 1.25 * Math.sin(yaw),
       groundY,
       position.z - 1.25 * Math.cos(yaw)
     );
+    chair.position.copy(
+      target.group.worldToLocal(chair.position.clone())
+    );
     chair.rotation.y = yaw;
+    chair.updateWorldMatrix(true, true);
 
     const dropBox = new THREE.Box3().setFromObject(chair);
     const pathBox = dropBox.clone().expandByPoint(position);
-    if (colliders.some(other => other.solid && other.box.intersectsBox(pathBox))) {
+    if (player.colliders.some(other =>
+      other !== collider &&
+      other.solid &&
+      other.box.intersectsBox(pathBox)
+    )) {
       dialogue.show(['I need more room to put the chair down.'], 'ROOF', 'INSPECT');
       return;
+    }
+
+    const oldIndex = currentColliders.indexOf(collider);
+    if (oldIndex !== -1) currentColliders.splice(oldIndex, 1);
+
+    currentColliders = target.colliders;
+    if (!currentColliders.includes(collider)) {
+      currentColliders.push(collider);
+    }
+
+    if (!player.colliders.includes(collider)) {
+      player.colliders.push(collider);
     }
 
     inventory.removeItemById(item.id);
@@ -147,21 +181,27 @@ export function addRoofChair({ group, colliders, player, inventory, dialogue }) 
     window.removeEventListener('keydown', putDownChair, true);
   }
 
+  function pickupChair() {
+    if (!chair.visible) return false;
+
+    if (!inventory.addItem(item)) {
+      dialogue.show(['My hotbar is full.'], 'ROOF', 'INSPECT');
+      return false;
+    }
+
+    chair.visible = false;
+    collider.solid = false;
+
+    window.addEventListener('keydown', putDownChair, true);
+    return true;
+  }
+
+  chair.pickup = pickupChair;
+
   makeInteractable(chair, {
     id: 'roof-chair',
     label: 'Pick up chair',
-    onInteract: () => {
-    if (!chair.visible) return;
-
-      if (!inventory.addItem(item)) {
-        dialogue.show(['My hotbar is full.'], 'ROOF', 'INSPECT');
-        return;
-      }
-
-      chair.visible = false;
-      collider.solid = false;
-      window.addEventListener('keydown', putDownChair, true);
-    }
+    onInteract: pickupChair
   });
 
   return chair;

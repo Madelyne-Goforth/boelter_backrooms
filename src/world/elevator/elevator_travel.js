@@ -63,6 +63,9 @@ export class ElevatorTravel {
 
     enable(floorId, level) {
         this.enabled = true;
+        this.activeFloorId = floorId;
+        this.autoCloseElapsed = 0;
+
         this.colliders = this.createColliders();
 
         const config = CAB_POSITIONS[floorId];
@@ -204,6 +207,36 @@ export class ElevatorTravel {
 
         this.elevator.update(delta);
         this.syncCollision();
+
+        if (
+            this.activeFloorId === 4 &&
+            !this.busy &&
+            this.elevator.doorState === 'open'
+        ) {
+            const local = this.elevator.group.worldToLocal(
+                new THREE.Vector3(
+                    this.player.position.x,
+                    this.player.groundY,
+                    this.player.position.z
+                )
+            );
+
+            // Keep doors open inside the cab and near the threshold.
+            const safelyOutside = local.z > 2.6;
+
+            if (safelyOutside) {
+                this.autoCloseElapsed += delta;
+
+                if (this.autoCloseElapsed >= 3) {
+                    this.elevator.closeDoors();
+                    this.autoCloseElapsed = 0;
+                }
+            } else {
+                this.autoCloseElapsed = 0;
+            }
+        } else {
+            this.autoCloseElapsed = 0;
+        }
 
         if (this.phase === 'closing') {
             if (this.elevator.doorState === 'closed') {

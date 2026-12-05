@@ -291,6 +291,13 @@ export class Workstation {
                 }
 
                 this.accessControl.grantAccess(permission.id);
+
+                if (permission.id === 'stairwell_4') {
+                    this.progression.completePuzzle(
+                        'stairwell_4_access'
+                    );
+                }
+
                 this.access();
             });
         }

@@ -1772,7 +1772,7 @@
       "maxX": 20.8,
       "minZ": 2,
       "maxZ": 5.5,
-      "material": "vinylTile",
+      "material": "concrete",
       "elevation": 0
     },
     {
@@ -2305,124 +2305,7 @@
       "material": "metal"
     }
   ],
-  "planters": [
-    {
-      "id": "planter_0",
-      "points": [
-        [
-          -31,
-          -27
-        ],
-        [
-          -25,
-          -27
-        ],
-        [
-          -24,
-          -26
-        ],
-        [
-          -24,
-          -24
-        ],
-        [
-          -30,
-          -24
-        ],
-        [
-          -31,
-          -25
-        ]
-      ],
-      "height": 0.5,
-      "material": "concrete"
-    },
-    {
-      "id": "planter_1",
-      "points": [
-        [
-          -20,
-          -27
-        ],
-        [
-          -12,
-          -27
-        ],
-        [
-          -11,
-          -26
-        ],
-        [
-          -12,
-          -24
-        ],
-        [
-          -20,
-          -24
-        ],
-        [
-          -21,
-          -25
-        ]
-      ],
-      "height": 0.5,
-      "material": "concrete"
-    },
-    {
-      "id": "planter_2",
-      "points": [
-        [
-          -2,
-          -27
-        ],
-        [
-          1,
-          -27
-        ],
-        [
-          2,
-          -26
-        ],
-        [
-          2,
-          -23
-        ],
-        [
-          -2,
-          -23
-        ]
-      ],
-      "height": 0.5,
-      "material": "concrete"
-    },
-    {
-      "id": "planter_3",
-      "points": [
-        [
-          -31,
-          -17
-        ],
-        [
-          -28,
-          -18
-        ],
-        [
-          -26,
-          -17
-        ],
-        [
-          -26,
-          -13
-        ],
-        [
-          -30,
-          -13
-        ]
-      ],
-      "height": 0.5,
-      "material": "concrete"
-    }
-  ],
+  "planters": [],
   "doors": [
     {
       "id": "main_outer_door_0",
@@ -2534,7 +2417,10 @@
       "openingIndex": 7,
       "variant": "room",
       "type": "closed",
-      "material": "door"
+      "material": "door",
+      "roomReady": true,
+      "cardReader": true,
+      "accessGroup": "student"
     },
     {
       "id": "se_stair_door",

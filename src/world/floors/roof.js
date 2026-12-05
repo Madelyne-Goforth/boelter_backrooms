@@ -78,6 +78,7 @@ export class RoofLevel {
         }
 
         this.addArrivalElevator(cabFrontZ);
+        this.entrywayMaterial = entrywayMaterial;
         this.addEntryway(roofDoorZ, cabFrontZ, entrywayMaterial);
         this.addRoofLayout();
 
@@ -434,6 +435,7 @@ export class RoofLevel {
             const distanceFromWall = chair.position.z - windowZ;
             const chairInPlace =
                 chair.visible &&
+                chair.parent === this.group &&
                 Math.abs(chair.position.x - windowX) <= 0.55 &&
                 distanceFromWall >= 0.3 &&
                 distanceFromWall <= 0.95;
@@ -798,7 +800,14 @@ export class RoofLevel {
             this.addBox([sideWidth, 2.8, 0.16], [fillerX, 1.4, doorZ], entrywayMaterial, true);
             this.addBox([0.06, 2.16, 0.2], [side * 0.53, 1.08, doorZ], trim);
         }
-        this.addExitStairs(doorZ, cabFrontZ, hallHalfWidth, entrywayMaterial);
+
+        // Replaced by the integrated stairwell network.
+        this.integratedStairPosition = {
+            x: hallHalfWidth,
+            y: 0,
+            z: (doorZ + cabFrontZ) / 2
+        };
+
 
         this.addBox([1, 0.7, 0.16], [0, 2.45, doorZ], entrywayMaterial);
         this.addBox([1.12, 0.06, 0.2], [0, 2.13, doorZ], trim);
@@ -991,7 +1000,7 @@ export class RoofLevel {
             }
         }
 
-        this.updateExitStairs();
+        // Legacy staircase disabled.
     }
 
     addCollider(minX, maxX, minZ, maxZ) {

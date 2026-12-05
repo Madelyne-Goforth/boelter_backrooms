@@ -1,3 +1,4 @@
+import { addWoodenBarricade } from '../world/entities/wooden_barricade.js';
 import * as THREE from 'three';
 
 // Fictional, self-contained stairwell scene. No dependence on building coordinates.
@@ -10,6 +11,7 @@ export class LevelTransitions {
         this.colliders = [];
         this.landings = [];
         this.entrances = new Map();
+        this.barricades = new Map();
         this.network = 'se';
         this.build();
         this.floorManager.register('stairs', {
@@ -45,15 +47,79 @@ export class LevelTransitions {
                         door.collider.end[1] - door.collider.start[1]
                     ) / 2
                 );
+
+                const barricade = id === 4
+                    ? addWoodenBarricade(
+                        root,
+                        Math.hypot(
+                            door.collider.end[0] - door.collider.start[0],
+                            door.collider.end[1] - door.collider.start[1]
+                        )
+                    )
+                    : null;
+
+
+                if (barricade) {
+                    this.barricades.set(network, barricade);
+                }
+
                 root.traverse((object) => {
                     const data = object.userData;
                     if (data.kind !== 'cardReader') return;
                     data.onInteract = () => {
+                        if (barricade && !barricade.cleared) {
+                            this.dialogue.show(
+                                ['Someone boarded up the stairwell.',
+                                 'I need to break the boards first.'],
+                                'DOOR', 'INSPECT'
+                            );
+                            return;
+                        }
+
                         if (this.authorized(id)) this.enter(id, root, door.id.split('_')[0]);
                     };
                 });
             }
         }
+
+        // Integrated roof stairwell entrance.
+        const roofPosition = this.roof.integratedStairPosition;
+
+        if (roofPosition) {
+            const roofDoor = this.door(
+                this.roof.group,
+                roofPosition.x,
+                roofPosition.y,
+                roofPosition.z,
+                'Enter stairwell',
+                () => this.enter(9, null, 'se')
+            );
+
+            roofDoor.rotation.y = -Math.PI / 2;
+
+            // Enclose the roof stairwell entrance.
+            const roofWall = this.roof.entrywayMaterial;
+
+            const frame = new THREE.MeshStandardMaterial({
+                color: 0xc5c5bc,
+                roughness: 0.7
+            });
+
+            // Side walls and overhead infill.
+            this.box(roofDoor,-1.35,1.65,0,0.7,3.3,0.24,roofWall);
+            this.box(roofDoor, 1.35,1.65,0,0.7,3.3,0.24,roofWall);
+            this.box(roofDoor,0,2.72,0,2.0,1.16,0.24,roofWall);
+
+            // Door jambs and header.
+            this.box(roofDoor,-1.01,1.08,0,0.08,2.16,0.28,frame);
+            this.box(roofDoor, 1.01,1.08,0,0.08,2.16,0.28,frame);
+            this.box(roofDoor,0,2.13,0,2.1,0.08,0.28,frame);
+
+
+            this.roofStairDoor = roofDoor;
+            this.addSign(roofDoor, 'se', 9, 0);
+        }
+
         const point = this.warped.metadata.exit;
         const pos = Array.isArray(point) ? point : point?.position;
         if (pos) {
@@ -68,8 +134,52 @@ export class LevelTransitions {
                     this.enter('5_warped', null, this.network);
                 }
             );
+            door.rotation.y = Math.PI;
+            this.addExitSign(door);
+
         }
     }
+
+    addExitSign(parent) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 160;
+
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#073b25';
+        ctx.fillRect(0, 0, 512, 160);
+
+        ctx.strokeStyle = '#9dffc1';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(8, 8, 496, 144);
+
+        ctx.fillStyle = '#aaffbf';
+        ctx.font = 'bold 112px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('EXIT', 256, 84);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+
+        const sign = new THREE.Mesh(
+            new THREE.BoxGeometry(0.72, 0.225, 0.065),
+            new THREE.MeshBasicMaterial({ map: texture })
+        );
+
+        sign.position.set(0, 2.42, 0.10);
+        sign.rotation.y = Math.PI;
+        parent.add(sign);
+
+        const glow = new THREE.PointLight(
+            0x55ff99, 2.5, 2.8, 2
+        );
+
+        glow.position.set(0, 2.35, 0.35);
+        parent.add(glow);
+    }
+
     authorized(id) {
         if (id === 4) {
             if (!this.accessControl.hasAccess('stairwell_4')) {
@@ -194,10 +304,7 @@ export class LevelTransitions {
             '#24352b', '#6c8065', '#b0b49d'
         ]);
 
-        const landing = makeTerrazzo('#999184', [
-            '#777168', '#aaa296', '#bbb2a4',
-            '#888176', '#68645d'
-        ]);
+        const landing = green;
         const dark = new THREE.MeshStandardMaterial({ color: 0x191b19 });
         const metal = new THREE.MeshStandardMaterial({
             color: 0xa6a8a8,
@@ -210,6 +317,10 @@ export class LevelTransitions {
         b(0, 14, -4, 4.2, 30, 0.2, wall, true);
         b(0, 14, 4, 4.2, 30, 0.2, wall, true);
         b(0, 14, 0, 0.16, 30, 4.8, wall, true);
+
+        // Lowest floor: seal the unused descending flight.
+        b(1.05, 1.35, 2.35, 1.9, 2.7, 0.18, wall, true);
+
         for (let floor = 2; floor <= 9; floor++) {
             const y = (floor - 2) * 3.6;
             b(0, y - 0.12, 3.2, 4, 0.24, 1.6, landing);
@@ -239,7 +350,12 @@ export class LevelTransitions {
             const light = new THREE.PointLight(0xf4f0df, 12, 7);
             light.position.set(0, y + 2.7, 3);
             this.group.add(light);
-            if (floor === 9) continue;
+            if (floor === 9) {
+                // Seal the nonexistent upward flight.
+                b(-1.05, y + 1.4, 2.35,
+                  2.0, 2.8, 0.20, wall, true);
+                continue;
+            }
             b(0, y + 1.8 - 0.12, -3.2, 4, 0.24, 1.6, landing);
             for (const side of [-1, 1]) {
                 for (let i = 0; i < 12; i++) {
@@ -247,14 +363,14 @@ export class LevelTransitions {
                     const z = side === -1 ? 2.4 - 4.8 * t : -2.4 + 4.8 * t;
                     const h = y + (side === -1 ? 0 : 1.8) + (i + 1) * 0.15;
                     b(side * 1.05, h - 0.09, z, 1.85, 0.18, 0.4, green);
-                    for (const offset of [0.10, 0.14, 0.18]) {
+                    for (const offset of [-0.15]) {
                         b(
                             side * 1.05,
                             h + 0.006,
                             z + (side === -1 ? -offset : offset),
                             1.85,
                             0.012,
-                            0.022,
+                            0.065,
                             dark
                         );
                     }
@@ -280,7 +396,7 @@ export class LevelTransitions {
         }
     }
     enter(id, root, network = 'se') {
-        if (id === 9 && !this.authorized(9)) return;
+        // Roof stairwell permits return into the building.
         this.origin = id;
         this.network = network;
         this.roofAccess = network === 'se';
@@ -327,6 +443,19 @@ export class LevelTransitions {
     leave(floor) {
         if (
             floor === 4 &&
+            this.barricades.has(this.network) &&
+            !this.barricades.get(this.network).cleared
+        ) {
+            this.dialogue.show(
+                ['Something is blocking the door from the other side.',
+                 'I should try the elevator.'],
+                'DOOR', 'INSPECT'
+            );
+            return;
+        }
+
+        if (
+            floor === 4 &&
             !this.accessControl.hasAccess('stairwell_4')
         ) {
             this.dialogue.show(
@@ -347,7 +476,7 @@ export class LevelTransitions {
         }
         const id = floor === 5 ? '5_warped' : floor;
         if (
-            id !== this.origin &&
+            id !== 9 && id !== this.origin &&
             !this.accessControl.hasAccess(`stairwell_${floor}`) &&
             !this.accessControl.hasAccess('stairwell')
         ) {
@@ -356,6 +485,22 @@ export class LevelTransitions {
         }
         if (id === '5_warped') this.progression.mazeEntered = true;
         this.floorManager.activate(id);
+
+        if (id === 9 && this.roofStairDoor) {
+            const center = this.roofStairDoor.getWorldPosition(
+                new THREE.Vector3()
+            );
+
+            this.place(
+                center.x - 1.25,
+                center.y,
+                center.z,
+                -Math.PI / 2
+            );
+
+            return;
+        }
+
         const entrance = this.entrances.get(`${id}:${this.network}`);
         if (entrance) {
             entrance.updateWorldMatrix(true, false);

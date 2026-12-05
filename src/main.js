@@ -1,3 +1,8 @@
+import { createLostRoom } from './world/puzzles/lost_room.js';
+import { addLabSafety, addProfessorDeskProps } from './world/entities/finishing_props.js';
+import { createLostEncounters } from './world/entities/lost_encounters.js';
+import { addFloor2Decor } from './world/entities/floor2_decor.js';
+import { addFloor4Obstacles } from './world/puzzles/floor4_obstacles.js';
 import { HeldAxe } from './world/entities/held_axe.js';
 import * as THREE from 'three';
 import './style.css';
@@ -38,9 +43,13 @@ import { LockerLevel } from './world/puzzles/locker_level.js';
 import { SquirrelPuzzle } from './world/puzzles/squirrel_puzzle.js';
 
 // dev settings
-const DEV_MODE = true;
+const DEV_PARAMS = new URLSearchParams(window.location.search);
+const DEV_MODE = DEV_PARAMS.get('dev') === '1';
+const DEV_KIT = DEV_MODE && DEV_PARAMS.get('kit') === '1';
 // const DEV_PREVIEW_FLOOR = 4;
-const DEV_PREVIEW_FLOOR = 5;
+const DEV_PREVIEW_FLOOR = DEV_MODE
+    ? Number(DEV_PARAMS.get('floor') || 5)
+    : 5;
 
 const DEV_SKIP_TO_FLOOR2 = false;
 const DEV_SKIP_TO_ROOF = false;
@@ -409,8 +418,8 @@ function registerGeneratedFloor(id, level) {
 
             scene.background.set(0x10141c);
             scene.environment = elevatorEnvironment;
-            scene.environmentIntensity = id === '5_warped' ? 0.12 : 1;
-            ambientLight.intensity = id === '5_warped' ? 0.18 : 1.5;
+            scene.environmentIntensity = id === '5_warped' ? 0.12 : id === 4 ? 0.08 : 1;
+            ambientLight.intensity = id === '5_warped' ? 0.18 : id === 4 ? 0.16 : 1.5;
 
             player.keys = {};
 
@@ -457,7 +466,27 @@ function registerGeneratedFloor(id, level) {
 }
 
 // register generated floors
+
+floor4.obstacles = addFloor4Obstacles({
+    level: floor4,
+    player,
+    chair: roof.chair,
+    dialogue,
+    progression
+});
+
+addFloor2Decor(floor.group);
+addLabSafety(floor.group);
+const updateLostRoom = createLostRoom(floor.group, player);
+addProfessorDeskProps(roof.group);
+
 registerGeneratedFloor(4, floor4);
+
+roof.chair.placementTargets.push({
+    group: floor4.group,
+    colliders: floor4.colliders,
+});
+
 registerGeneratedFloor(5, floor5);
 registerGeneratedFloor('5_warped', floor5Warped);
 
@@ -473,6 +502,9 @@ if (new URLSearchParams(window.location.search).get('dev') === '1') {
 
     beacon.position.set(145, 1.4, 144.9);
     beacon.renderOrder = 999;
+    beacon.visible =
+        new URLSearchParams(window.location.search)
+            .get('beacon') === '1';
     floor5Warped.group.add(beacon);
 
     window.mazeDebug = () => {
@@ -581,6 +613,36 @@ elevatorWorkings.shaft.visible = false;
 elevatorWorkings.escapeLanding.visible = false;
 elevatorLevel.objects.visible = false;
 lockerLevel.objects.visible = false;
+
+
+if (DEV_KIT) {
+    for (const permission of [
+        'seas',
+        'professor_office',
+        'stairwell',
+        'stairwell_2',
+        'stairwell_4',
+        'stairwell_5'
+    ]) {
+        accessControl.grantAccess(permission);
+    }
+
+    progression.completePuzzle('stairwell_4_access');
+    progression.completePuzzle('axe_collected');
+    progression.elevator.malfunctionCompleted = true;
+
+    if (!inventory.hasItem('axe')) {
+        inventory.addItem({
+            id: 'axe',
+            name: 'Axe',
+            type: 'tool'
+        });
+    }
+
+    roof.chair.pickup();
+
+    console.log('[DEV] Equipment and stairwell access granted.');
+}
 
 floorManager.activate(DEV_MODE ? DEV_PREVIEW_FLOOR : progression.startingFloor);
 
@@ -853,6 +915,8 @@ const clock = new THREE.Clock();
 
 let phoneTimeUpdate = 0;
 
+const updateLostEncounters = createLostEncounters(scene, camera, player);
+
 function animate() {
     requestAnimationFrame(animate);
 
@@ -895,6 +959,18 @@ function animate() {
 
     // update active floor only
     floorManager.update(delta);
+    updateLostRoom(delta, floorManager.activeId);
+    updateLostEncounters(delta, floorManager.activeId);
+
+    if (floorManager.activeId === '5_warped') {
+        floor5Warped.updateNearbyLights(player.position);
+    }
+
+
+    if (floorManager.activeId === 4) {
+        floor4.obstacles.update(delta);
+    }
+
     elevatorTravel.update(delta);
     if (floorManager.activeId === 2) {
         squirrelPuzzle.update(delta);
