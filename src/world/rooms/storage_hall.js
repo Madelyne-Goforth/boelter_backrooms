@@ -54,7 +54,7 @@ export function installStorage(floor, inventory, dialogue, progression) {
                 id: 'seas_storage_key',
                 name: 'Storage key',
                 type: 'key',
-                icon: '/icons/storage-cycle.svg',
+                icon: `${import.meta.env.BASE_URL}icons/storage-cycle.svg`,
             })
         ) {
             key.visible = false;

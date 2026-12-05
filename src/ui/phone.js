@@ -13,22 +13,22 @@ export class Phone {
 
         // Home screen apps
         this.apps = [
-            { id: 'gmail', name: 'Gmail', icon: '/icons/apps/gmail.png' },
-            { id: 'canvas', name: 'Canvas', icon: '/icons/apps/canvas.png' },
-            { id: 'duo', name: 'Duo', icon: '/icons/apps/duo.png' },
-            { id: 'yikyak', name: 'Yik Yak', icon: '/icons/apps/yikyak.png' },
-            { id: 'instagram', name: 'Instagram', icon: '/icons/apps/instagram.png' },
-            { id: 'linkedin', name: 'LinkedIn', icon: '/icons/apps/linkedin.png' },
-            { id: 'settings', name: 'Settings', icon: '/icons/apps/settings.png' },
-            { id: 'camera', name: 'Camera', icon: '/icons/apps/camera.png' },
+            { id: 'gmail', name: 'Gmail', icon: `${import.meta.env.BASE_URL}icons/apps/gmail.png` },
+            { id: 'canvas', name: 'Canvas', icon: `${import.meta.env.BASE_URL}icons/apps/canvas.png` },
+            { id: 'duo', name: 'Duo', icon: `${import.meta.env.BASE_URL}icons/apps/duo.png` },
+            { id: 'yikyak', name: 'Yik Yak', icon: `${import.meta.env.BASE_URL}icons/apps/yikyak.png` },
+            { id: 'instagram', name: 'Instagram', icon: `${import.meta.env.BASE_URL}icons/apps/instagram.png` },
+            { id: 'linkedin', name: 'LinkedIn', icon: `${import.meta.env.BASE_URL}icons/apps/linkedin.png` },
+            { id: 'settings', name: 'Settings', icon: `${import.meta.env.BASE_URL}icons/apps/settings.png` },
+            { id: 'camera', name: 'Camera', icon: `${import.meta.env.BASE_URL}icons/apps/camera.png` },
         ];
 
         // Bottom dock
         this.dockApps = [
-            { id: 'calls', name: 'Phone', icon: '/icons/apps/phone.png' },
-            { id: 'notes', name: 'Notes', icon: '/icons/apps/notes.png' },
-            { id: 'photos', name: 'Photos', icon: '/icons/apps/photos.png' },
-            { id: 'messages', name: 'Messages', icon: '/icons/apps/messages.png' },
+            { id: 'calls', name: 'Phone', icon: `${import.meta.env.BASE_URL}icons/apps/phone.png` },
+            { id: 'notes', name: 'Notes', icon: `${import.meta.env.BASE_URL}icons/apps/notes.png` },
+            { id: 'photos', name: 'Photos', icon: `${import.meta.env.BASE_URL}icons/apps/photos.png` },
+            { id: 'messages', name: 'Messages', icon: `${import.meta.env.BASE_URL}icons/apps/messages.png` },
         ];
 
         // Phone starts empty

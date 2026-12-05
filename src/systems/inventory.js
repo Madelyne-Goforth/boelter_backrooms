@@ -10,7 +10,7 @@ export class Inventory {
         name: "Phone",
         type: "device",
         battery: 100,
-        icon: "/icons/phone.svg",
+        icon: `${import.meta.env.BASE_URL}icons/phone.svg`,
         consumable: false
       },
       {
@@ -18,7 +18,7 @@ export class Inventory {
         name: "BruinCard",
         type: "keycard",
         accessLevel: 1,
-        icon: "/icons/bruincard.svg",
+        icon: `${import.meta.env.BASE_URL}icons/bruincard.svg`,
         consumable: false
       },
       null,

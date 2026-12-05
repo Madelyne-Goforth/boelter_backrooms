@@ -41,7 +41,7 @@ export class Hotbar {
             number.textContent = index + 1;
             slot.appendChild(number);
 
-            const questItemIcons = { key: '/icons/storage-key.svg', axe: '/icons/storage-axe.svg' };
+            const questItemIcons = { key: `${import.meta.env.BASE_URL}icons/storage-key.svg`, axe: `${import.meta.env.BASE_URL}icons/storage-axe.svg` };
             const itemIcon =
                 item?.icon ||
                 questItemIcons[item?.type] ||
