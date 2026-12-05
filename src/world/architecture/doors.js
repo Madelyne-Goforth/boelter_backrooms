@@ -171,6 +171,49 @@ export function addDoor(group, colliders, door) {
 
         buildGlassLeaf(pivot, 1);
         buildGlassLeaf(secondPivot, -1);
+    } else if (door.variant === 'stairwell') {
+        const white = new THREE.MeshStandardMaterial({
+            color: 0xd8d7cf,
+            roughness: 0.72,
+            metalness: 0.15
+        });
+
+        const steel = new THREE.MeshStandardMaterial({
+            color: 0x999da0,
+            metalness: 0.65,
+            roughness: 0.4
+        });
+
+        const leafWidth = width / 2;
+        const gap = 0.025;
+
+        for (let i = 0; i < 2; i++) {
+            const center = leafWidth * (i + 0.5);
+
+            box(
+                pivot,
+                leafWidth - gap,
+                height - 0.025,
+                0.09,
+                center,
+                height / 2,
+                white
+            );
+
+            for (const side of [-1, 1]) {
+                const bar = box(
+                    pivot,
+                    leafWidth * 0.78,
+                    0.065,
+                    0.075,
+                    center,
+                    height * 0.45,
+                    steel
+                );
+
+                bar.position.z = side * 0.085;
+            }
+        }
     } else {
         box(pivot, width, height, 0.05, width / 2, height / 2, panelMaterial);
     }
@@ -185,7 +228,7 @@ export function addDoor(group, colliders, door) {
     box(root, width, f, 0.12, width / 2, height, frameMaterial);
 
     // Handle
-    if (!glass) {
+    if (!glass && door.variant !== 'stairwell') {
         box(pivot, 0.12, 0.04, 0.15, width - 0.15, height * 0.45, frameMaterial);
     }
 

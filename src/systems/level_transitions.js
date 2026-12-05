@@ -38,7 +38,13 @@ export class LevelTransitions {
                 if (!root) continue;
                 const network = door.id.split('_')[0];
                 this.entrances.set(`${id}:${network}`, root);
-                this.addSign(root, network, id);
+                this.addSign(
+                    root, network, id,
+                    Math.hypot(
+                        door.collider.end[0] - door.collider.start[0],
+                        door.collider.end[1] - door.collider.start[1]
+                    ) / 2
+                );
                 root.traverse((object) => {
                     const data = object.userData;
                     if (data.kind !== 'cardReader') return;
@@ -47,39 +53,6 @@ export class LevelTransitions {
                     };
                 });
             }
-        }
-        // Floor 2 uses standalone transition portals where dedicated rooms are absent.
-        const floorTwoEntrances = [
-            ['se', 2.8, 2.4, 0],
-            ['sw', -32.8, 5.4, Math.PI],
-            ['ne', 20.65, -39, -Math.PI / 2],
-            ['nw', -33.8, -36, Math.PI / 2],
-        ];
-        for (const [network, x, z, yaw] of floorTwoEntrances) {
-            const portal = this.door(this.floor2.group, x, 0, z, 'Scan BruinCard', () => {
-                if (this.authorized(2)) this.enter(2, portal, network);
-            });
-            portal.rotation.y = yaw;
-            this.entrances.set(`2:${network}`, portal);
-            this.addSign(portal, network, 2);
-            const reader = this.box(
-                portal,
-                1.08,
-                1.15,
-                0.12,
-                0.09,
-                0.15,
-                0.05,
-                new THREE.MeshStandardMaterial({ color: 0x111111 })
-            );
-            reader.userData = {
-                interactable: true,
-                label: 'Scan BruinCard',
-                kind: 'cardReader',
-                onInteract: () => {
-                    if (this.authorized(2)) this.enter(2, portal, network);
-                },
-            };
         }
         const point = this.warped.metadata.exit;
         const pos = Array.isArray(point) ? point : point?.position;
@@ -92,7 +65,7 @@ export class LevelTransitions {
                 'STAIRWELL EXIT',
                 () => {
                     this.progression.mazeCompleted = true;
-                    this.enter('5_warped');
+                    this.enter('5_warped', null, this.network);
                 }
             );
         }
@@ -103,7 +76,7 @@ export class LevelTransitions {
         this.dialogue.show(['Stairwell access denied.'], 'DOOR', 'SYSTEM');
         return false;
     }
-    addSign(root, network, floor) {
+    addSign(root, network, floor, center = 0.45) {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
         canvas.height = 256;
@@ -120,7 +93,7 @@ export class LevelTransitions {
         ctx.font = 'bold 42px Arial';
         ctx.fillText('FLOOR ' + floor, 256, 153);
         ctx.font = '30px Arial';
-        ctx.fillText(network === 'se' ? 'ROOF ACCESS' : 'FLOORS 2–8', 256, 210);
+        ctx.fillText(network === 'se' ? 'FLOORS 2–ROOF' : 'FLOORS 2–8', 256, 210);
         const texture = new THREE.CanvasTexture(canvas);
         texture.colorSpace = THREE.SRGBColorSpace;
         for (const side of [-1, 1]) {
@@ -128,7 +101,7 @@ export class LevelTransitions {
                 new THREE.PlaneGeometry(0.76, 0.38),
                 new THREE.MeshBasicMaterial({ map: texture })
             );
-            sign.position.set(0.45, 2.45, side * 0.16);
+            sign.position.set(center, 2.45, side * 0.16);
             sign.rotation.y = side === 1 ? 0 : Math.PI;
             root.add(sign);
         }
@@ -167,8 +140,53 @@ export class LevelTransitions {
     }
     build() {
         const wall = new THREE.MeshStandardMaterial({ color: 0xd2d0c5, roughness: 0.9 });
-        const green = new THREE.MeshStandardMaterial({ color: 0x536c59, roughness: 0.8 });
-        const dark = new THREE.MeshStandardMaterial({ color: 0x303b36 });
+        const makeTerrazzo = (base, palette) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = base;
+            ctx.fillRect(0, 0, 512, 512);
+
+            let seed = 1847;
+            const random = () => {
+                seed = (seed * 16807) % 2147483647;
+                return seed / 2147483647;
+            };
+
+            for (let i = 0; i < 28000; i++) {
+                ctx.fillStyle = palette[
+                    Math.floor(random() * palette.length)
+                ];
+                const x = random() * 512;
+                const y = random() * 512;
+                const size = 0.5 + random() * 2.2;
+                ctx.fillRect(x, y, size, size);
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+            texture.repeat.set(2, 1);
+            texture.anisotropy = 8;
+
+            return new THREE.MeshStandardMaterial({
+                map: texture,
+                roughness: 0.84,
+                metalness: 0.02
+            });
+        };
+
+        const green = makeTerrazzo('#536c59', [
+            '#87947a', '#a0aa91', '#35483a',
+            '#24352b', '#6c8065', '#b0b49d'
+        ]);
+
+        const landing = makeTerrazzo('#999184', [
+            '#777168', '#aaa296', '#bbb2a4',
+            '#888176', '#68645d'
+        ]);
+        const dark = new THREE.MeshStandardMaterial({ color: 0x191b19 });
         const metal = new THREE.MeshStandardMaterial({
             color: 0xa6a8a8,
             metalness: 0.7,
@@ -182,7 +200,7 @@ export class LevelTransitions {
         b(0, 14, 0, 0.16, 30, 4.8, wall, true);
         for (let floor = 2; floor <= 9; floor++) {
             const y = (floor - 2) * 3.6;
-            b(0, y - 0.12, 3.2, 4, 0.24, 1.6, green);
+            b(0, y - 0.12, 3.2, 4, 0.24, 1.6, landing);
             this.door(this.group, 0, y, 3.86, `Open floor ${floor} door`, () => this.leave(floor));
             const canvas = document.createElement('canvas');
             canvas.width = 256;
@@ -210,22 +228,24 @@ export class LevelTransitions {
             light.position.set(0, y + 2.7, 3);
             this.group.add(light);
             if (floor === 9) continue;
-            b(0, y + 1.8 - 0.12, -3.2, 4, 0.24, 1.6, green);
+            b(0, y + 1.8 - 0.12, -3.2, 4, 0.24, 1.6, landing);
             for (const side of [-1, 1]) {
                 for (let i = 0; i < 12; i++) {
                     const t = (i + 0.5) / 12;
                     const z = side === -1 ? 2.4 - 4.8 * t : -2.4 + 4.8 * t;
                     const h = y + (side === -1 ? 0 : 1.8) + (i + 1) * 0.15;
                     b(side * 1.05, h - 0.09, z, 1.85, 0.18, 0.4, green);
-                    b(
-                        side * 1.05,
-                        h + 0.006,
-                        z + (side === -1 ? -0.16 : 0.16),
-                        1.85,
-                        0.012,
-                        0.035,
-                        dark
-                    );
+                    for (const offset of [0.10, 0.14, 0.18]) {
+                        b(
+                            side * 1.05,
+                            h + 0.006,
+                            z + (side === -1 ? -offset : offset),
+                            1.85,
+                            0.012,
+                            0.022,
+                            dark
+                        );
+                    }
                 }
                 const a = new THREE.Vector3(
                     side * 1.87,
@@ -252,8 +272,34 @@ export class LevelTransitions {
         this.origin = id;
         this.network = network;
         this.roofAccess = network === 'se';
-        if (root) this.entrances.set(id, root);
+        if (root) this.entrances.set(`${id}:${network}`, root);
         if (id === 5) this.progression.leftStartingFloor = true;
+        if (!this.upperBarrier) {
+            this.upperBarrier = this.box(
+                this.group,
+                -1.05, 22.8, 2.35,
+                1.9, 2.4, 0.18,
+                new THREE.MeshStandardMaterial({
+                    color: 0xd2d0c5,
+                    roughness: 0.9
+                })
+            );
+
+            this.upperBarrier.updateWorldMatrix(true, false);
+
+            this.upperBarrierCollider = {
+                solid: true,
+                box: new THREE.Box3().setFromObject(
+                    this.upperBarrier
+                )
+            };
+
+            this.colliders.push(this.upperBarrierCollider);
+        }
+
+        this.upperBarrier.visible = !this.roofAccess;
+        this.upperBarrierCollider.solid = !this.roofAccess;
+
         this.floorManager.activate('stairs');
         this.place(0, ((id === '5_warped' ? 5 : id) - 2) * 3.6, 3.15, 0);
     }
