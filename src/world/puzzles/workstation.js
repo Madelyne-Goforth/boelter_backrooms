@@ -16,12 +16,11 @@ export class Workstation {
             { id: 'seas', name: 'SEAS Computer Lab', available: () => true },
         ];
         this.roofPermissions = [
-            { id: 'professor_office', name: 'Professor office', available: () => true },
-            ...[2, 4, 5].map((floor) => ({
-                id: `stairwell_${floor}`,
-                name: `Floor ${floor} stairwell access`,
-                available: () => progression.visitedFloors.has(floor),
-            })),
+            {
+                id: 'stairwell_4',
+                name: 'Floor 4 stairwell access',
+                available: () => true,
+            },
         ];
         this.permissions = this.sciencePermissions;
 
@@ -305,6 +304,36 @@ export class Workstation {
     }
 
     maintenance() {
+        if (this.profile === 'roof') {
+            this.render(
+                'Facilities & maintenance',
+                `
+                <h3>Maintenance notice: Floor 4</h3>
+                <p>Access to the fourth floor has been restricted
+                until further notice.</p>
+
+                <p>Several corridors remain obstructed by
+                stacked storage boxes and wooden crates.</p>
+
+                <p>Maintenance equipment is available in
+                the second-floor storage area.</p>
+
+                <hr>
+
+                <p><strong>Unresolved report:</strong></p>
+                <p>Personnel have reported movement in
+                previously unoccupied corridors.</p>
+
+                <p>Do not investigate alone.</p>
+
+                <button data-action="back">Back</button>
+                `
+            );
+
+            this.bind('back', () => this.home());
+            return;
+        }
+
         this.render(
             'Facilities & maintenance',
             `

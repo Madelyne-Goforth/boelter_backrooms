@@ -26,7 +26,11 @@ export class Progression {
             return !this.leftStartingFloor || this.mazeCompleted;
         }
 
-        return [2, 4, 9].includes(id);
+        if (id === 4) {
+            return this.isCompleted('stairwell_4_access');
+        }
+
+        return [2, 9].includes(id);
     }
 
     shouldMalfunction(from, to) {

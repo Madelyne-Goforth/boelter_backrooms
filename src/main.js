@@ -461,6 +461,33 @@ registerGeneratedFloor(4, floor4);
 registerGeneratedFloor(5, floor5);
 registerGeneratedFloor('5_warped', floor5Warped);
 
+// Developer-only maze exit beacon.
+if (new URLSearchParams(window.location.search).get('dev') === '1') {
+    const beacon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.12, 2.8, 12),
+        new THREE.MeshBasicMaterial({
+            color: 0x00ff88,
+            depthTest: false
+        })
+    );
+
+    beacon.position.set(145, 1.4, 144.9);
+    beacon.renderOrder = 999;
+    floor5Warped.group.add(beacon);
+
+    window.mazeDebug = () => {
+        const exit = new THREE.Vector3(145, 0, 144.9);
+        console.log({
+            floor: floorManager.activeId,
+            player: player.position.toArray(),
+            exit: exit.toArray(),
+            distance: player.position.distanceTo(exit),
+            mazeCompleted: progression.mazeCompleted
+        });
+    };
+}
+
+
 // roof adapter
 // custom floor so we dont have to rewrite their stuff
 // the resolution fix of an unintended merge conflict
