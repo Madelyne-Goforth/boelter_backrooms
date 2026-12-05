@@ -108,7 +108,7 @@ export class CampusOS {
         const content = {
             Gmail: this.account.lost
                 ? '<h3>Draft: Is anyone still here?</h3><p>Do not take the elevator back to five.</p>'
-                : '<h3>CS 174A Course Staff</h3><p>Final demo: Boelter 5249.</p>',
+                : `<h3>CS 174A Course Staff</h3><p>Final demo: Boelter 5249.</p><hr><details><summary>Grad bucket list: steam tunnels!!</summary><p><b>From:</b> Your friend</p><p>Hey! Remember those rumors about the steam tunnels? I found an old student sketch. We should catch up after finals!</p><p><b>Attachment:</b> old_tunnel_map.png</p><p><i>Attachment unavailable. File corrupted.</i></p><p>Someone wrote “The Heart” in the margin. Weird.</p></details>`,
             Canvas: '<h3>CS 174A — Computer Graphics</h3><p>Final project submission</p>',
             LinkedIn: `<h3>${escape(this.account.name)}</h3><p>UCLA · Undergraduate</p>`,
             GitHub: '<h3>cs174a</h3><p>Local student project</p>',
