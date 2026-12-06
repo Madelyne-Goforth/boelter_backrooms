@@ -490,8 +490,8 @@ roof.chair.placementTargets.push({
 registerGeneratedFloor(5, floor5);
 registerGeneratedFloor('5_warped', floor5Warped);
 
-// Developer-only maze exit beacon.
-if (new URLSearchParams(window.location.search).get('dev') === '1') {
+// Maze exit navigation beacon.
+{
     const beacon = new THREE.Mesh(
         new THREE.CylinderGeometry(0.12, 0.12, 2.8, 12),
         new THREE.MeshBasicMaterial({
@@ -506,7 +506,10 @@ if (new URLSearchParams(window.location.search).get('dev') === '1') {
         new URLSearchParams(window.location.search)
             .get('beacon') === '1';
     floor5Warped.group.add(beacon);
+}
 
+// Developer-only maze diagnostics.
+if (new URLSearchParams(window.location.search).get('dev') === '1') {
     window.mazeDebug = () => {
         const exit = new THREE.Vector3(145, 0, 144.9);
         console.log({
