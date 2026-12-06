@@ -93,10 +93,7 @@ export class LevelTransitions {
                 roofPosition.z,
                 'Enter stairwell',
                 () => {
-                    if (
-                        this.progression.isCompleted('stairwell_4_access') ||
-                        this.progression.mazeCompleted
-                    ) {
+                    if (this.stairwellAllowed(9)) {
                         this.enter(9, null, 'se');
                     } else {
                         this.dialogue.show(
@@ -142,6 +139,11 @@ export class LevelTransitions {
                 pos[2],
                 'STAIRWELL EXIT',
                 () => {
+                    if (
+                        this.floorManager.activeId !== '5_warped' ||
+                        !this.progression.mazeEntered
+                    ) return;
+
                     this.progression.mazeCompleted = true;
                     this.enter('5_warped', null, this.network);
                 }
@@ -413,6 +415,28 @@ export class LevelTransitions {
         }
     }
     enter(id, root, network = 'se') {
+        const active = this.floorManager.activeId;
+
+
+        const mazeExit =
+            id === '5_warped' &&
+            active === '5_warped' &&
+            this.progression.mazeCompleted;
+
+        if (!mazeExit && !this.stairwellAllowed(id)) {
+            this.dialogue.show(
+                ['Stairwell access denied.'],
+                'DOOR', 'SYSTEM'
+            );
+            return;
+        }
+
+        console.log('[STAIRS] Enter', {
+            id,
+            active,
+            mazeCompleted: this.progression.mazeCompleted
+        });
+
         // Roof stairwell permits return into the building.
         this.origin = id;
         this.network = network;
@@ -458,6 +482,15 @@ export class LevelTransitions {
         this.player.camera.position.set(x, y + this.player.eyeHeight, z);
     }
     leave(floor) {
+        if (this.floorManager.activeId !== 'stairs') return;
+
+        console.log('[STAIRS] Exit attempt', {
+            floor,
+            unlocked: this.progression.isCompleted('stairwell_4_access'),
+            mazeCompleted: this.progression.mazeCompleted,
+            allowed: this.stairwellAllowed(floor)
+        });
+
         if (
             floor === 4 &&
             this.barricades.has(this.network) &&
