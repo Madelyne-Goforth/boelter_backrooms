@@ -92,7 +92,19 @@ export class LevelTransitions {
                 roofPosition.y,
                 roofPosition.z,
                 'Enter stairwell',
-                () => this.enter(9, null, 'se')
+                () => {
+                    if (
+                        this.progression.isCompleted('stairwell_4_access') ||
+                        this.progression.mazeCompleted
+                    ) {
+                        this.enter(9, null, 'se');
+                    } else {
+                        this.dialogue.show(
+                            ['Stairwell access denied.'],
+                            'DOOR', 'SYSTEM'
+                        );
+                    }
+                }
             );
 
             roofDoor.rotation.y = -Math.PI / 2;
@@ -180,24 +192,29 @@ export class LevelTransitions {
         parent.add(glow);
     }
 
-    authorized(id) {
-        if (id === 4) {
-            if (!this.accessControl.hasAccess('stairwell_4')) {
-                this.dialogue.show(
-                    ['The fourth floor is locked.',
-                     'There might be an access terminal upstairs.'],
-                    'DOOR', 'SYSTEM'
-                );
-                return false;
-            }
-            return this.accessControl.scan('stairwell_4');
+    stairwellAllowed(id) {
+        if (this.progression.mazeCompleted) {
+            return [2, 4, 5, 9].includes(id);
         }
 
-        if (this.accessControl.scan(`stairwell_${id}`)) return true;
-        if (this.accessControl.scan('stairwell')) return true;
-        this.dialogue.show(['Stairwell access denied.'], 'DOOR', 'SYSTEM');
+        if (this.progression.isCompleted('stairwell_4_access')) {
+            return [4, 5].includes(id);
+        }
+
         return false;
     }
+
+    authorized(id) {
+        if (this.stairwellAllowed(id)) return true;
+
+        this.dialogue.show(
+            ['Stairwell access denied.'],
+            'DOOR', 'SYSTEM'
+        );
+
+        return false;
+    }
+
     addSign(root, network, floor, center = 0.45) {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
@@ -454,35 +471,18 @@ export class LevelTransitions {
             return;
         }
 
-        if (
-            floor === 4 &&
-            !this.accessControl.hasAccess('stairwell_4')
-        ) {
+        if (!this.stairwellAllowed(floor)) {
             this.dialogue.show(
-                ['The fourth floor is locked.',
-                 'I need to obtain access first.'],
+                ['Locked.'],
                 'DOOR', 'SYSTEM'
             );
             return;
         }
 
-        if (![2, 4, 5, 9].includes(floor) || (floor === 9 && !this.roofAccess)) {
-            this.dialogue.show(['Locked.'], 'DOOR', 'SYSTEM');
-            return;
-        }
-        if (floor === 5 && this.progression.mazeCompleted) {
-            this.dialogue.show(['I should try the elevator again.'], 'YOU', 'INSPECT');
-            return;
-        }
-        const id = floor === 5 ? '5_warped' : floor;
-        if (
-            id !== 9 && id !== this.origin &&
-            !this.accessControl.hasAccess(`stairwell_${floor}`) &&
-            !this.accessControl.hasAccess('stairwell')
-        ) {
-            this.dialogue.show(['Access denied.'], 'DOOR', 'SYSTEM');
-            return;
-        }
+        const id = floor === 5 && !this.progression.mazeCompleted
+            ? '5_warped'
+            : floor;
+
         if (id === '5_warped') this.progression.mazeEntered = true;
         this.floorManager.activate(id);
 
